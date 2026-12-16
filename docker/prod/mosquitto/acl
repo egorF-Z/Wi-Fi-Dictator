@@ -1,0 +1,7 @@
+user ruview-sensing
+topic readwrite ruview/+/+/csi
+topic readwrite ruview/+/+/health
+user ruview-office
+topic write building/hvac/+/occupancy_ratio
+user ruview-bms
+topic read building/hvac/+/occupancy_ratio

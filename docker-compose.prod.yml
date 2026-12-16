@@ -1,0 +1,168 @@
+services:
+  sensing-server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.rust
+    environment:
+      CSI_SOURCE: esp32
+      RUVIEW_API_TOKEN: ${RUVIEW_API_TOKEN:?set a random backend bearer secret of at least 32 bytes}
+      RUVIEW_UDP_ALLOW: ${RUVIEW_UDP_ALLOW:?set sensor VLAN CIDR allowlist}
+      RUVIEW_BIND_ADDR: 0.0.0.0
+      RUVIEW_NODE_ZONES: ${RUVIEW_NODE_ZONES:-}
+    expose: ["3000"]
+    ports: ["127.0.0.1:3000:3000", "5005:5005/udp"]
+    restart: unless-stopped
+    networks: [backend]
+  authz:
+    build: { context: ., dockerfile: enterprise/Dockerfile }
+    command: ["node", "authz.mjs"]
+    environment:
+      AUTHZ_PORT: "8081"
+      RUVIEW_LOCAL_JWT_SECRET: ${RUVIEW_LOCAL_JWT_SECRET:-}
+      RUVIEW_API_TOKEN: ${RUVIEW_API_TOKEN:?set backend bearer secret}
+      RUVIEW_OIDC_ISSUER: ${RUVIEW_OIDC_ISSUER:-}
+      RUVIEW_OIDC_JWKS_URL: ${RUVIEW_OIDC_JWKS_URL:-}
+      RUVIEW_OIDC_AUDIENCE: ${RUVIEW_OIDC_AUDIENCE:-}
+    expose: ["8081"]
+    restart: unless-stopped
+    networks: [backend]
+  aggregate-writer:
+    build: { context: ., dockerfile: enterprise/Dockerfile }
+    command: ["node", "aggregate-writer.mjs"]
+    environment:
+      DATABASE_URL: postgres://ruview:${POSTGRES_PASSWORD:?set database password}@timescaledb:5432/ruview
+      SENSING_SERVER_URL: http://sensing-server:3000
+      RUVIEW_API_TOKEN: ${RUVIEW_API_TOKEN:?set backend bearer secret}
+      RUVIEW_SITE_ID: ${RUVIEW_SITE_ID:-office}
+      PGSSLMODE: disable
+    volumes:
+      - ./enterprise/fleet-groups.json:/config/fleet-groups.json:ro
+    depends_on:
+      timescaledb: { condition: service_healthy }
+      sensing-server: { condition: service_started }
+    restart: unless-stopped
+    networks: [backend]
+  office-service:
+    build: { context: ., dockerfile: enterprise/Dockerfile }
+    command: ["node", "office-service.mjs"]
+    environment:
+      DATABASE_URL: postgres://ruview:${POSTGRES_PASSWORD:?set database password}@timescaledb:5432/ruview
+      PGSSLMODE: disable
+      OFFICE_SERVICE_PORT: "8082"
+      RUVIEW_API_TOKEN: ${RUVIEW_API_TOKEN:?set backend bearer secret}
+      RUVIEW_SITE_ID: ${RUVIEW_SITE_ID:-office}
+      RUVIEW_TIMEZONE: ${RUVIEW_TIMEZONE:-Europe/Moscow}
+      RUVIEW_ZONE_CAPACITIES: ${RUVIEW_ZONE_CAPACITIES:-}
+      RUVIEW_FLEET_GROUPS: '{"canary":[1,2],"prod-group-1":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],"prod-group-2":[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]}'
+      SENSING_SERVER_URL: http://sensing-server:3000
+      RUVIEW_OTA_PUBLIC_KEY_FILE: /run/secrets/ota_public_key
+      RUVIEW_FLEET_ADAPTER_URL: ${RUVIEW_FLEET_ADAPTER_URL:-}
+      RUVIEW_FLEET_ADAPTER_TOKEN: ${RUVIEW_FLEET_ADAPTER_TOKEN:-}
+      RUVIEW_OTA_STABILIZATION_MS: ${RUVIEW_OTA_STABILIZATION_MS:-120000}
+      RUVIEW_OTA_POLL_MS: ${RUVIEW_OTA_POLL_MS:-5000}
+      RUVIEW_CALIBRATION_ZONES: ${RUVIEW_CALIBRATION_ZONES:-[]}
+      RUVIEW_CALIBRATION_ADAPTER_URL: ${RUVIEW_CALIBRATION_ADAPTER_URL:-}
+      RUVIEW_CALIBRATION_ADAPTER_TOKEN: ${RUVIEW_CALIBRATION_ADAPTER_TOKEN:-}
+      RUVIEW_NIGHT_GUARD_ZONES: ${RUVIEW_NIGHT_GUARD_ZONES:-}
+      RUVIEW_RESTRICTED_ZONES: ${RUVIEW_RESTRICTED_ZONES:-server_room,accounting}
+      RUVIEW_BOOKING_WEBHOOK_SECRET: ${RUVIEW_BOOKING_WEBHOOK_SECRET:-}
+      RUVIEW_EVENTS_WEBHOOK: ${RUVIEW_EVENTS_WEBHOOK:-}
+      RUVIEW_EVENTS_WEBHOOK_SECRET: ${RUVIEW_EVENTS_WEBHOOK_SECRET:-}
+      RUVIEW_SECURITY_WEBHOOK: ${RUVIEW_SECURITY_WEBHOOK:-}
+      RUVIEW_SECURITY_WEBHOOK_SECRET: ${RUVIEW_SECURITY_WEBHOOK_SECRET:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      RUVIEW_SYSLOG_HOST: ${RUVIEW_SYSLOG_HOST:-}
+      RUVIEW_SYSLOG_PORT: ${RUVIEW_SYSLOG_PORT:-6514}
+      RUVIEW_SYSLOG_CA: /run/secrets/syslog_ca
+      RUVIEW_MQTT_URL: ${RUVIEW_MQTT_URL:-mqtts://mosquitto:8883}
+      RUVIEW_MQTT_CA_FILE: /run/secrets/mqtt_ca
+      RUVIEW_MQTT_CERT_FILE: /run/secrets/mqtt_client_cert
+      RUVIEW_MQTT_KEY_FILE: /run/secrets/mqtt_client_key
+      RUVIEW_MQTT_USERNAME: ${RUVIEW_MQTT_USERNAME:-ruview-office}
+      RUVIEW_MQTT_PASSWORD: ${RUVIEW_MQTT_PASSWORD:-}
+      GOOGLE_CALENDAR_ACCESS_TOKEN: ${GOOGLE_CALENDAR_ACCESS_TOKEN:-}
+      GOOGLE_CALENDAR_ID: ${GOOGLE_CALENDAR_ID:-primary}
+      MICROSOFT_GRAPH_ACCESS_TOKEN: ${MICROSOFT_GRAPH_ACCESS_TOKEN:-}
+      BITRIX24_WEBHOOK_BASE: ${BITRIX24_WEBHOOK_BASE:-}
+    secrets:
+      - ota_public_key
+      - syslog_ca
+      - mqtt_ca
+      - mqtt_client_cert
+      - mqtt_client_key
+    depends_on:
+      timescaledb: { condition: service_healthy }
+      sensing-server: { condition: service_started }
+    expose: ["8082"]
+    restart: unless-stopped
+    networks: [backend]
+  timescaledb:
+    image: timescale/timescaledb:2.17.2-pg16
+    environment:
+      POSTGRES_DB: ruview
+      POSTGRES_USER: ruview
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set database password}
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+      - ./docker/prod/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U ruview -d ruview]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks: [backend]
+  mosquitto:
+    image: eclipse-mosquitto:2.0.21
+    volumes:
+      - ./docker/prod/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./docker/prod/mosquitto/acl:/mosquitto/config/acl:ro
+      - ./docker/prod/mosquitto/passwords:/mosquitto/config/passwords:ro
+      - ./docker/prod/mosquitto/certs:/mosquitto/config/certs:ro
+    expose: ["8883"]
+    ports: ["${RUVIEW_MQTT_BIND_IP:-127.0.0.1}:8883:8883"]
+    restart: unless-stopped
+    networks: [backend]
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes: ["./docker/prod/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "prometheus_data:/prometheus"]
+    expose: ["9090"]
+    restart: unless-stopped
+    networks: [backend]
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set Grafana password}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes: ["grafana_data:/var/lib/grafana"]
+    expose: ["3000"]
+    restart: unless-stopped
+    networks: [backend]
+  nginx:
+    image: nginx:1.27.3-alpine
+    ports: ["80:8080", "443:8443"]
+    volumes: ["./docker/prod/nginx/nginx.conf:/etc/nginx/nginx.conf:ro", "./docker/prod/nginx/certs:/etc/nginx/certs:ro"]
+    depends_on: [sensing-server, authz]
+    restart: unless-stopped
+    networks: [backend]
+networks:
+  backend:
+    driver: bridge
+volumes:
+  timescale_data: {}
+  prometheus_data: {}
+  grafana_data: {}
+secrets:
+  ota_public_key:
+    file: ${RUVIEW_OTA_PUBLIC_KEY_FILE:?set OTA Ed25519 public key file}
+  syslog_ca:
+    file: ${RUVIEW_SYSLOG_CA_FILE:?set Syslog TLS CA file}
+  mqtt_ca:
+    file: ${RUVIEW_MQTT_CA_FILE:?set MQTT CA file}
+  mqtt_client_cert:
+    file: ${RUVIEW_MQTT_CLIENT_CERT_FILE:?set MQTT client certificate}
+  mqtt_client_key:
+    file: ${RUVIEW_MQTT_CLIENT_KEY_FILE:?set MQTT client key}

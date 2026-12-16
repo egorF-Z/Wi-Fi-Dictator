@@ -4505,7 +4505,11 @@ fn extract_features_from_frame(
     let signal_quality = (snr_quality * 0.6 + stability * 0.4).clamp(0.0, 1.0);
 
     // ── Breathing rate estimation ──
-    let breathing_rate_hz = estimate_breathing_rate_hz(frame_history, sample_rate_hz);
+    let breathing_rate_hz = if experimental_env_enabled(EXPERIMENTAL_VITALS_ENV) {
+        estimate_breathing_rate_hz(frame_history, sample_rate_hz)
+    } else {
+        0.0
+    };
 
     let features = FeatureInfo {
         mean_rssi,
@@ -5323,11 +5327,7 @@ async fn wifi_task(state: SharedState, tick_ms: u64) {
             0.05
         };
 
-        let raw_vitals = s
-            .vital_detector
-            .process_frame(&frame.amplitudes, &frame.phases);
-        let vitals = smooth_vitals(&mut s, &raw_vitals);
-        s.latest_vitals = vitals.clone();
+        update_vitals_if_enabled(&mut s, &frame.amplitudes, &frame.phases);
 
         let feat_variance = features.variance;
 
@@ -5493,11 +5493,7 @@ async fn windows_wifi_fallback_tick(state: &SharedState, seq: u32) {
         0.05
     };
 
-    let raw_vitals = s
-        .vital_detector
-        .process_frame(&frame.amplitudes, &frame.phases);
-    let vitals = smooth_vitals(&mut s, &raw_vitals);
-    s.latest_vitals = vitals.clone();
+    update_vitals_if_enabled(&mut s, &frame.amplitudes, &frame.phases);
 
     let feat_variance = features.variance;
 
@@ -7999,7 +7995,14 @@ async fn health_system(State(state): State<SharedState>) -> Json<serde_json::Val
                 "status": if s.effective_source().ends_with(":offline") { "degraded" } else { "healthy" },
                 "message": format!("Source: {}", s.effective_source())
             },
-            "pose": { "status": "healthy", "message": "WiFi-derived pose estimation" },
+            "pose": {
+                "status": if experimental_env_enabled(EXPERIMENTAL_POSE_ENV) { "experimental" } else { "disabled" },
+                "message": if experimental_env_enabled(EXPERIMENTAL_POSE_ENV) {
+                    "Experimental pose output is enabled by operator opt-in"
+                } else {
+                    "Pose output is disabled by default"
+                }
+            },
             "stream": stream_health_component(&s, std::time::Instant::now()),
         },
         "metrics": {
@@ -8031,6 +8034,117 @@ async fn health_metrics(State(state): State<SharedState>) -> Json<serde_json::Va
     }))
 }
 
+/// Prometheus exposition endpoint. Keep labels and values aggregate-only so
+/// scrapes cannot leak sensor identifiers or person-level information.
+async fn prometheus_metrics(State(state): State<SharedState>) -> impl IntoResponse {
+    let s = state.read().await;
+    let now = std::time::Instant::now();
+    let active_nodes = s.node_states.values().filter(|node| node_is_fresh(node, now)).count();
+    let update_rate = s.update_rate.rate_hz(now);
+    let body = render_prometheus_metrics(s.tick, update_rate, active_nodes, s.ws_clients.get());
+
+    ([(axum::http::header::CONTENT_TYPE, "text/plain; version=0.0.4; charset=utf-8")], body)
+}
+
+fn render_prometheus_metrics(tick: u64, update_rate: f64, active_nodes: usize, clients: usize) -> String {
+    use std::fmt::Write;
+
+    let mut body = String::with_capacity(512);
+    let _ = writeln!(body, "# HELP ruview_sensing_ticks_total Sensing update ticks since process start");
+    let _ = writeln!(body, "# TYPE ruview_sensing_ticks_total counter");
+    let _ = writeln!(body, "ruview_sensing_ticks_total {tick}");
+    let _ = writeln!(body, "# HELP ruview_sensing_updates_per_second Measured sensing update rate over the rolling window");
+    let _ = writeln!(body, "# TYPE ruview_sensing_updates_per_second gauge");
+    let _ = writeln!(body, "ruview_sensing_updates_per_second {:.3}", update_rate.max(0.0));
+    let _ = writeln!(body, "# HELP ruview_sensor_nodes_online Number of fresh sensor nodes");
+    let _ = writeln!(body, "# TYPE ruview_sensor_nodes_online gauge");
+    let _ = writeln!(body, "ruview_sensor_nodes_online {active_nodes}");
+    let _ = writeln!(body, "# HELP ruview_websocket_clients Number of connected browser clients");
+    let _ = writeln!(body, "# TYPE ruview_websocket_clients gauge");
+    let _ = writeln!(body, "ruview_websocket_clients {clients}");
+    body
+}
+
+const EXPERIMENTAL_POSE_ENV: &str = "ENABLE_EXPERIMENTAL_POSE";
+const EXPERIMENTAL_VITALS_ENV: &str = "ENABLE_EXPERIMENTAL_VITALS";
+
+fn experimental_env_enabled(name: &str) -> bool {
+    experimental_value_enabled(std::env::var(name).ok().as_deref())
+}
+
+fn experimental_value_enabled(value: Option<&str>) -> bool {
+    value
+        .map(str::trim)
+        .map(str::to_ascii_lowercase)
+        .is_some_and(|value| matches!(value.as_str(), "1" | "true"))
+}
+
+fn experimental_flag_for_path(path: &str) -> Option<&'static str> {
+    if path == "/api/v1/vital-signs" || path == "/api/v1/edge-vitals" {
+        Some(EXPERIMENTAL_VITALS_ENV)
+    } else if path == "/api/v1/stream/pose"
+        || path == "/api/v1/pose"
+        || path.starts_with("/api/v1/pose/")
+    {
+        Some(EXPERIMENTAL_POSE_ENV)
+    } else {
+        None
+    }
+}
+
+fn experimental_path_enabled(path: &str) -> bool {
+    experimental_flag_for_path(path).map_or(true, experimental_env_enabled)
+}
+
+fn update_vitals_if_enabled(state: &mut AppStateInner, amplitudes: &[f64], phases: &[f64]) {
+    if experimental_env_enabled(EXPERIMENTAL_VITALS_ENV) {
+        let raw = state.vital_detector.process_frame(amplitudes, phases);
+        state.latest_vitals = smooth_vitals(state, &raw);
+    } else {
+        // Do not retain derived biometrics when the experimental feature is off.
+        state.latest_vitals = VitalSigns::default();
+    }
+}
+
+async fn gate_experimental_endpoints(
+    request: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> axum::response::Response {
+    if experimental_path_enabled(request.uri().path()) {
+        next.run(request).await
+    } else {
+        StatusCode::NOT_FOUND.into_response()
+    }
+}
+
+#[cfg(test)]
+mod enterprise_metrics_tests {
+    use super::*;
+
+    #[test]
+    fn metrics_export_aggregate_values_without_node_labels() {
+        let text = render_prometheus_metrics(123, 24.5, 40, 2);
+        assert!(text.contains("ruview_sensing_ticks_total 123"));
+        assert!(text.contains("ruview_sensor_nodes_online 40"));
+        assert!(text.contains("ruview_websocket_clients 2"));
+        assert!(!text.contains("node=\""));
+        assert!(!text.contains("csi="));
+    }
+
+    #[test]
+    fn experimental_routes_are_bound_to_separate_default_off_flags() {
+        assert_eq!(experimental_flag_for_path("/api/v1/pose/current"), Some(EXPERIMENTAL_POSE_ENV));
+        assert_eq!(experimental_flag_for_path("/api/v1/stream/pose"), Some(EXPERIMENTAL_POSE_ENV));
+        assert_eq!(experimental_flag_for_path("/api/v1/vital-signs"), Some(EXPERIMENTAL_VITALS_ENV));
+        assert_eq!(experimental_flag_for_path("/api/v1/zones"), None);
+        assert!(!experimental_value_enabled(None));
+        assert!(!experimental_value_enabled(Some("false")));
+        assert!(!experimental_value_enabled(Some("0")));
+        assert!(experimental_value_enabled(Some("true")));
+        assert!(experimental_value_enabled(Some("1")));
+    }
+}
+
 async fn api_info(State(state): State<SharedState>) -> Json<serde_json::Value> {
     let s = state.read().await;
     Json(serde_json::json!({
@@ -8040,7 +8154,9 @@ async fn api_info(State(state): State<SharedState>) -> Json<serde_json::Value> {
         "source": s.effective_source(),
         "features": {
             "wifi_sensing": true,
-            "pose_estimation": true,
+            "pose_estimation": experimental_env_enabled(EXPERIMENTAL_POSE_ENV),
+            "vital_signs": experimental_env_enabled(EXPERIMENTAL_VITALS_ENV),
+            "experimental_pose_opt_in_required": true,
             "signal_processing": true,
             "ruvector": true,
             "streaming": true,
@@ -8161,6 +8277,30 @@ async fn zones_endpoint(State(state): State<SharedState>) -> Json<serde_json::Va
     let update = s.latest_update.clone();
     s.source_fusion.refresh_csi(update.as_ref(), &source);
     Json(s.source_fusion.zones_json(now_ms))
+}
+
+/// Minimal meeting-room view for employee accounts. Deliberately excludes
+/// probabilities, source evidence, node identifiers, and sensing diagnostics.
+async fn room_status_endpoint(State(state): State<SharedState>) -> Json<serde_json::Value> {
+    let now_ms = chrono::Utc::now().timestamp_millis();
+    let mut s = state.write().await;
+    let source = s.effective_source();
+    let update = s.latest_update.clone();
+    s.source_fusion.refresh_csi(update.as_ref(), &source);
+    let zones = s.source_fusion.zones(now_ms);
+    let rooms: Vec<_> = zones
+        .into_iter()
+        .filter_map(|zone| {
+            let room_id = zone.room.clone()?;
+            let status = match zone.presence_probability {
+                Some(probability) if probability >= 0.65 => "occupied",
+                Some(probability) if probability <= 0.35 => "free",
+                _ => "unknown",
+            };
+            Some(serde_json::json!({"room_id": room_id, "status": status}))
+        })
+        .collect();
+    Json(serde_json::json!({"rooms": rooms, "timestamp_ms": now_ms}))
 }
 
 /// ADR-426 D5: status of the default-off ruv-FANN shadow. Diagnostic only.
@@ -11226,6 +11366,7 @@ async fn nodes_endpoint(State(state): State<SharedState>) -> Json<serde_json::Va
             serde_json::json!({
                 "node_id": id,
                 "status": status,
+                "engine_error_count": s.engine_bridge.engine_error_count(),
                 "last_seen_ms": elapsed_ms,
                 "csi_status": csi_status,
                 "csi_last_seen_ms": csi_elapsed_ms,
@@ -12776,7 +12917,11 @@ async fn udp_receiver_task(
                     continue;
                 }
                 // ADR-039: Try edge vitals packet first (magic 0xC511_0002).
-                if let Some(vitals) = parse_esp32_vitals(&buf[..len]) {
+                if let Some(mut vitals) = parse_esp32_vitals(&buf[..len]) {
+                    if !experimental_env_enabled(EXPERIMENTAL_VITALS_ENV) {
+                        vitals.breathing_rate_bpm = 0.0;
+                        vitals.heartrate_bpm = 0.0;
+                    }
                     debug!(
                         "ESP32 vitals from {src}: node={} br={:.1} hr={:.1} pres={}",
                         vitals.node_id,
@@ -13080,7 +13225,13 @@ async fn udp_receiver_task(
                 // fused-vitals frames on the C6+mmWave config. The reassign of
                 // WASM_OUTPUT_MAGIC → 0xC511_0007 (firmware side) plus this
                 // dedicated parser resolve the collision.
-                if let Some(fused) = parse_edge_fused_vitals(&buf[..len]) {
+                if let Some(mut fused) = parse_edge_fused_vitals(&buf[..len]) {
+                    if !experimental_env_enabled(EXPERIMENTAL_VITALS_ENV) {
+                        fused.breathing_rate_bpm = 0.0;
+                        fused.heartrate_bpm = 0.0;
+                        fused.mmwave_hr_bpm = 0.0;
+                        fused.mmwave_br_bpm = 0.0;
+                    }
                     debug!(
                         "Edge fused vitals from {src}: node={} br={:.1} hr={:.1} \
                          mmwave_targets={} fusion_conf={}",
@@ -13312,11 +13463,17 @@ async fn udp_receiver_task(
                         ns.br_buffer.clear();
                     }
 
-                    let raw_vitals = ns
-                        .vital_detector
-                        .process_frame(&frame.amplitudes, &frame.phases);
-                    let vitals = smooth_vitals_node(ns, &raw_vitals);
-                    ns.latest_vitals = vitals.clone();
+                    let vitals = if experimental_env_enabled(EXPERIMENTAL_VITALS_ENV) {
+                        let raw = ns
+                            .vital_detector
+                            .process_frame(&frame.amplitudes, &frame.phases);
+                        let smoothed = smooth_vitals_node(ns, &raw);
+                        ns.latest_vitals = smoothed.clone();
+                        smoothed
+                    } else {
+                        ns.latest_vitals = VitalSigns::default();
+                        VitalSigns::default()
+                    };
 
                     // DynamicMinCut person estimation from subcarrier correlation.
                     let corr_persons = estimate_persons_from_correlation(&ns.frame_history);
@@ -13676,11 +13833,7 @@ async fn simulated_data_task(state: SharedState, tick_ms: u64) {
             0.05
         };
 
-        let raw_vitals = s
-            .vital_detector
-            .process_frame(&frame.amplitudes, &frame.phases);
-        let vitals = smooth_vitals(&mut s, &raw_vitals);
-        s.latest_vitals = vitals.clone();
+        update_vitals_if_enabled(&mut s, &frame.amplitudes, &frame.phases);
 
         let frame_amplitudes = frame.amplitudes.clone();
         let frame_n_sub = frame.n_subcarriers;
@@ -15426,6 +15579,7 @@ async fn main() {
         .route("/health/ready", get(health_ready))
         .route("/health/version", get(health_version))
         .route("/health/metrics", get(health_metrics))
+        .route("/metrics", get(prometheus_metrics))
         // API info
         .route("/api/v1/info", get(api_info))
         .route("/api/v1/status", get(health_ready))
@@ -15485,6 +15639,7 @@ async fn main() {
         .route("/api/v1/pose/zones/summary", get(pose_zones_summary))
         // ADR-424: any-source readings in, fused per-zone presence out.
         .route("/api/v1/zones", get(zones_endpoint))
+        .route("/api/v1/zones/rooms", get(room_status_endpoint))
         .route("/api/v1/sources/readings", post(ingest_source_readings))
         .route("/api/v1/shadow/fann", get(fann_shadow_status))
         .route("/api/v1/pose/activities", get(pose_activities))
@@ -15608,7 +15763,8 @@ async fn main() {
         .layer(axum::middleware::from_fn_with_state(
             host_allowlist.clone(),
             wifi_densepose_sensing_server::host_validation::require_allowed_host,
-        ));
+        ))
+        .layer(axum::middleware::from_fn(gate_experimental_endpoints));
 
     let http_addr = SocketAddr::from((bind_ip, args.http_port));
     let http_listener = tokio::net::TcpListener::bind(http_addr)

@@ -20,6 +20,7 @@ use std::path::PathBuf;
 
 const COG_ID: &str = "pose-estimation";
 const COG_VERSION: &str = env!("CARGO_PKG_VERSION");
+const EXPERIMENTAL_POSE_ENV: &str = "ENABLE_EXPERIMENTAL_POSE";
 
 #[derive(Parser)]
 #[command(name = COG_ID, version = COG_VERSION)]
@@ -95,6 +96,7 @@ fn cmd_manifest() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn cmd_health() -> Result<(), Box<dyn std::error::Error>> {
+    ensure_experimental_pose_enabled()?;
     let engine = InferenceEngine::new()?;
     let synthetic = SyntheticInput;
     let out = engine.infer(&synthetic.as_window())?;
@@ -110,6 +112,7 @@ fn cmd_run(
     config_path: PathBuf,
     adapter: Option<PathBuf>,
 ) -> Result<(), Box<dyn std::error::Error>> {
+    ensure_experimental_pose_enabled()?;
     let cfg = CogConfig::load(&config_path)?;
     emit_event(&Event::run_started(COG_ID, &cfg));
 
@@ -137,4 +140,38 @@ fn cmd_run(
         .build()?;
     rt.block_on(cog_pose_estimation::runtime::run_loop(cfg, engine))?;
     Ok(())
+}
+
+fn ensure_experimental_pose_enabled() -> Result<(), Box<dyn std::error::Error>> {
+    let enabled = experimental_pose_enabled(std::env::var(EXPERIMENTAL_POSE_ENV).ok().as_deref());
+    if enabled {
+        Ok(())
+    } else {
+        Err(format!(
+            "experimental pose inference is disabled; set {EXPERIMENTAL_POSE_ENV}=true only for an explicitly approved evaluation"
+        )
+        .into())
+    }
+}
+
+fn experimental_pose_enabled(value: Option<&str>) -> bool {
+    value
+        .map(str::trim)
+        .map(str::to_ascii_lowercase)
+        .is_some_and(|value| matches!(value.as_str(), "1" | "true"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn experimental_pose_requires_an_explicit_opt_in() {
+        assert!(!experimental_pose_enabled(None));
+        for value in ["", "false", "0", "yes"] {
+            assert!(!experimental_pose_enabled(Some(value)));
+        }
+        assert!(experimental_pose_enabled(Some("1")));
+        assert!(experimental_pose_enabled(Some("TRUE ")));
+    }
 }

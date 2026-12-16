@@ -58,7 +58,12 @@ Loss curve: 0.181 (epoch 0) → 0.014 (epoch 399), eval loss 0.010. **400 epochs
 - Re-train with the same Candle pipeline (already validated to converge in seconds on RTX 5080).
 - Hailo HEF export via the Dataflow Compiler on a self-hosted runner.
 
-The cog's runtime inference path is currently a centred-skeleton stub returning `confidence=0`. Wiring the `pose_v1.safetensors` weights into `src/inference.rs` is the next code change — separate PR.
+Pose estimation is experimental and disabled by default. `health` and `run`
+require `ENABLE_EXPERIMENTAL_POSE=true`; they also require a loadable model
+artifact. Missing weights are a hard error and never produce placeholder pose
+frames. The checked-in `pose_v1.safetensors` has limited validation evidence
+(see `docs/benchmarks/pose-estimation-cog.md`) and must not be used to claim
+enterprise occupancy accuracy.
 
 ## See also
 

@@ -1,0 +1,1 @@
+{"name":"ruview-enterprise-services","private":true,"type":"module","scripts":{"test":"node --test *.test.mjs"},"dependencies":{"mqtt":"5.10.4","pg":"8.13.1"}}

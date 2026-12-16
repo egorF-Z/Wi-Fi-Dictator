@@ -11,10 +11,8 @@
 //!     Linear(128 -> 256) -> ReLU
 //!     Linear(256 -> 34)  -> sigmoid -> reshape [17, 2]
 //!
-//! When the safetensors file is missing the engine falls back to a
-//! centred-skeleton baseline with `confidence=0` so the cog still
-//! satisfies the ADR-100 runtime contract and the dashboard surfaces
-//! "no model yet" instead of dropping frames silently.
+//! Missing weights are a hard error. This prevents a placeholder skeleton from
+//! being presented downstream as a pose observation.
 
 use candle_core::{DType, Device, Tensor};
 use candle_nn::{Conv1d, Conv1dConfig, Linear, Module, VarBuilder};
@@ -265,7 +263,7 @@ impl PoseNet {
 }
 
 pub struct InferenceEngine {
-    inner: Option<Arc<LoadedModel>>,
+    inner: Arc<LoadedModel>,
     device: Device,
     artifact_hash: [u8; 32],
 }
@@ -278,8 +276,7 @@ impl InferenceEngine {
     /// Create an engine. Tries to load weights from `cog/artifacts/pose_v1.safetensors`
     /// (relative to current dir or the cog install dir under
     /// `/var/lib/cognitum/apps/pose-estimation/`). Returns a usable
-    /// engine either way — without weights, `infer` produces the
-    /// stub output.
+    /// engine only when a model artifact is present and loadable.
     pub fn new() -> Result<Self, Box<dyn std::error::Error>> {
         Self::with_weights(default_weights_path().as_deref())
     }
@@ -291,8 +288,7 @@ impl InferenceEngine {
     }
 
     /// Create an engine with a specific weights path (used by `--config`
-    /// in `cog-pose-estimation run`). If `weights_path` is `None`, the
-    /// stub fallback is used.
+    /// in `cog-pose-estimation run`). Missing weights are rejected.
     pub fn with_weights(weights_path: Option<&Path>) -> Result<Self, Box<dyn std::error::Error>> {
         Self::with_weights_and_adapter(weights_path, None)
     }
@@ -312,7 +308,7 @@ impl InferenceEngine {
         let device = pick_device();
         let artifact_hash = combined_artifact_hash(weights_path, adapter_path)?;
         let inner = match weights_path {
-            Some(p) if p.exists() => {
+            Some(p) if p.is_file() => {
                 // SAFETY: `from_mmaped_safetensors` mmaps the file for the
                 // VarBuilder's lifetime. We don't modify the file while the
                 // VarBuilder is alive, and the file is read-only on disk on
@@ -326,9 +322,14 @@ impl InferenceEngine {
                         net.adapter = Some(PoseLora::load(ap, &device)?);
                     }
                 }
-                Some(Arc::new(LoadedModel { net }))
+                Arc::new(LoadedModel { net })
             }
-            _ => None,
+            Some(path) => {
+                return Err(format!("pose model weights are missing or not a file: {}", path.display()).into());
+            }
+            None => {
+                return Err("pose model weights are required; no model artifact was found".into());
+            }
         };
         Ok(Self {
             inner,
@@ -339,23 +340,18 @@ impl InferenceEngine {
 
     /// Whether a per-room calibration adapter is currently attached.
     pub fn is_calibrated(&self) -> bool {
-        self.inner
-            .as_ref()
-            .map(|m| m.net.adapter.is_some())
-            .unwrap_or(false)
+        self.inner.net.adapter.is_some()
     }
 
     /// Where the weights actually came from. Useful for the run.started event.
     pub fn backend(&self) -> &'static str {
-        match (&self.inner, &self.device) {
-            (Some(_), Device::Cuda(_)) => "candle-cuda",
-            (Some(_), _) => "candle-cpu",
-            (None, _) => "stub",
+        match &self.device {
+            Device::Cuda(_) => "candle-cuda",
+            _ => "candle-cpu",
         }
     }
 
-    /// SHA-256 identity of the base weights and optional adapter, or zero for
-    /// the explicit no-model stub.
+    /// SHA-256 identity of the base weights and optional adapter.
     #[must_use]
     pub const fn artifact_hash(&self) -> [u8; 32] {
         self.artifact_hash
@@ -371,21 +367,13 @@ impl InferenceEngine {
             .into());
         }
 
-        let Some(model) = &self.inner else {
-            // Stub fallback — model not loaded.
-            return Ok(PoseOutput {
-                keypoints: vec![0.5f32; OUTPUT_KEYPOINTS * 2],
-                confidence: 0.0,
-            });
-        };
-
         // Build [1, 56, 20] tensor from the flat row-major buffer.
         let t = Tensor::from_slice(
             &window.data,
             (1, INPUT_SUBCARRIERS, INPUT_TIMESTEPS),
             &self.device,
         )?;
-        let out = model.net.forward(&t)?; // [1, 34]
+        let out = self.inner.net.forward(&t)?; // [1, 34]
         let flat: Vec<f32> = out.flatten_all()?.to_vec1()?;
         // Confidence from pose_v1 is a published constant rather than per-frame —
         // the trained model has no confidence head (the head emits 34 keypoint

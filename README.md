@@ -1,5 +1,12 @@
 # π RuView
 
+> **Enterprise office deployment:** the production Compose profile, privacy-
+> bounded aggregate storage, JWT/OIDC roles, fleet workflows, and office
+> integrations are documented in [`docs/ENTERPRISE_DEPLOYMENT.md`](docs/ENTERPRISE_DEPLOYMENT.md).
+> Current sensing count/calibration and hardware OTA adapters require a site
+> integration and measured acceptance run; synthetic load is not an accuracy
+> claim.
+
 <p align="center">
   <a href="https://cognitum.one/seed">
     <img src="assets/ruview-hero-h3-v3.gif" alt="RuView - WiFi DensePose — animated visualization of real-time pose estimation, breathing, and heart-rate sensing through WiFi" width="100%">
@@ -796,6 +803,7 @@ Start with the user, build, and calibration guides; expand for the full referenc
 |----------|-------------|
 | [User Guide](docs/user-guide.md) | Step-by-step guide: installation, first run, API usage, hardware setup, training |
 | [Build Guide](docs/build-guide.md) | Building from source (Rust and Python) |
+| [Enterprise Office Deployment](docs/ENTERPRISE_DEPLOYMENT.md) | Multi-zone pilot, sensor VLANs, fleet sizing, synthetic load test, and current production gaps |
 | [Calibration & Room Training Guide](docs/calibration-guide.md) | What `calibrate`/`enroll`/`train-room` actually enforce: minimum frame counts, per-anchor quality gates, the pet/small-motion presence-detection caveat, and empty-room baseline conditions — grounded in the real code, not just ADR-135/151 |
 | [Trust State & Engine Errors](docs/trust-and-engine-errors.md) | What `engine_error_count` and `demoted` mean on `/api/v1/status`, exact trigger conditions, the current diagnostic gap (no per-cause breakdown), the `WDP_GUARD_INTERVAL_US` recovery path, and why a converted Hugging Face model isn't shown to be the cause in code |
 | [**Home Assistant + Matter Integration**](docs/integrations/home-assistant.md) | **Works with Home Assistant** via MQTT auto-discovery + **Works with Matter** (Apple Home / Google Home / Alexa / SmartThings) — full entity catalog, 3 starter blueprints, Lovelace dashboards, privacy mode, threshold tuning ([ADR-115](docs/adr/ADR-115-home-assistant-integration.md)). |
@@ -825,6 +833,7 @@ Start with the user, build, and calibration guides; expand for the full referenc
 > - ESP32-C3 and original ESP32 are not supported (single-core, insufficient for CSI DSP)
 > - Single ESP32 deployments have limited spatial resolution — use 2+ nodes or add a [Cognitum Seed](https://cognitum.one) for best results
 > - Camera-free pose accuracy is limited (PCK@20 ≈ 2.5% with proxy labels) — [camera ground-truth training](docs/adr/ADR-079-camera-ground-truth-training.md) targets **35%+ PCK@20**; the pipeline is implemented, but the data-collection and evaluation phases (ADR-079 P7–P9) are still pending.
+> - Enterprise office operation still needs business-role RBAC, aggregate database persistence, verified room-event debounce, calendar/BMS integrations, and coordinated signed OTA rollout. See the [enterprise deployment guide](docs/ENTERPRISE_DEPLOYMENT.md).
 >
 > Contributions and bug reports welcome at [Issues](https://github.com/ruvnet/RuView/issues).
 

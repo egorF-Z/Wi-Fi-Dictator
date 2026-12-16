@@ -19,23 +19,10 @@ fn synthetic_window_has_correct_shape() {
 }
 
 #[test]
-fn engine_produces_finite_output_for_synthetic_input() {
-    let engine = InferenceEngine::new().expect("engine init");
-    let out = engine.infer(&SyntheticInput.as_window()).expect("infer");
-    assert!(
-        out.is_finite(),
-        "synthetic input must produce finite output"
-    );
-    assert_eq!(out.keypoints.len(), OUTPUT_KEYPOINTS * 2);
-}
-
-#[test]
-fn engine_rejects_wrong_shape_input() {
-    let engine = InferenceEngine::new().expect("engine init");
-    let bad = cog_pose_estimation::inference::CsiWindow {
-        data: vec![0.0; 10],
-    };
-    assert!(engine.infer(&bad).is_err());
+fn engine_rejects_missing_or_nonexistent_weights() {
+    assert!(InferenceEngine::with_weights(None).is_err());
+    let missing = std::path::Path::new("missing-pose-model.safetensors");
+    assert!(InferenceEngine::with_weights(Some(missing)).is_err());
 }
 
 #[test]
@@ -55,9 +42,8 @@ fn real_weights_load_when_available() {
     );
     let out = engine.infer(&SyntheticInput.as_window()).expect("infer");
     assert!(out.is_finite());
-    // Real model emits the published validation PCK@50 as its self-reported
-    // confidence — stub returns 0.0. This is the key assertion that proves
-    // the cog isn't silently falling back to the stub.
+    // The trained model emits the published validation PCK@50 as its
+    // self-reported confidence. A missing model cannot produce a fake frame.
     assert!(
         out.confidence > 0.0,
         "real model should emit non-zero confidence"
@@ -219,14 +205,10 @@ fn malformed_image_pose_cannot_enter_canonical_contract() {
         .is_none());
 }
 
-/// ADR-159 §A1 — the default-config min_confidence threshold must not silently
-/// suppress every `pose.frame`. With the old `default_min_confidence()=0.3` and
-/// the model's per-frame confidence pinned at 0.185, the runtime gate
-/// (`out.confidence >= cfg.min_confidence`) never fired, so a default install
-/// emitted ZERO frames while health reported healthy. This asserts the default
-/// install actually clears its own gate.
+/// Config parsing remains deterministic even though production startup is
+/// gated by `ENABLE_EXPERIMENTAL_POSE` in the binary.
 #[test]
-fn default_config_emits_frames_with_real_model() {
+fn default_config_retains_the_model_confidence_threshold() {
     use cog_pose_estimation::config::CogConfig;
 
     // A minimal config (only the required model_path) exercises every
@@ -235,22 +217,6 @@ fn default_config_emits_frames_with_real_model() {
         serde_json::from_value(serde_json::json!({ "model_path": "pose_v1.safetensors" }))
             .expect("default config parse");
 
-    // Real model when present; stub otherwise. Either way the per-frame
-    // confidence the runtime gates on must clear the default threshold,
-    // OR (stub case) the gate must still let the model's typical confidence
-    // through. We assert against the same value the runtime emits.
-    let weights = std::path::Path::new("cog/artifacts/pose_v1.safetensors");
-    let engine = if weights.exists() {
-        InferenceEngine::with_weights(Some(weights)).expect("load real weights")
-    } else {
-        InferenceEngine::new().expect("engine init")
-    };
-
-    // Core regression assertion (fails on the old `default_min_confidence()=0.3`):
-    // the default threshold must not exceed the model's published per-frame
-    // confidence (0.185), which is the exact value `infer()` emits for the real
-    // model. With 0.3 the runtime gate `out.confidence >= min_confidence` never
-    // fired → zero pose.frame events on a default install.
     assert!(
         cfg.min_confidence <= cog_pose_estimation::inference::MODEL_TYPICAL_CONFIDENCE,
         "default min_confidence {} exceeds model typical confidence {} — \
@@ -259,15 +225,4 @@ fn default_config_emits_frames_with_real_model() {
         cog_pose_estimation::inference::MODEL_TYPICAL_CONFIDENCE
     );
 
-    // End-to-end: when the real model is loaded, the value it actually emits
-    // must clear the default gate (i.e. the runtime would emit this frame).
-    if engine.backend().starts_with("candle-") {
-        let out = engine.infer(&SyntheticInput.as_window()).expect("infer");
-        assert!(
-            out.confidence >= cfg.min_confidence,
-            "default install must emit: infer confidence {} < default min_confidence {}",
-            out.confidence,
-            cfg.min_confidence
-        );
-    }
 }

@@ -23,6 +23,9 @@ services:
       - "5005:5005/udp"
     environment:
       - RUST_LOG=info
+      # Pose and biometric/vitals outputs are experimental and default off.
+      - ENABLE_EXPERIMENTAL_POSE=${ENABLE_EXPERIMENTAL_POSE:-false}
+      - ENABLE_EXPERIMENTAL_VITALS=${ENABLE_EXPERIMENTAL_VITALS:-false}
       # CSI_SOURCE controls the data source for the sensing server.
       # Options: auto (default) — probe for ESP32 UDP then host WiFi; **fail
       #                           hard with exit 78 if neither is detected**.
