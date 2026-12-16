@@ -32,9 +32,9 @@ enabled. This matches the operator opt-in posture for class-1 fields.
   "payload_off": "false",
   "device": {
     "identifiers": ["ruview_<node_id_hash>"],
-    "name": "RuView BFLD Node",
+    "name": "Wi-Fi Dictator BFLD Node",
     "model": "wifi-densepose-bfld",
-    "manufacturer": "RuView"
+    "manufacturer": "Wi-Fi Dictator"
   }
 }
 ```
@@ -223,7 +223,7 @@ ruview/<node_id>/bfld/events/bfld_update
 
 ### 5.2 cognitum-rvf-agent Role
 
-The `cognitum-rvf-agent` (port 9004) handles cross-node RVF (RuView Frame) container
+The `cognitum-rvf-agent` (port 9004) handles cross-node RVF (Wi-Fi Dictator Frame) container
 events. For BFLD, it receives federated presence/motion/count events and can correlate
 them for multi-room occupancy (e.g., "person moved from living room node to kitchen
 node"). It does not receive or need identity information to perform this correlation —

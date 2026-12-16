@@ -2,7 +2,7 @@
 
 - **Status**: proposed
 - **Date**: 2026-10-03
-- **Deciders**: RuView maintainers
+- **Deciders**: Wi-Fi Dictator maintainers
 - **Tags**: rf, gaussian, spatial, evidence, wire-format, interop
 - **Related**: ADR-273 (unified RF world model), ADR-275 (RF-aware Gaussian
   memory), ADR-142 (temporal voxel evidence). Origin of the wire format:
@@ -22,9 +22,9 @@ an occupancy octree and promotes stable geometry (walls, furniture) into room
 models. That engine reads a versioned JSONL format, `spatial.evidence.v1`,
 specified in WeftOS ADR-107 §7.
 
-RuView should be able to feed it without depending on it, and without a
+Wi-Fi Dictator should be able to feed it without depending on it, and without a
 reader of this repository having to go to another project to learn what the
-export writes. This ADR records the part of the contract RuView emits.
+export writes. This ADR records the part of the contract Wi-Fi Dictator emits.
 
 ## Decision
 
@@ -36,7 +36,7 @@ export writes. This ADR records the part of the contract RuView emits.
    does not mirror the other v1 types and rejects them as unknown when
    parsing.
 3. Every record is validated against the v1 rules below before it is
-   serialised, so a bad value fails in RuView rather than in the consumer.
+   serialised, so a bad value fails in Wi-Fi Dictator rather than in the consumer.
 4. If WeftOS ADR-107 §7 changes the envelope or either RF body, this ADR is
    amended in the same change that updates the crate.
 
@@ -75,7 +75,7 @@ east, the same sense.
 | `occupancy` | peak extinction, nepers/m, in [0, 1e6] |
 | `confidence` | [0, 1] |
 | `motion` | `static`, `slow` or `fast` |
-| `role`? | `absorber` or `reflector`; set only on priors sent back to RuView |
+| `role`? | `absorber` or `reflector`; set only on priors sent back to Wi-Fi Dictator |
 
 The exporter maps `RfGaussian` field for field. `uncertainty_m` is the
 geometric mean of the three σ, clamped to the envelope range, because
@@ -117,7 +117,7 @@ v2 line as a version mismatch.
 
 ## Consequences
 
-- RuView output can feed a spatial evidence engine with no new runtime
+- Wi-Fi Dictator output can feed a spatial evidence engine with no new runtime
   dependency, and the contract is readable from this repository.
 - The engine can send promoted walls and objects back as `rf_gaussian`
   priors with a `role`. That gives ADR-275's inverse update a geometric

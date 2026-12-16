@@ -1,4 +1,4 @@
-# ADR-320: RuView sensor HAL — abstract all sensing hardware to one Observation type
+# ADR-320: Wi-Fi Dictator sensor HAL — abstract all sensing hardware to one Observation type
 
 - **Status**: Accepted — initial implementation (ADR-300 phase 2)
 - **Date**: 2026-08-11
@@ -15,7 +15,7 @@ fusion (ADR-311)**, which resolves many observations into one world state. It
 closes the "identify the hardware" clause of the ADR-300 acceptance test that
 phase 1 leaves open.
 
-RuView's strategic ceiling is set by how tightly it is coupled to WiFi CSI.
+Wi-Fi Dictator's strategic ceiling is set by how tightly it is coupled to WiFi CSI.
 Every new modality today lands as a bespoke ingest path with its own frame
 shape, its own provenance handling, and its own place in the pipeline. That is
 the difference between "a WiFi-DensePose project" and "an open
@@ -48,7 +48,7 @@ only a provenance-bearing, evidence-labelled `Observation`.
 
 1. **Continue adding per-modality ingest paths.** Rejected: O(modalities) bespoke
    pipelines, each re-encoding provenance and evidence, each a place the ladder
-   can be dropped — and it keeps RuView categorically a WiFi project.
+   can be dropped — and it keeps Wi-Fi Dictator categorically a WiFi project.
 2. **Force every modality into the ADR-274/279 RF tensor/frame.** Rejected: the
    ADR-279 lesson is precisely that premature canonicalization discards
    information (bandwidth, antenna structure, phase). A camera, lidar, or IMU
@@ -104,7 +104,7 @@ only `Observation`s.
 
 ### Category and honesty discipline
 
-- This ADR changes RuView's category from a WiFi-DensePose pipeline to an open
+- This ADR changes Wi-Fi Dictator's category from a WiFi-DensePose pipeline to an open
   spatial-intelligence operating layer, but it makes **no accuracy claim**: the
   HAL delivers a uniform ingest boundary, not a detector. Any capability of a
   newly-connected sensor is still gated by ADR-302 and certified by ADR-318 for

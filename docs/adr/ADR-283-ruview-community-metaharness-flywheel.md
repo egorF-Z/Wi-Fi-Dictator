@@ -1,4 +1,4 @@
-# ADR-283: RuView community metaharness and verified learning flywheel
+# ADR-283: Wi-Fi Dictator community metaharness and verified learning flywheel
 
 | Field | Value |
 |---|---|
@@ -27,7 +27,7 @@ Two local hosts are supported with executable contracts:
   JSONL output.
 
 Both use shell-free subprocesses, stdin prompts, allowlisted environments,
-bounded output/time, secret redaction and realpath-based RuView checkout
+bounded output/time, secret redaction and realpath-based Wi-Fi Dictator checkout
 validation. Write mode requires two explicit flags and never uses permission or
 sandbox bypasses.
 
@@ -84,7 +84,7 @@ autonomously promotes or publishes an evolved candidate.
 
 ## Consequences
 
-Contributors can explore RuView with either major local CLI and share durable
+Contributors can explore Wi-Fi Dictator with either major local CLI and share durable
 findings without sharing secrets. Improvements become reproducible proposals
 with frozen evaluation evidence. The cost is a larger development-only npm
 lockfile, a 160 KiB unpacked-package budget after adding the duplicated host

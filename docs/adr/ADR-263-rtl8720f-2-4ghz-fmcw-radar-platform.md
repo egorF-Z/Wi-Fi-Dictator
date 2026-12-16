@@ -1,4 +1,4 @@
-# ADR-263: Adopt RTL8720F 2.4 GHz FMCW radar as an optional RuView sensing platform
+# ADR-263: Adopt RTL8720F 2.4 GHz FMCW radar as an optional Wi-Fi Dictator sensing platform
 
 - **Status**: proposed
 - **Date**: 2026-07-18
@@ -10,7 +10,7 @@
 
 Realtek's `RTL8720F-2.4G-Radar-Advantages_EN.pptx` describes an RTL8720F mode that shares the
 2.4 GHz radio between Wi-Fi, Bluetooth, and an active FMCW radar. It offers two data products that
-are useful to RuView:
+are useful to Wi-Fi Dictator:
 
 1. **CFR (Channel Frequency Report)**, described by Realtek as the same concept as Wi-Fi CSI.
 2. **Near and far Range-FFT reports**, preserving near-field content while extending observation to
@@ -42,7 +42,7 @@ remain vendor-gated. Therefore the integration stays split at that boundary.
 
 ## Decision
 
-RuView will support RTL8720F radar as an **optional, capability-negotiated source**, without
+Wi-Fi Dictator will support RTL8720F radar as an **optional, capability-negotiated source**, without
 replacing the ESP32 firmware or treating radar CFR as byte-compatible with ADR-018 CSI.
 
 The integration has three layers:
@@ -54,11 +54,11 @@ The integration has three layers:
    vendor ABI and sent over UDP, USB CDC, or UART. ADR-264 defines this boundary.
 3. **Rust host adapter**: `wifi-densepose-hardware` parses reports from bytes and converts CFR into
    the existing CSI-domain representation, while Range-FFT remains a radar modality and feeds the
-   RuField/RuView cross-modality bridge from ADR-260/262.
+   RuField/Wi-Fi Dictator cross-modality bridge from ADR-260/262.
 
 The two report types remain semantically distinct:
 
-| RTL8720F output | RuView representation | Permitted use |
+| RTL8720F output | Wi-Fi Dictator representation | Permitted use |
 |---|---|---|
 | CFR | `CsiFrame` through a Realtek calibration adapter | CSI feature extraction after validation |
 | Range-FFT near/far | `RadarFrame` / RuField `mmwave_radar`-class event with a 2.4 GHz descriptor | range, motion, presence, fusion |
@@ -112,7 +112,7 @@ do not advertise multi-person pose or vital signs from the vendor deck.
 Feed calibrated CFR through the CSI path and Range-FFT through RuField, retaining source, mode,
 bandwidth, calibration, firmware, and interference provenance.
 
-**Gate:** ablation shows whether the radar stream improves a named RuView metric over ESP32 CSI
+**Gate:** ablation shows whether the radar stream improves a named Wi-Fi Dictator metric over ESP32 CSI
 alone. If it does not, ship it only as an independent presence/range sensor.
 
 ## Consequences
@@ -135,7 +135,7 @@ alone. If it does not, ship it only as an independent presence/range sensor.
 
 - ESP32 remains the default CSI node.
 - Existing consumers receive normalized frames and do not link against Realtek code.
-- Vendor AI output is optional metadata; RuView retains responsibility for its own validation.
+- Vendor AI output is optional metadata; Wi-Fi Dictator retains responsibility for its own validation.
 
 ## Rejected alternatives
 
@@ -161,7 +161,7 @@ alone. If it does not, ship it only as an independent presence/range sensor.
 ## Sources
 
 - Realtek Semiconductor, `RTL8720F-2.4G-Radar-Advantages_EN.pptx`, slides 3 and 10–19,
-  supplied 2026-07-18. This is product material, not measured RuView validation.
+  supplied 2026-07-18. This is product material, not measured Wi-Fi Dictator validation.
 - [Ameba-AIoT/ameba-rtos releases](https://github.com/Ameba-AIoT/ameba-rtos/releases), reviewed
   2026-07-18; v1.2.1 is the current QC release and includes a CSI buffer-semaphore fix.
 - [Ameba-AIoT/ameba-rtos PR #1336](https://github.com/Ameba-AIoT/ameba-rtos/pull/1336), reviewed

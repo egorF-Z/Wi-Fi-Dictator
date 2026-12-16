@@ -17,7 +17,7 @@ informativeness. It ties directly to **ADR-301** (calibration), **ADR-308**
 (placement), and **ADR-312** (long-term spatial memory). It is authored as
 Proposed and is not implemented by the phase-1 swarm.
 
-RuView today has no persistent, per-deployment model of the RF environment.
+Wi-Fi Dictator today has no persistent, per-deployment model of the RF environment.
 Calibration state, observed multipath, and radio geometry exist transiently
 inside a running session; when the process restarts or a change happens
 overnight, there is nothing that says "this is what this room's RF looked like
@@ -35,7 +35,7 @@ holding
 - **expected measurement distributions** for each link and phenomenon.
 
 Once the twin exists, a physical change becomes a **measurable delta against the
-twin** rather than an unexplained measurement. This is what connects RuView to
+twin** rather than an unexplained measurement. This is what connects Wi-Fi Dictator to
 facility management (what changed in this space?), security (is there an
 unexplained presence?), robotics (has the map drifted?), and industrial
 monitoring (did the plant layout change?) — the applications the strategic
@@ -64,7 +64,7 @@ Relevant existing assets to build on rather than duplicate:
    question the facility/security/industrial applications actually ask.
 2. **A full electromagnetic digital twin (per-site ray-tracing / FDTD kept in
    sync in real time).** Rejected for the default path: far heavier than the
-   coarse `rf_attenuation_db` scene RuView actually has and impractical on edge
+   coarse `rf_attenuation_db` scene Wi-Fi Dictator actually has and impractical on edge
    hardware. A high-fidelity solver is retained as an *optional backend* the
    twin can call, not the baseline.
 3. **A persistent, per-deployment RF model layered over the ADR-306 scene and
@@ -125,7 +125,7 @@ assets.
 
 ## Consequences
 
-- RuView gains a persistent per-deployment baseline, turning "a different
+- Wi-Fi Dictator gains a persistent per-deployment baseline, turning "a different
   measurement" into "a measurable, attributable, versioned change" — the bridge
   from a sensing runtime to facility management, security, robotics, and
   industrial monitoring.

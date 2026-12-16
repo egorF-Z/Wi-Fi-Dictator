@@ -7,7 +7,7 @@ peer-link and hosted-relay qualification pending.
 
 ## Context
 
-RuView installations previously depended on a manually stored IP address.
+Wi-Fi Dictator installations previously depended on a manually stored IP address.
 DHCP changes, access-point changes, and client isolation could therefore leave
 a healthy sensing installation unreachable from the mobile app. Repeated
 authentication-policy log entries did not prove that the selected endpoint was
@@ -36,7 +36,7 @@ credentials, CSI, vital estimates, pose, identity, or learning data. The
 hostname is bounded and sanitized before registration. Advertisement failure
 is recoverable and does not stop sensing.
 
-RuView Mobile resolves only the matching service and schema, validates the
+Wi-Fi Dictator Mobile resolves only the matching service and schema, validates the
 resulting origin under its private-LAN/HTTPS policy, and requires an application
 health probe before selection. Its adaptive broker retains the configured
 origin preference and requires two failed configured probes plus two healthy

@@ -19,7 +19,7 @@ This ADR consolidates the findings into a single placement specification, parame
 
 ## Decision
 
-Adopt the **4-axis placement decision matrix** below as the binding RuView installation specification.
+Adopt the **4-axis placement decision matrix** below as the binding Wi-Fi Dictator installation specification.
 
 ### Decision matrix
 

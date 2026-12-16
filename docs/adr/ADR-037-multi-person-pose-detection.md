@@ -2,7 +2,7 @@
 
 - **Status**: Proposed
 - **Date**: 2026-03-02
-- **Issue**: [#97](https://github.com/ruvnet/wifi-densepose/issues/97)
+- **Issue**: [#97](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/97)
 - **Deciders**: @ruvnet
 - **Supersedes**: None
 - **Related**: ADR-014 (SOTA signal processing), ADR-024 (AETHER re-ID), ADR-029 (multistatic sensing), ADR-036 (RVF training pipeline)

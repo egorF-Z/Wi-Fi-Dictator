@@ -1,4 +1,4 @@
-# ADR-052: Tauri Desktop Frontend — RuView Hardware Management & Visualization
+# ADR-052: Tauri Desktop Frontend — Wi-Fi Dictator Hardware Management & Visualization
 
 | Field | Value |
 |-------|-------|
@@ -6,11 +6,11 @@
 | Date | 2026-03-06 |
 | Deciders | ruv |
 | Depends on | ADR-012 (ESP32 CSI Mesh), ADR-039 (Edge Intelligence), ADR-040 (WASM Programmable Sensing), ADR-044 (Provisioning Enhancements), ADR-166 (Security Hardening, renumbered from ADR-050), ADR-051 (Server Decomposition) |
-| Issue | [#177](https://github.com/ruvnet/RuView/issues/177) |
+| Issue | [#177](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/177) |
 
 ## Context
 
-RuView currently requires users to interact with multiple disconnected tools to manage a WiFi DensePose deployment:
+Wi-Fi Dictator currently requires users to interact with multiple disconnected tools to manage a WiFi DensePose deployment:
 
 | Task | Current Tool | Pain Point |
 |------|-------------|------------|
@@ -373,7 +373,7 @@ pub struct NvsConfig {
 
 ```
 +------------------------------------------+
-|  RuView                    [Settings] [?] |
+|  Wi-Fi Dictator                    [Settings] [?] |
 +-------+----------------------------------+
 |       |                                  |
 | Nav   |  Dashboard / Active Page         |
@@ -497,7 +497,7 @@ A force-directed graph showing:
 name = "wifi-densepose-desktop"
 version.workspace = true
 edition.workspace = true
-description = "Tauri desktop frontend for RuView WiFi DensePose"
+description = "Tauri desktop frontend for Wi-Fi Dictator WiFi DensePose"
 license.workspace = true
 authors.workspace = true
 
@@ -553,7 +553,7 @@ chrono = { version = "0.4", features = ["serde"] }
 ```json
 {
   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-config-schema/schema.json",
-  "productName": "RuView",
+  "productName": "Wi-Fi Dictator",
   "version": "0.3.0",
   "identifier": "net.ruv.ruview",
   "build": {
@@ -565,7 +565,7 @@ chrono = { version = "0.4", features = ["serde"] }
   "app": {
     "windows": [
       {
-        "title": "RuView - WiFi DensePose",
+        "title": "Wi-Fi Dictator - WiFi DensePose",
         "width": 1280,
         "height": 800,
         "minWidth": 900,
@@ -600,7 +600,7 @@ chrono = { version = "0.4", features = ["serde"] }
 ```json
 {
   "identifier": "default",
-  "description": "RuView default capability set",
+  "description": "Wi-Fi Dictator default capability set",
   "windows": ["main"],
   "permissions": [
     "core:default",
@@ -718,7 +718,7 @@ pub enum OtaStrategy {
 
 ### 11. Plugin Architecture (Future)
 
-This desktop tool is quietly becoming the **control plane for RuView**. Once it manages discovery, firmware, OTA, WASM, sensing, and mesh topology, plugin extensibility becomes inevitable:
+This desktop tool is quietly becoming the **control plane for Wi-Fi Dictator**. Once it manages discovery, firmware, OTA, WASM, sensing, and mesh topology, plugin extensibility becomes inevitable:
 
 - **Firmware management** today → **swarm orchestration** tomorrow
 - **WASM upload** today → **edge module marketplace** tomorrow

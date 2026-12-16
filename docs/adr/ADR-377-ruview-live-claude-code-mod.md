@@ -2,7 +2,7 @@
 
 - **Status**: proposed
 - **Date**: 2026-10-01
-- **Deciders**: rUv (requested integration into the npm package); RuView maintainers
+- **Deciders**: rUv (requested integration into the npm package); Wi-Fi Dictator maintainers
 - **Tags**: claude-code, mods, function-hooks, ui, npm, least-authority
 - **Related**: ADR-373 (device access), ADR-375 (MCP Apps console, terminal UI),
   ADR-376 (umbrella package); Claude Code mods (function hooks): the
@@ -18,10 +18,10 @@ Claude Code mods are plugins whose behaviour is a function-hooks module: one
 - set a status line;
 - run processes through `$.process.run`.
 
-That fits RuView's goal of putting the live state of the sensors where an
+That fits Wi-Fi Dictator's goal of putting the live state of the sensors where an
 operator or agent already works.
 
-RuView already has:
+Wi-Fi Dictator already has:
 - a read-only CLI with `--json` results (ADR-373, ADR-375);
 - an MCP server and the ChatGPT/MCP Apps console;
 - a plugin marketplace in this repository.
@@ -72,7 +72,7 @@ All on Claude Code 2.1.286, Windows 11 x64.
   `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1`, passed 2/2 in three consecutive
   runs. They check:
   - `/ruview` opens the pane and runs the exact read-only argv;
-  - the status reads `RuView · 2 nodes · 1 alert`;
+  - the status reads `Wi-Fi Dictator · 2 nodes · 1 alert`;
   - the timer refreshes while open and **never after close**;
   - an honest `no_packets` status.
 - **Harness unit tests:** `test/mod.test.mjs`, 6/6, under plain Node:
@@ -80,9 +80,9 @@ All on Claude Code 2.1.286, Windows 11 x64.
   drawing and button wiring, and the no-imports rule.
 - **Real engine, headless (MEASURED):**
   `claude --plugin-dir ./mod -p "/ruview refresh"` answered
-  `RuView · 0 nodes · 1 alert` (no CSI node was streaming). With `radarHost`
+  `Wi-Fi Dictator · 0 nodes · 1 alert` (no CSI node was streaming). With `radarHost`
   set to the live Seeed MR60BHA2 kit, it answered
-  `RuView · 0 nodes · radar clear · 1 alert`.
+  `Wi-Fi Dictator · 0 nodes · radar clear · 1 alert`.
 - **Note:** under Git Bash a leading `/ruview` is rewritten into a Windows path
   unless `MSYS_NO_PATHCONV=1` is set. This is not an issue inside the Claude
   Code prompt.

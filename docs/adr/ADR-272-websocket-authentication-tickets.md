@@ -2,7 +2,7 @@
 
 - **Status**: accepted
 - **Date**: 2026-07-22
-- **Deciders**: RuView maintainers
+- **Deciders**: Wi-Fi Dictator maintainers
 - **Tags**: auth, websocket, security, sensing-server
 - **Related**: ADR-271 (Cognitum OAuth resource server), ADR-055 (integrated sensing server), PR #1313 (the exemption this supersedes), cognitum-one/dashboard ADR-060
 
@@ -31,7 +31,7 @@ all**:
 carries the live sensing output — presence, pose, breathing and heart rate.
 `/ws/introspection` exposes internal pipeline state. For the ADR-055 desktop
 topology (server bundled in the app, loopback only) that is bounded. For the
-LAN/hub deployment RuView also supports, anyone who can reach the port can
+LAN/hub deployment Wi-Fi Dictator also supports, anyone who can reach the port can
 watch the sensor.
 
 ADR-271 sharpened the contrast rather than causing it: the REST surface is now
@@ -65,7 +65,7 @@ path for no benefit.
 >
 > The server side of the decision stands — a bearer on the upgrade is accepted,
 > and that is the right contract for a non-browser client. What is missing is
-> the client implementing it, tracked as ruvnet/RuView#1395. Until then the only
+> the client implementing it, tracked as egorF-Z/Wi-Fi-Dictator#1395. Until then the only
 > remedy available to those users is
 > `RUVIEW_WS_LEGACY_UNAUTHENTICATED=1`, which reopens the exposure this ADR
 > exists to close — so it is a migration aid with a deadline, not an answer.

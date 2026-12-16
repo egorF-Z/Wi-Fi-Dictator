@@ -13,11 +13,11 @@ world state produced by **ADR-311** (real sensor fusion) and is driven by the
 information budget of **ADR-314** (information-gain scheduler). It is authored
 as **Proposed**: design intent and validation plan, not a phase-1 build.
 
-The default posture of every current RuView path is **passive**: RF traffic
-happens for its own reasons (a device transmits, a beacon fires), RuView
+The default posture of every current Wi-Fi Dictator path is **passive**: RF traffic
+happens for its own reasons (a device transmits, a beacon fires), Wi-Fi Dictator
 observes whatever CSI/CIR arrives, and the pipeline extracts what it can from
 that incidental signal. The strategic assessment behind ADR-300 named the next
-step: move from *RF-happens → observe* to **RuView-controls-RF → observe the
+step: move from *RF-happens → observe* to **Wi-Fi Dictator-controls-RF → observe the
 response → optimize the next measurement**. That turns sensing into a
 closed-loop experiment — the system chooses what to measure to resolve the
 uncertainty it currently has, rather than accepting the measurements the
@@ -65,13 +65,13 @@ response, and updates its belief before choosing the next measurement.
 ## Decision
 
 Adopt **closed-loop RF experiment control** as a phase-3 controller layered on
-the ADR-280 surface. RuView selects and drives the controllable degrees of
+the ADR-280 surface. Wi-Fi Dictator selects and drives the controllable degrees of
 freedom of the RF measurement, then optimizes the next measurement from the
 observed response.
 
 ### 1. Controllable degrees of freedom
 
-Define an `ExperimentControl` vocabulary over the configuration axes RuView can
+Define an `ExperimentControl` vocabulary over the configuration axes Wi-Fi Dictator can
 influence on hardware that exposes them (each axis is optional and
 capability-gated by ADR-320's HAL, so an ESP32-only deployment simply has an
 empty controllable set and degrades to the passive planner):
@@ -124,7 +124,7 @@ consumes that estimate and drives the hardware.
 
 ## Consequences
 
-- Sensing becomes an experiment: RuView spends its RF/energy/privacy budget on
+- Sensing becomes an experiment: Wi-Fi Dictator spends its RF/energy/privacy budget on
   the measurements that most reduce current uncertainty, instead of processing
   whatever incidental traffic arrives.
 - The loop is only as strong as its two dependencies: ADR-311 must expose a

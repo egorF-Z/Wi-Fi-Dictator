@@ -7,7 +7,7 @@
 
 ## Context
 
-The perception substrate (ADR-300) makes RuView state *what it knows* and
+The perception substrate (ADR-300) makes Wi-Fi Dictator state *what it knows* and
 *how well* — the capability certificate (ADR-318) binds hardware, environment,
 model, calibration, metrics, expiry, and evidence level. But a certificate is a
 statement of knowledge, not a grant of action. The same certificate that is
@@ -78,7 +78,7 @@ all deny by default. Absence of a policy is not permission.
 ## Consequences
 
 - Action authorization becomes uniform and centrally reasoned instead of
-  per-consumer and optimistic; this is the "RuView Certify → constrains action"
+  per-consumer and optimistic; this is the "Wi-Fi Dictator Certify → constrains action"
   boundary that is hard to commoditize.
 - A behavior change for existing automations that acted directly on presence:
   they now pass through the gate. Convenience-class defaults keep low-stakes

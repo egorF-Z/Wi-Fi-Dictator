@@ -1,4 +1,4 @@
-# ADR-300: RuView perception substrate — a phased program for the calibration, evidence, trust, and deployment layer
+# ADR-300: Wi-Fi Dictator perception substrate — a phased program for the calibration, evidence, trust, and deployment layer
 
 - **Status**: Accepted — program framing; child ADRs carry their own status
 - **Date**: 2026-08-11
@@ -10,7 +10,7 @@
 Three independent analyses converged on the same conclusion in 2026: a deep
 research sweep of the WiFi-sensing state of the art, an external technical and
 industry review, and an internal strategic assessment. All three found that
-RuView's gap is **not another sensing modality** but the horizontal layer that
+Wi-Fi Dictator's gap is **not another sensing modality** but the horizontal layer that
 turns RF research into repeatable spatial infrastructure — measurement,
 calibration, out-of-distribution awareness, evidence accounting, authenticated
 identity, a canonical spatial model, and fleet deployment.
@@ -28,7 +28,7 @@ Several of these primitives already have foundations in the tree and should be
 - The in-flight ADR-295 (provenance state machine), ADR-296 (authenticated
   data plane, step one), ADR-298 (model sanity gates) — the first bricks.
 
-## What RuView is optimizing for
+## What Wi-Fi Dictator is optimizing for
 
 Not inference capability — **epistemic reliability**:
 
@@ -37,8 +37,8 @@ signal → observation → calibration → inference → uncertainty → evidenc
        → certificate → policy → governed action
 ```
 
-That pipeline is the product. The defensible category is not "RuView perceives
-the physical world" but "RuView determines what machines are justified in
+That pipeline is the product. The defensible category is not "Wi-Fi Dictator perceives
+the physical world" but "Wi-Fi Dictator determines what machines are justified in
 believing about it, proves why, and constrains what they may do with that
 belief."
 
@@ -78,10 +78,10 @@ capability *before* a false confident inference reaches an actuator.
 
 ### Commercial framing — three primitives, not one product
 
-- **RuView Runtime** — provides perception.
-- **RuView Certify** — establishes what a deployment can legitimately claim
+- **Wi-Fi Dictator Runtime** — provides perception.
+- **Wi-Fi Dictator Certify** — establishes what a deployment can legitimately claim
   (calibration + evidence + capability certificate + policy).
-- **RuView Trust / Fleet** — keeps that claim valid across hardware, firmware,
+- **Wi-Fi Dictator Trust / Fleet** — keeps that claim valid across hardware, firmware,
   models, and environmental drift (ADR-316).
 
 Certify and Trust are the parts that are hard to commoditize; presence
@@ -116,7 +116,7 @@ This ADR owns the framing, the dependency order, and the phase assignment.
 | 17 | Real benchmark service (multi-domain scorecard) | ADR-317 | 1 |
 | 18 | Capability certificates | ADR-318 | 1 |
 | 19 | Witness chain | ADR-319 | 1 |
-| 20 | RuView sensor HAL | ADR-320 | 2 |
+| 20 | Wi-Fi Dictator sensor HAL | ADR-320 | 2 |
 | 21 | Decision policy — action authorization | ADR-321 | 1 |
 
 ### Dependency order (why phase, not score, drives sequencing)
@@ -151,7 +151,7 @@ validation plan) and are not implemented by the phase-1 swarm.
 
 ### Acceptance test A — onboarding (from the strategic assessment)
 
-> Connect a new sensor type in an unseen room. Within 30 minutes RuView should
+> Connect a new sensor type in an unseen room. Within 30 minutes Wi-Fi Dictator should
 > identify the hardware (HAL, ADR-320), calibrate the environment (ADR-301),
 > quantify whether it can reliably sense the requested phenomenon (ADR-302),
 > generate a signed capability certificate (ADR-318), expose governed spatial
@@ -161,7 +161,7 @@ validation plan) and are not implemented by the phase-1 swarm.
 ### Acceptance test B — drift invalidation (the staleness guard)
 
 > Deliberately change the room after certification — move furniture, change the
-> AP channel, or substitute hardware. RuView should detect distribution drift
+> AP channel, or substitute hardware. Wi-Fi Dictator should detect distribution drift
 > (ADR-302), invalidate the affected capability (ADR-318) **before** a false
 > confident inference reaches an actuator (ADR-321 denies with the specific
 > failed condition), emit UNKNOWN, preserve the complete witness chain

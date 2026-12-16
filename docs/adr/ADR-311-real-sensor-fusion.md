@@ -72,7 +72,7 @@ probabilistic world state.
   Supported modalities: WiFi (CSI / 802.11bf native reports via ADR-310), BLE,
   UWB, mmWave (ADR-063), acoustic, IMU, lidar, and cameras. Cameras and any
   higher privacy-class modality enter fusion **only where the ADR-277 policy
-  engine permits** — camera-free coverage is a RuView invariant (ADR-282), so
+  engine permits** — camera-free coverage is a Wi-Fi Dictator invariant (ADR-282), so
   cameras are an opt-in, policy-gated input, never assumed present.
 - Each observation carries its own uncertainty and exactly one `EvidenceLevel`
   (ADR-282). An observation flagged out-of-distribution by **ADR-302** is

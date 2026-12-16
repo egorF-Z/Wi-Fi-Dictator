@@ -2,13 +2,13 @@
 
 - **Status**: proposed
 - **Date**: 2026-09-30
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: remote, ssh, hardware, least-authority, mcp
 - **Related**: ADR-369, ADR-373
 
 ## Context
 
-RuView hardware usually hangs off a different machine from the one the
+Wi-Fi Dictator hardware usually hangs off a different machine from the one the
 operator or agent works on: a Raspberry Pi next to the ESP32s, a NUC running
 the sensing server, a Cognitum Seed. Cloud agent sessions cannot reach local
 USB at all.

@@ -14,7 +14,7 @@ measured-data training or hardware evaluation was performed for this module.
 | PerceptAlign | [Geometry-aware cross-layout pose, January 18, 2026](https://arxiv.org/abs/2601.12252) | Geometry remains explicit conditioning metadata in each visible/target view; separate root-location evaluation | Physical TX/RX calibration in the ground-truth coordinate system and complete held-out layouts |
 | RePos | [Relative-to-absolute pose factorization, revision 2, July 17, 2026](https://arxiv.org/abs/2607.02986v2) | Evaluation of the existing `FactorizedPoseHead` with absolute, root-relative and root-position metrics and a train-only mean-pose baseline | Measured CSI/pose pairs, a root/joint definition compatible with the dataset, and the paper's strict cross-environment/few-shot protocols |
 
-These sources motivate controls; their performance claims do not become RuView
+These sources motivate controls; their performance claims do not become Wi-Fi Dictator
 results. In particular, label-efficiency improvements on classification do not
 establish pose transfer, and same-domain pose error does not establish unseen-room
 accuracy.

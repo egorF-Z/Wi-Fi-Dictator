@@ -7,7 +7,7 @@
 
 ## Context
 
-RuView implements the field's key techniques (CSI ratio, BVP features, MAE
+Wi-Fi Dictator implements the field's key techniques (CSI ratio, BVP features, MAE
 pretraining, rapid adaptation) but reports results only on self-collected data
 with self-defined metrics (e.g. the README's held-out temporal-triplet
 accuracy). A 2026 deep-research sweep of the WiFi-sensing literature found:
@@ -27,7 +27,7 @@ protocols, and no structural leakage guard. CLAUDE.md already requires
 mean-pose baselines and leakage-free held-out splits for pose PCK; nothing in
 the code enforces this.
 
-Without leaderboard-comparable numbers, RuView's claims cannot be ranked
+Without leaderboard-comparable numbers, Wi-Fi Dictator's claims cannot be ranked
 against published systems, which blocks both scientific credibility and
 commercial (OEM licensing) conversations.
 
@@ -84,7 +84,7 @@ Extend `v2/crates/wifi-densepose-train` with three additions:
 
 ## Consequences
 
-- RuView results become comparable to published numbers (Widar3.0 cross-domain
+- Wi-Fi Dictator results become comparable to published numbers (Widar3.0 cross-domain
   gesture; MM-Fi cross-subject pose) for the first time.
 - The leakage audit will make some existing internal numbers look worse. That
   is the point.

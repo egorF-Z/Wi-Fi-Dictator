@@ -7,7 +7,7 @@
 
 - `docs/research/sota-2026-05-22/R14-empathic-appliances.md` — research note covering:
   - Three concrete vertical sketches (stress-responsive lighting / adaptive HVAC / attention-respecting conversational appliances) with timelines (5y / 10y / 15y).
-  - **Infrastructure inventory** — which existing RuView components map to which empathic-appliance category. 5 ✅ in-repo, 4 ⚠️/❌ to-build.
+  - **Infrastructure inventory** — which existing Wi-Fi Dictator components map to which empathic-appliance category. 5 ✅ in-repo, 4 ⚠️/❌ to-build.
   - Ethical framework (opt-in-by-default, data-stays-on-device, override-one-tap) committed in writing as constraints any product must honour.
   - 6-row privacy threat model with concrete mitigations.
   - Honest scope: lab-condition literature doesn't validate real-home generalisation; no per-occupant identity yet; appliance integration half is out of repo scope.

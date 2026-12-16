@@ -249,7 +249,7 @@ The residuals and estimates are rounded to 6 decimals, packed as little-endian
 float64 and hashed with SHA-256; `witness.py` documents the byte layout. The
 `witness-v2` job in `python-ci.yml` generated the committed value
 `92d867f2ed7ec9a96b4466b26903d81ff544b6d95dfeb71bb79d14ac633cd3cc`
-([run 42955822833](https://github.com/ruvnet/RuView/actions/runs/42955822833),
+([run 42955822833](https://github.com/egorF-Z/Wi-Fi-Dictator/actions/runs/42955822833),
 Rust 1.89, Linux x86_64, release wheel). It ran the witness twice, and both runs
 agreed. A local Rust 1.89 build on Linux x86_64 gave the same hash. Of the 1,000
 frames, 501 produce a heart-rate estimate and none produce a breathing estimate:

@@ -1,4 +1,4 @@
-# ADR-182: `npx ruview` — A RuView Agent Harness Minted via MetaHarness
+# ADR-182: `npx ruview` — A Wi-Fi Dictator Agent Harness Minted via MetaHarness
 
 | Field | Value |
 |-------|-------|
@@ -11,7 +11,7 @@
 
 ## Context
 
-RuView (WiFi-DensePose) is a deep stack — 15 Rust crates, an ESP32 firmware line,
+Wi-Fi Dictator (WiFi-DensePose) is a deep stack — 15 Rust crates, an ESP32 firmware line,
 a sensing-server, a CLI, ~180 ADRs, a calibration pipeline, training recipes, and a
 hard cultural rule that **every claim must be independently reproducible** (the
 "prove everything" ethos, after the project was accused of AI-slop). The barrier to
@@ -31,11 +31,11 @@ github-actions) over a wasm-primary / NAPI-RS-fallback **kernel**, with a
 **cost-optimal model router** (`@metaharness/router`, the productized DRACO Phase-2
 k-NN finding) and ed25519/SLSA/SBOM provenance baked in. Crucially, MetaHarness
 **already ships a `vertical:ruview` template** in its template list. That template
-is generic scaffolding; it is not wired to RuView's actual tools, agents, or the
+is generic scaffolding; it is not wired to Wi-Fi Dictator's actual tools, agents, or the
 "prove everything" guardrails.
 
 The gap: **there is no single, host-portable, provenance-signed entry point that
-gives any user an AI agent that actually knows how to operate RuView.** A user
+gives any user an AI agent that actually knows how to operate Wi-Fi Dictator.** A user
 should be able to run one command —
 
 ```bash
@@ -48,12 +48,12 @@ onboard them, configure firmware, drive a live capture, train a room model, and
 
 ## Decision
 
-**Mint a first-class RuView agent harness from this repo using MetaHarness, harden
-its `vertical:ruview` template into a RuView-specific harness with a real MCP tool
+**Mint a first-class Wi-Fi Dictator agent harness from this repo using MetaHarness, harden
+its `vertical:ruview` template into a Wi-Fi Dictator-specific harness with a real MCP tool
 surface and the project's honesty guardrails, and publish it as `npx ruview`.**
 
 `npx ruview` is *not* a new runtime. It is a **thin, versioned distribution** of a
-MetaHarness harness: the kernel + host adapters + a RuView "genome" (skills, agents,
+MetaHarness harness: the kernel + host adapters + a Wi-Fi Dictator "genome" (skills, agents,
 MCP tools, guardrails) generated from and pinned against this monorepo. The harness
 is the product; `npx ruview` is the front door.
 
@@ -62,12 +62,12 @@ is the product; `npx ruview` is the front door.
 MetaHarness's value here is exactly the work we would otherwise hand-roll across 9
 hosts: host-specific config (`.claude/settings.json` MCP + hooks for claude-code,
 the codex/copilot/opencode equivalents), the kernel that abstracts wasm-vs-native,
-the cost router, and the provenance chain. We write the **RuView knowledge once** as
+the cost router, and the provenance chain. We write the **Wi-Fi Dictator knowledge once** as
 host-neutral genome assets; MetaHarness projects them onto each host adapter. This
 also keeps the harness regenerable: when the CLI or an ADR changes, re-mint and
 re-pin rather than maintaining 9 divergent copies.
 
-### What the harness contains (the RuView genome)
+### What the harness contains (the Wi-Fi Dictator genome)
 
 1. **Skills / playbooks** (host-neutral markdown, projected to each host's skill
    format):
@@ -89,7 +89,7 @@ re-pin rather than maintaining 9 divergent copies.
 
 2. **MCP tool surface** (`@metaharness/kernel`-hosted MCP server, one schema per
    capability — see "MCP tools" below). This is what makes the harness *operate*
-   RuView, not just talk about it.
+   Wi-Fi Dictator, not just talk about it.
 
 3. **Guardrails** (the differentiator): the harness's system prompt and a
    pre-output hook enforce the "prove everything" rule — accuracy numbers must be
@@ -128,9 +128,9 @@ posture (ADR-262 §3.3).
 ### The mint + pin flow (how the harness is produced)
 
 ```bash
-# P1 — mint from this repo, claude-code host, RuView vertical
+# P1 — mint from this repo, claude-code host, Wi-Fi Dictator vertical
 npx metaharness ruview --template vertical:ruview --host claude-code \
-  --from-existing . --description "RuView WiFi-sensing operator agent" \
+  --from-existing . --description "Wi-Fi Dictator WiFi-sensing operator agent" \
   --target ./harness/ruview
 
 # readiness + fit/cost/safety scorecards (ADR-041) — gate before publish
@@ -151,7 +151,7 @@ A small published package whose `bin` boots the pinned harness via the kernel:
 - **Risk:** npm's typosquat filter may reject `ruview` as too close to `review` /
   `preview` (this session hit exactly that on `ruvn`→`levn`/`raven` and
   `worldgraph`→`world-graph`). **Fallback:** publish scoped `@ruvnet/ruview` (also
-  free) and/or `npx ruvnet/ruview` straight from GitHub. Decide at publish time;
+  free) and/or `npx egorF-Z/Wi-Fi-Dictator` straight from GitHub. Decide at publish time;
   do not unpublish to rename (the 24-h name-lock lesson from `worldgraphs`).
 - `bin: { "ruview": "bin/cli.js" }` — note **`bin/cli.js`, not `./bin/cli.js`** (npm
   strips the `./` form; this broke `ruvn@0.1.0` this session).
@@ -167,12 +167,12 @@ A small published package whose `bin` boots the pinned harness via the kernel:
         @metaharness/kernel                 (wasm primary · NAPI-RS native fallback)
         ├── host adapter  ── claude-code | codex | opencode | copilot | pi-dev | hermes | rvm | github-actions
         ├── @metaharness/router             (k-NN cost-optimal model routing — DRACO P2 / ADR-026)
-        └── RuView genome  (pinned)
+        └── Wi-Fi Dictator genome  (pinned)
             ├── skills      onboard · provision-node · calibrate-room · train-pose · verify
             ├── mcp tools   ruview.node.* · ruview.calibrate · ruview.room.watch · ruview.verify · ruview.claim.check
             └── guardrails  MEASURED-vs-CLAIMED · mean-pose baseline · no-unvalidated-firmware-claims
                 │
-        RuView assets (the real system the agent drives)
+        Wi-Fi Dictator assets (the real system the agent drives)
         ├── wifi-densepose CLI       calibrate / enroll / train-room / room-watch
         ├── sensing-server           :3000 / :5005 / :8765
         ├── ESP-IDF subprocess       build / flash / provision / monitor  (COM8/COM9/COM12)
@@ -181,7 +181,7 @@ A small published package whose `bin` boots the pinned harness via the kernel:
 
 Provenance: the harness ships an **ed25519 witness + SBOM (SPDX) + SLSA** chain
 (MetaHarness already does this for minted harnesses), so a recipient can verify the
-RuView harness was built from a specific monorepo commit — the agentic analogue of
+Wi-Fi Dictator harness was built from a specific monorepo commit — the agentic analogue of
 the firmware witness bundle (ADR-028).
 
 ## Phases
@@ -201,15 +201,15 @@ the firmware witness bundle (ADR-028).
   github-actions adapters. Acceptance: `npx ruview` cold-starts on ≥3 hosts and runs
   `onboard`; provenance verifies.
 - **P4 — Router + guardrail hardening.** Wire `@metaharness/router`; calibrate the
-  3-tier routing on a RuView task set. Make the MEASURED-vs-CLAIMED guardrail a hard
-  pre-output gate. Acceptance: a benchmark of RuView tasks shows cost reduction vs
+  3-tier routing on a Wi-Fi Dictator task set. Make the MEASURED-vs-CLAIMED guardrail a hard
+  pre-output gate. Acceptance: a benchmark of Wi-Fi Dictator tasks shows cost reduction vs
   all-Opus with no quality regression; the guardrail blocks an untagged accuracy
   claim in a red-team prompt.
 
 ## Consequences
 
 **Positive**
-- One reproducible, signed entry point (`npx ruview`) that operates RuView on the
+- One reproducible, signed entry point (`npx ruview`) that operates Wi-Fi Dictator on the
   host the user already has — onboarding goes from "clone a 15-crate monorepo" to a
   single `npx`.
 - The "prove everything" ethos becomes **executable**, not just documentation: the
@@ -245,7 +245,7 @@ the firmware witness bundle (ADR-028).
    we already ship — months of duplicated work and 9 divergent configs to maintain.
    Rejected.
 3. **Use the generic `vertical:ruview` template as-is.** It's scaffolding with no
-   real tools or guardrails — it would *talk about* RuView without being able to
+   real tools or guardrails — it would *talk about* Wi-Fi Dictator without being able to
    *operate* it or enforce honesty. Rejected as insufficient; P2 is precisely the
    hardening that makes it real.
 4. **Ship only an MCP server (no harness/host adapters).** Covers tools but not the
@@ -255,7 +255,7 @@ the firmware witness bundle (ADR-028).
 ## Open questions
 
 - Final published name: bare `ruview` vs scoped `@ruvnet/ruview` vs GitHub-only
-  `npx ruvnet/ruview` — resolve against the typosquat filter at P3.
+  `npx egorF-Z/Wi-Fi-Dictator` — resolve against the typosquat filter at P3.
 - Does the harness bundle the `wifi-densepose` binary, shell out to a user-installed
   one, or offer both? (Leaning: shell out; print install guidance if absent.)
 - Where do the `node.*` hardware tools live for non-Windows users — defer, or wrap
@@ -271,7 +271,7 @@ the firmware witness bundle (ADR-028).
   `vertical:ruview`; hosts: claude-code/codex/pi-dev/hermes/openclaw/rvm/copilot/
   opencode/github-actions), `@metaharness/kernel`, `@metaharness/router`,
   `@metaharness/host-*`, repo `github.com/ruvnet/agent-harness-generator`.
-- RuView subagents: `ruview-onboarding-guide`, `ruview-config-engineer`,
+- Wi-Fi Dictator subagents: `ruview-onboarding-guide`, `ruview-config-engineer`,
   `ruview-training-engineer` (`.claude/agents/`).
 - ADR-026 (3-tier model routing), ADR-028 (witness verification), ADR-041
   (MetaHarness scorecards), ADR-060 (channel / MAC-filter overrides), ADR-079

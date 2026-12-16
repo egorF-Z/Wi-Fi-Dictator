@@ -6,11 +6,11 @@
 | Date | 2026-03-06 |
 | Deciders | ruv |
 | Depends on | ADR-032 (Multistatic Mesh Security) |
-| Issue | [#170](https://github.com/ruvnet/wifi-densepose/issues/170) |
+| Issue | [#170](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/170) |
 
 ## Context
 
-An independent quality engineering analysis ([issue #170](https://github.com/ruvnet/wifi-densepose/issues/170)) identified 7 critical findings across the Rust codebase. After verification against the source code, the following findings are confirmed and require action:
+An independent quality engineering analysis ([issue #170](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/170)) identified 7 critical findings across the Rust codebase. After verification against the source code, the following findings are confirmed and require action:
 
 ### Confirmed Critical Findings
 

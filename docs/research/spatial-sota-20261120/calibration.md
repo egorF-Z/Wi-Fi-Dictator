@@ -11,7 +11,7 @@ binary occupancy; additive noise and loss of absolute magnitude remain limits.
 The [authors' code](https://github.com/sensing-group/OpenCSI) additionally provides
 automatic quiet detection, phase processing, rate/time buckets and reliability
 scoring. Those components have not been ported here, and none of the authors'
-hardware accuracy results are RuView results.
+hardware accuracy results are Wi-Fi Dictator results.
 
 ## Implementation
 

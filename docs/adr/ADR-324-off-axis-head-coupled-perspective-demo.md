@@ -19,7 +19,7 @@
 ### 1.1 The question this ADR answers
 
 "Can we use [`icurtis1/off-axis-sneaker`](https://github.com/icurtis1/off-axis-sneaker)
-with RuView?" The answer is: **yes for the technique, no for the code, and
+with Wi-Fi Dictator?" The answer is: **yes for the technique, no for the code, and
 only honestly for the RF part.** This ADR records the research behind each of
 those three clauses and defines the integration that is actually defensible.
 
@@ -57,9 +57,9 @@ The head-coupled illusion is only convincing when the tracked eye position is
 puts comfortable motion-to-photon latency below ~20 ms for head-mounted
 displays; desktop fish-tank VR tolerates more, but visible lag between head
 motion and parallax response is exactly what breaks the "window" illusion.
-`CLAIMED` (literature values; no RuView measurement exists for this demo yet).
+`CLAIMED` (literature values; no Wi-Fi Dictator measurement exists for this demo yet).
 
-### 1.4 What RuView RF sensing can actually supply today
+### 1.4 What Wi-Fi Dictator RF sensing can actually supply today
 
 This is where honesty is mandatory (repo rule: never present WiFi sensing as
 camera-grade).
@@ -126,7 +126,7 @@ Decision:
 **Tier A (ships first): webcam-fine + RF-context hybrid.**
 `07-off-axis-window.html` uses MediaPipe Face Landmarker (already the pattern
 in demo 05) for fine head tracking and the Kooima frustum for rendering —
-functionally what off-axis-sneaker does, reimplemented. RuView RF adds the
+functionally what off-axis-sneaker does, reimplemented. Wi-Fi Dictator RF adds the
 camera-free layer around it:
 
 - **Presence-gated camera**: the webcam pipeline starts only when the RF
@@ -214,7 +214,7 @@ Tier B RF mode; a Tier A fine tracker connects through
 
 | Option | Verdict | Why |
 |---|---|---|
-| Vendor `off-axis-sneaker` (or fork + point at RuView) | **Rejected** | No license ⇒ no redistribution rights. Also React/Vite stack conflicts with the repo's single-file demo convention. |
+| Vendor `off-axis-sneaker` (or fork + point at Wi-Fi Dictator) | **Rejected** | No license ⇒ no redistribution rights. Also React/Vite stack conflicts with the repo's single-file demo convention. |
 | Clean-room Kooima off-axis demo, webcam-fine + RF-context (Tier A/B) | **Chosen** | Legally clean, matches demo conventions, uses RF for what it is actually good at, and demonstrates camera-free presence value honestly. |
 | RF-only head-coupled perspective as the headline | **Rejected** | Over-claim. Single-link field peaks are a representation, not metric localization (`field_localize.rs` caveat); shipping this as "head tracking" violates the camera-grade rule. Survives only as the labeled Tier B toggle. |
 | Wait for multistatic metric localization (Tier C) before any demo | **Rejected** | Blocks a useful, honest demo on a phase-2/3 program (ADR-303/311/318) with no delivery date. The gates are recorded instead. |

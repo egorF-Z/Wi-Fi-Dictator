@@ -18,7 +18,7 @@ out-of-distribution detection (ADR-302).
 WiFi sensing is only reproducible inside the environment it was tuned for.
 Multipath, furniture geometry, transceiver placement, and AP channel all shape
 the CSI distribution, so a model that reads a room correctly one week can drift
-silently the next. RuView already has the raw ingredients for room-aware
+silently the next. Wi-Fi Dictator already has the raw ingredients for room-aware
 sensing but not a single portable, signed, expiring artifact that says "this is
 the room, here is when it was measured, and here is the evidence that it is
 still the same room."
@@ -126,7 +126,7 @@ phase and a `certificate` artifact module. The target UX is:
 - The automatic observe-only path lowers deployment friction (no mandatory
   enrollment ritual) but yields a weaker evidence level than guided enrollment;
   the certificate states which path produced it so consumers can weight it.
-- Explicit invalidation means RuView will sometimes refuse to sense a changed
+- Explicit invalidation means Wi-Fi Dictator will sometimes refuse to sense a changed
   room until re-characterization. That refusal is the intended honest behavior,
   surfaced by ADR-302, not a regression.
 - The existing enrollment/bank/runtime path is preserved; `autocal` is an

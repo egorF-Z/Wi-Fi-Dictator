@@ -7,7 +7,7 @@
 
 ## Context
 
-RuView's BFLD layer (ADR-118, ADR-141) senses via beamforming feedback while
+Wi-Fi Dictator's BFLD layer (ADR-118, ADR-141) senses via beamforming feedback while
 enforcing structural privacy invariants on data entering the node. The 2026
 research sweep identified the complementary, unaddressed surface: a node's own
 *outgoing* BFI is unencrypted and enables passive third-party
@@ -23,12 +23,12 @@ keyed legitimate receiver. The crate is dependency-free, deterministic,
 std-only, WASM-ready, dual MIT/Apache-2.0, and explicitly SYNTHETIC/L0: it
 models waveform controls and never drives a radio.
 
-RuView should consume this capability rather than re-implement it, giving the
+Wi-Fi Dictator should consume this capability rather than re-implement it, giving the
 sensing stack a defensive counterpart under one evidence regime.
 
 ## Options considered
 
-1. **Vendor the veil sources into a RuView crate.** Rejected: forks the
+1. **Vendor the veil sources into a Wi-Fi Dictator crate.** Rejected: forks the
    witness-pinned upstream and duplicates maintenance.
 2. **crates.io dependency.** Not yet available (v0.1.0 unpublished at
    decision time); revisit when released.
@@ -64,7 +64,7 @@ sensing stack a defensive counterpart under one evidence regime.
 
 ## Consequences
 
-- RuView gains a sense-and-defend posture no commercial offering has, under
+- Wi-Fi Dictator gains a sense-and-defend posture no commercial offering has, under
   a single claim taxonomy.
 - First git dependency in the workspace: builds now fetch one pinned
   external rev. Acceptable: the crate is dependency-free, small, witness-

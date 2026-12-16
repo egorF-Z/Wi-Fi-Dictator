@@ -6,7 +6,7 @@ Date: 2026-09-04
 
 ## Context
 
-Most installations are occupied when RuView first starts. An uncalibrated
+Most installations are occupied when Wi-Fi Dictator first starts. An uncalibrated
 signal heuristic can interpret HVAC, clock error, neighboring motion, or a
 short covariance window as a person. It can also surface plausible numeric
 vitals before a room model establishes occupant attribution.
@@ -20,7 +20,7 @@ directory, which is unreliable for embedded application hosts.
 
 ## Decision
 
-RuView may persist a completed empty room field model as a local bootstrap
+Wi-Fi Dictator may persist a completed empty room field model as a local bootstrap
 prior only after two server controlled stages:
 
 1. Normal calibration reaches both 1,000 accepted frames and 600 seconds.

@@ -2,12 +2,12 @@
 
 - **Status**: accepted
 - **Date**: 2026-07-18
-- **Deciders**: RuView maintainers
+- **Deciders**: Wi-Fi Dictator maintainers
 - **Tags**: vendors, csi, telemetry, simulator, rust, hardware-validation
 
 ## Context
 
-RuView is evaluating Qualcomm, RF Solutions, Origin AI, Plume, Linksys,
+Wi-Fi Dictator is evaluating Qualcomm, RF Solutions, Origin AI, Plume, Linksys,
 Electric Imp, Mist/Juniper, Luma, Google Nest, NETGEAR and Wifigarden. These
 names do not represent equivalent integration surfaces: some expose raw CSI,
 some expose derived sensing events or network telemetry, and some expose no

@@ -1,4 +1,4 @@
-// Mock Server for Testing WiFi DensePose UI
+// Mock Server for Testing Wi-Fi Dictator UI
 
 export class MockServer {
   constructor() {

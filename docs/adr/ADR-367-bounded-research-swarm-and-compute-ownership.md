@@ -2,7 +2,7 @@
 
 - **Status**: proposed
 - **Date**: 2026-09-29
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: orchestration, ruflo, codex, compute, provenance
 
 ## Context

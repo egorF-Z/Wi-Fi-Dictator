@@ -18,7 +18,7 @@ This ADR specifies the cross-installation protocol that satisfies all the constr
 
 ## Decision
 
-Adopt **Secure Aggregation (Bonawitz 2016) + cross-installation DP composition + cryptographic embedding-space isolation** as the protocol for federating learning *across* RuView installations (e.g. across multiple households contributing to a shared `cog-person-count` model).
+Adopt **Secure Aggregation (Bonawitz 2016) + cross-installation DP composition + cryptographic embedding-space isolation** as the protocol for federating learning *across* Wi-Fi Dictator installations (e.g. across multiple households contributing to a shared `cog-person-count` model).
 
 ### Five-layer defence (extends ADR-105 + ADR-106's three layers)
 
@@ -87,7 +87,7 @@ Per ADR-105's monthly cadence: 50-180 MB / month / installation (the within-inst
 
 ### A. No cross-installation federation
 
-Status: **rejected**. Limits RuView's per-cog accuracy to within-installation training data; for rare events (e.g. wildlife species seen in only 5% of installations), within-installation only would forever lack training data.
+Status: **rejected**. Limits Wi-Fi Dictator's per-cog accuracy to within-installation training data; for rare events (e.g. wildlife species seen in only 5% of installations), within-installation only would forever lack training data.
 
 ### B. Trusted-coordinator cross-installation
 

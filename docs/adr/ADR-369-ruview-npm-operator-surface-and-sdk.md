@@ -1,8 +1,8 @@
-# ADR-369: npm RuView operator surface — CLI, MCP, and SDK over one registry
+# ADR-369: npm Wi-Fi Dictator operator surface — CLI, MCP, and SDK over one registry
 
 - **Status**: proposed
 - **Date**: 2026-09-30
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: npm, mcp, sdk, cli, metaharness, least-authority
 - **Related**: ADR-263/265 (npm harness review and distribution), ADR-283
   (community metaharness), ADR-368 (compute kernel), ADR-370 (flashing),

@@ -2,7 +2,7 @@
 
 - **Status**: proposed
 - **Date**: 2026-09-30
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: hardware, esp32, mmwave, lidar, serial, udp, mcp, least-authority
 - **Related**: ADR-018 (CSI frame), ADR-063 (mmWave fusion), ADR-320
   (sensor HAL), ADR-369 (npm operator surface), ADR-370 (flashing),

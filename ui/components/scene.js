@@ -1,4 +1,4 @@
-// Three.js Scene Setup - WiFi DensePose 3D Visualization
+// Three.js Scene Setup - Wi-Fi Dictator 3D Visualization
 // Camera, lights, renderer, OrbitControls
 
 export class Scene {

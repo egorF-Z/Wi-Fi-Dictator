@@ -2,13 +2,13 @@
 
 - **Status**: proposed
 - **Date**: 2026-09-30
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: diagnostics, onboarding, support, mcp
 - **Related**: ADR-369, ADR-370, ADR-371, docs/TROUBLESHOOTING.md
 
 ## Context
 
-Most failed RuView setups come down to a missing driver, pyserial, esptool, a
+Most failed Wi-Fi Dictator setups come down to a missing driver, pyserial, esptool, a
 wrong port, uninitialized submodules, a missing wasm32 target, or a sensing
 server that is not running. The old `doctor` checked only the harness itself,
 gave no remedies, and had no machine-readable output for agents.

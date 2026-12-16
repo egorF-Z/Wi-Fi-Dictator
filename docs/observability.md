@@ -60,7 +60,7 @@ environment variables can supply authentication headers. The Compose example
 uses plaintext only for container-to-container traffic on its private network.
 
 Logs export with resource attribute `service.name = "ruview"` and schema URL
-`https://raw.githubusercontent.com/ruvnet/RuView/main/semconv/schema/ruview-0.1.0.yaml`.
+`https://raw.githubusercontent.com/egorF-Z/Wi-Fi-Dictator/main/semconv/schema/ruview-0.1.0.yaml`.
 Curated sensing
 events are emitted only after the configured exporter initializes
 successfully; without it, the pre-existing stderr output is unchanged.
@@ -79,7 +79,7 @@ docker compose -f docker/otel-compose.yml up
 The collector and backend image tags are pinned to immutable multi-platform
 digests so the demo resolves to the reviewed images.
 
-Ourios derives the tenant from `service.name`, so all RuView logs land
+Ourios derives the tenant from `service.name`, so all Wi-Fi Dictator logs land
 in tenant `ruview`.
 
 ## Example queries
@@ -88,7 +88,7 @@ Ourios mines every log line into a stable `template_id` online at
 ingest, which makes template-level questions cheap. Its query endpoint
 speaks a small logs DSL:
 
-Which log templates dominate RuView's output?
+Which log templates dominate Wi-Fi Dictator's output?
 
 ```sh
 curl -s http://localhost:4319/v1/query \
@@ -106,7 +106,7 @@ curl -s http://localhost:4319/v1/query \
   -d 'severity >= warn | limit 50'
 ```
 
-Did a RuView deploy change what the service logs? Template drift between
+Did a Wi-Fi Dictator deploy change what the service logs? Template drift between
 two time windows (new / vanished / changed templates):
 
 ```sh

@@ -6,7 +6,7 @@
 | Date | 2026-03-06 |
 | Deciders | ruv |
 | Depends on | ADR-013 (Feature-Level Sensing), ADR-025 (macOS CoreWLAN) |
-| Issue | [#148](https://github.com/ruvnet/wifi-densepose/issues/148) |
+| Issue | [#148](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/148) |
 
 ## Context
 

@@ -7,7 +7,7 @@
 
 ## Context
 
-RuView's CSI ingest (`wifi-densepose-mat/src/integration/hardware_adapter.rs`)
+Wi-Fi Dictator's CSI ingest (`wifi-densepose-mat/src/integration/hardware_adapter.rs`)
 supports ESP32 serial streams, the legacy Intel 5300 tool, and Atheros/Nexmon
 paths. All of these are 802.11n-class: ≤40 MHz bandwidth, ≤114 subcarriers,
 2.4/5 GHz.
@@ -16,11 +16,11 @@ The 2026 research sweep found the field's center of gravity has moved to
 Intel AX200/AX210 NICs via PicoScenes (closed-source core) and FeitCSI
 (open-source, GPL): 802.11ax CSI at up to 160 MHz / 1992 subcarriers,
 including the 6 GHz band. This is both the research-grade tier today and the
-shape of the data 802.11bf silicon will deliver from ~2026 onward. RuView's
+shape of the data 802.11bf silicon will deliver from ~2026 onward. Wi-Fi Dictator's
 `wifi-densepose-hardware` crate already models 802.11bf session types, but no
 ingest path can carry wideband CSI into the pipeline.
 
-Without a wideband path, RuView cannot develop against the best available
+Without a wideband path, Wi-Fi Dictator cannot develop against the best available
 signal, cannot compare ESP32-grade results to wideband upper bounds, and will
 meet 802.11bf silicon with no tested plumbing for >114-subcarrier frames.
 
@@ -54,7 +54,7 @@ Extend `v2/crates/wifi-densepose-mat/src/integration` with:
 
 - File-replay mode (read a recorded FeitCSI capture deterministically) and a
   streaming mode fed by an external process writing to a path/pipe. No
-  privileged operations inside the crate: RuView does not configure the NIC;
+  privileged operations inside the crate: Wi-Fi Dictator does not configure the NIC;
   FeitCSI's own tooling owns that, per least-authority.
 
 ### 3. Subcarrier-agnostic plumbing
@@ -67,7 +67,7 @@ Extend `v2/crates/wifi-densepose-mat/src/integration` with:
 
 ## Consequences
 
-- RuView gains a research-grade wideband development path and a tested
+- Wi-Fi Dictator gains a research-grade wideband development path and a tested
   ingest shape for future 802.11bf reporting (truncated CIR is a natural
   extension of the same plumbing).
 - GPL FeitCSI is used as an external tool, never linked: only its output

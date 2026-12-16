@@ -6,7 +6,7 @@
 
 ## Context
 
-RuView needs a Qualcomm path that is useful before vendor hardware access while
+Wi-Fi Dictator needs a Qualcomm path that is useful before vendor hardware access while
 remaining honest about firmware boundaries. QCA9300 has demonstrated CSI tooling
 through ath9k/PicoScenes-class systems. QCN9074 and QCN9274 have upstream Linux
 connectivity drivers, but upstream ath11k/ath12k support does not by itself prove
@@ -18,7 +18,7 @@ that raw per-packet complex CSI is exported by public firmware.
    20/40 MHz. Accept translated captures from established research tooling.
 2. Model QCN9074 (Wi-Fi 6/6E, 4x4, up to 160 MHz) and QCN9274 (Wi-Fi 7, 4x4,
    up to 160 MHz in protocol v1) as explicitly experimental simulator profiles.
-3. Keep firmware/kernel formats behind a Rust adapter. RuView ingests only the
+3. Keep firmware/kernel formats behind a Rust adapter. Wi-Fi Dictator ingests only the
    validated QCS1 application envelope defined by ADR-269.
 4. Never label simulated frames as hardware. Physical support requires captured
    fixtures, firmware provenance, antenna ordering, scaling and repeatability tests.

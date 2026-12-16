@@ -1,8 +1,8 @@
-# ADR-271: RuView as a Cognitum OAuth resource server
+# ADR-271: Wi-Fi Dictator as a Cognitum OAuth resource server
 
 - **Status**: accepted
 - **Date**: 2026-07-22
-- **Deciders**: RuView maintainers
+- **Deciders**: Wi-Fi Dictator maintainers
 - **Tags**: auth, oauth, cognitum, security, sensing-server
 - **Related**: ADR-055 (integrated sensing server), ADR-102 (edge module registry), ADR-066 (ESP32 seed pairing), cognitum-one/dashboard ADR-060 (OAuth scopes beyond `inference`), cognitum-one/meta-llm ADR-045 (Bearer at completions)
 
@@ -16,14 +16,14 @@ comment describes it as "no expiry, no rotation, no per-user attribution yet".
 
 That is proportionate for the ADR-055 topology — server bundled in the desktop
 app, spawned as a child, localhost only. It is not proportionate for the other
-deployment RuView actually has: a sensing server on a Pi or hub, reachable on a
+deployment Wi-Fi Dictator actually has: a sensing server on a Pi or hub, reachable on a
 LAN, potentially serving more than one person, exposing live presence, pose,
 breathing and heart-rate data plus destructive operations (model training,
 model delete, recording delete).
 
 Cognitum operates a live OAuth 2.1 authorization server at `auth.cognitum.one`.
-Users of RuView are already Cognitum account holders. The obvious question is
-whether RuView can accept that identity instead of a shared string.
+Users of Wi-Fi Dictator are already Cognitum account holders. The obvious question is
+whether Wi-Fi Dictator can accept that identity instead of a shared string.
 
 ### The direction of the integration is the thing most likely to be misread
 
@@ -31,16 +31,16 @@ Every existing Cognitum OAuth integration in the org — meta-proxy, musica,
 metaharness, the dashboard CLI — is an OAuth **client**: it obtains a token so
 the application can *call* a Cognitum service (the completions plane).
 
-RuView is the opposite. It makes **no authenticated calls to any Cognitum API**.
+Wi-Fi Dictator is the opposite. It makes **no authenticated calls to any Cognitum API**.
 Its only outbound Cognitum dependency is the ADR-102 registry fetch, which is an
-anonymous GET against a public GCS bucket. What RuView wants is to be a
-**resource server**: a user signs in to their *own* RuView instance with their
-Cognitum identity, and RuView verifies the token they present.
+anonymous GET against a public GCS bucket. What Wi-Fi Dictator wants is to be a
+**resource server**: a user signs in to their *own* Wi-Fi Dictator instance with their
+Cognitum identity, and Wi-Fi Dictator verifies the token they present.
 
 So the client-side prior art in the org, while useful for a future `ruview
-login` command, addresses a plane RuView does not have. The only relevant
+login` command, addresses a plane Wi-Fi Dictator does not have. The only relevant
 precedent is `meta-llm/src/auth/oauthBearer.ts` (ADR-045) — the org's sole
-resource-server-side verifier of these tokens. It is TypeScript; **RuView is the
+resource-server-side verifier of these tokens. It is TypeScript; **Wi-Fi Dictator is the
 first Rust one.**
 
 ### Facts about the tokens, verified against a live production token
@@ -57,11 +57,11 @@ first Rust one.**
 ## Decision
 
 Verify Cognitum access tokens **offline**, in a new `ruview-auth` crate, and
-gate RuView's own API surface on the **scope** they carry.
+gate Wi-Fi Dictator's own API surface on the **scope** they carry.
 
 ### 1. Offline verification is a requirement, not an optimisation
 
-RuView runs on Pi-class hardware that loses WAN, and there is no introspection
+Wi-Fi Dictator runs on Pi-class hardware that loses WAN, and there is no introspection
 endpoint to call even when the network is up. Verification is therefore an
 ES256 signature check against a `kid`-indexed JWKS cache. Two consequences we
 accept explicitly:
@@ -92,14 +92,14 @@ paragraph for a day). Removed in the code; removed here. The JWKS is the issuer
 binding.
 
 Divergence from `oauthBearer.ts` would be a bug rather than a preference: a
-token meta-llm rejects must not be one RuView accepts. The algorithm is **fixed
+token meta-llm rejects must not be one Wi-Fi Dictator accepts. The algorithm is **fixed
 to ES256 by our code** — the header's `alg` is only ever compared against that
 allowlist, never used to select an algorithm.
 
 ### 3. Long-lived setup and workload credentials are refused outright
 
 Identity also issues 365-day *setup* and machine *workload* credentials. Their
-revocation state lives in identity's `oauth_setup_tokens` table. RuView — like
+revocation state lives in identity's `oauth_setup_tokens` table. Wi-Fi Dictator — like
 meta-llm — has no database and no way to check it, so accepting one would mean
 honouring a credential that may already have been revoked. A 15-minute token
 needs no revocation round-trip because it expires faster than revocation
@@ -107,7 +107,7 @@ propagates; a 365-day one does.
 
 ### 4. Scope is the capability boundary, because nothing else can be
 
-Tokens carry no `aud`, so RuView cannot verify a token was minted *for* RuView.
+Tokens carry no `aud`, so Wi-Fi Dictator cannot verify a token was minted *for* Wi-Fi Dictator.
 `client_id` cannot substitute: clients borrow each other's registrations when
 their own has not been deployed (musica ships `DEFAULT_CLIENT_ID = "meta-proxy"`).
 
@@ -115,7 +115,7 @@ This is not a defect to route around. Cross-product **identity** is intended —
 one Cognitum account, every Cognitum product. Cross-product **capability** is
 not, and scope is what carries the difference.
 
-RuView registers two scopes (dashboard ADR-060, identity migration `0016`):
+Wi-Fi Dictator registers two scopes (dashboard ADR-060, identity migration `0016`):
 
 | Scope | Grants |
 |---|---|
@@ -157,7 +157,7 @@ take no HTTP dependency at all.
 
 - Requests become attributable: `sub`, `account_id`, `org_id`, `workspace_id`,
   `jti`. This closes the gap `homecore-api`'s `tokens.rs` has been deferring as
-  "P3", using claims rather than new RuView machinery.
+  "P3", using claims rather than new Wi-Fi Dictator machinery.
 - Destructive operations can be separated from observation for the first time.
 - **The 15-minute lifetime is the main operational cost.** A long-running client
   must refresh, and because refresh tokens rotate with reuse detection, a
@@ -210,7 +210,7 @@ Three things about it are load-bearing and were each found the hard way:
 - **The cookie carries the granted scope**, and the gate re-checks it per
   request. A `sensing:read` session cannot delete a model.
 - **`__Host-` is deliberately NOT used.** That prefix requires `Secure`, and
-  RuView is routinely reached over plain HTTP on a LAN; a cookie the browser
+  Wi-Fi Dictator is routinely reached over plain HTTP on a LAN; a cookie the browser
   refuses to set is worse than one without the prefix. The cost is real and is
   recorded as P3 under "Open problems" below.
 - **The service worker must never cache `/oauth/*` or authenticated `/api/*`.**
@@ -291,7 +291,7 @@ reintroduction (`jwks::tests` contains no concurrency primitive at all).
 session cookie is an assertion that this server verified a token, so it is not
 *wrong* for it to outlive the token — but 12 hours is a long time to hold an
 authority that cannot be revoked. Cognitum publishes no introspection endpoint
-(see "Facts about the tokens"), so RuView has no way to ask whether the grant
+(see "Facts about the tokens"), so Wi-Fi Dictator has no way to ask whether the grant
 behind a session still stands. A disabled account keeps sensing access, and
 `sensing:admin` if it had it, until the cookie expires on its own.
 
@@ -373,7 +373,7 @@ because it is fail-closed and free, not because it is doing work today.
 
 B is not built. It is only worth its cost — storing refresh tokens at rest,
 against an authorization server that rotates them with reuse detection — if
-RuView later needs true cross-device sign-out. Shortening the window addresses
+Wi-Fi Dictator later needs true cross-device sign-out. Shortening the window addresses
 the same risk for a fraction of the exposure.
 
 That leaves a residual this ADR should not pretend away: **within one hour, a
@@ -384,7 +384,7 @@ closes that, and one hour is the size of the hole we accepted.
 ### P3 — dropping `__Host-` costs cookie origin-integrity, not just `Secure` — **FIXED**
 
 The decision above frames omitting `__Host-` as trading away a `Secure`
-requirement that RuView cannot meet on a plain-HTTP LAN. That framing is
+requirement that Wi-Fi Dictator cannot meet on a plain-HTTP LAN. That framing is
 incomplete: `__Host-` also guarantees the cookie was set by *this* origin with
 `Path=/` and no `Domain`. Without it, cookies are not port-scoped and are not
 integrity-protected against a same-host writer.

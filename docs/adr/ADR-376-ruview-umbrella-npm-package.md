@@ -1,8 +1,8 @@
-# ADR-376: `ruview` — one npm install for every RuView component
+# ADR-376: `ruview` — one npm install for every Wi-Fi Dictator component
 
 - **Status**: proposed
 - **Date**: 2026-10-01
-- **Deciders**: rUv (requested and approved the release); RuView maintainers
+- **Deciders**: rUv (requested and approved the release); Wi-Fi Dictator maintainers
 - **Tags**: npm, packaging, umbrella, mcp, homecore, kernel, release
 - **Related**: ADR-263 (harness hardening), ADR-265 (distribution, D2 CI-only
   publishing, D4 bin ownership), ADR-285 (Homecore metaharness), ADR-368
@@ -11,7 +11,7 @@
 
 ## Context
 
-RuView is positioned as an ambient intelligence platform rather than a sensor.
+Wi-Fi Dictator is positioned as an ambient intelligence platform rather than a sensor.
 Its sensing is ahead of comparable packaged options; packaging is the
 bottleneck. Today the capabilities are split across three packages:
 
@@ -120,7 +120,7 @@ existing package iview` (typosquat protection).
 ## Consequences
 
 - `npx ruview` is the single entry point for operators and agents. One MCP
-  connector gives an agent, or ChatGPT, every RuView and Homecore tool.
+  connector gives an agent, or ChatGPT, every Wi-Fi Dictator and Homecore tool.
 - The component packages stay independently installable and testable.
   `@ruvnet/ruview` remains free of runtime dependencies.
 - The umbrella pins exact component versions, so each component release needs

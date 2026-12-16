@@ -23,7 +23,7 @@ pooled average washes out. The strategic assessment (ADR-300) named this: what
 distinguishes infrastructure from a demo is that a regression on *any* operating
 domain is caught before merge, not discovered in the field.
 
-RuView does not need a new benchmark to do this. AetherArena is already
+Wi-Fi Dictator does not need a new benchmark to do this. AetherArena is already
 **v0-complete infrastructure** (ADR-149): a deterministic scoring engine
 reusing `wifi-densepose-train` (`src/ruview_metrics.rs`, `src/ablation.rs`,
 `src/eval.rs`, `src/proof.rs`), a `PROOF_SEED=42` determinism substrate that

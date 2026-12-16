@@ -185,7 +185,7 @@ drawn from this exploration alone.
   Mode promotion rule correctly refused to promote any candidate here.
 
 Reproducer: `harness/ruview/flywheel/ruforecast/` (genome, gate, evaluator,
-dry-run/`--confirm` driver) in the `ruvnet/RuView` repo, paired with
+dry-run/`--confirm` driver) in the `egorF-Z/Wi-Fi-Dictator` repo, paired with
 `ruvnet/metaharness` PR #260 (`evolve-numeric`) linked locally via
 `npm link`. Neither the genome defaults here nor any repo default config
 were changed by this note — it is a record of exploratory evidence, not a

@@ -1,8 +1,8 @@
-# ADR-368: RuView compute kernel as a WASM + napi-rs npm package
+# ADR-368: Wi-Fi Dictator compute kernel as a WASM + napi-rs npm package
 
 - **Status**: proposed
 - **Date**: 2026-09-30
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: npm, wasm, napi-rs, metaharness, vitals, supply-chain
 - **Related**: ADR-021 (vitals), ADR-263/265 (npm harness review and
   distribution), ADR-283 (community metaharness), ADR-285 (WASM-first Homecore
@@ -11,9 +11,9 @@
 ## Context
 
 `@ruvnet/ruview` (ADR-283) is a dependency-free operator/contributor harness:
-it guides, verifies, and delegates, but it cannot run RuView signal processing.
+it guides, verifies, and delegates, but it cannot run Wi-Fi Dictator signal processing.
 JavaScript consumers (MCP hosts, dashboards, browser demos, agents) that want
-real RuView computation must today start the Rust sensing server or re-implement
+real Wi-Fi Dictator computation must today start the Rust sensing server or re-implement
 DSP in JS, which drifts from the Rust source of truth.
 
 We want one Rust implementation reachable from npm with:
@@ -167,7 +167,7 @@ produced byte-identical outputs.
 
 ## Consequences
 
-- JavaScript consumers get real RuView DSP without a server, in Node or the
+- JavaScript consumers get real Wi-Fi Dictator DSP without a server, in Node or the
   browser, with one Rust source of truth.
 - A second native build matrix exists. Until per-platform packages
   (`@ruvnet/ruview-kernel-<triple>`) are published by CI, only WASM is

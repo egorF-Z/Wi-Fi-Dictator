@@ -2,7 +2,7 @@
 
 - **Status**: Proposed
 - **Date**: 2026-11-09
-- **Deciders**: rUv; RuView maintainers
+- **Deciders**: rUv; Wi-Fi Dictator maintainers
 - **Tags**: firmware, esp32-c6, esp32-c5, wifi-6, he-ltf, csi-quality, calibration, honesty
 - **Related**: ADR-018 (CSI frame), ADR-110 (ESP32-C6 extension, WITNESS-LOG-110 §B1),
   ADR-135 / ADR-301 / ADR-357 (calibration), ADR-345 (C6 256-bin edge path),
@@ -10,7 +10,7 @@
 
 ## Context
 
-A review of current ESP32 CSI work produced three proposed directions for RuView:
+A review of current ESP32 CSI work produced three proposed directions for Wi-Fi Dictator:
 
 1. Move C6 nodes to ESP-IDF ≥ 5.5 behind an 802.11ax AP to get 256-bin HE-LTF CSI.
 2. Calibrate the mixed S3/C3/C6 fleet in the style of OpenCSI.
@@ -18,7 +18,7 @@ A review of current ESP32 CSI work produced three proposed directions for RuView
 
 Before deciding, we tested direction 1 on our own hardware. The result changes
 the decision: the IDF version turned out not to matter on this bench, and a
-per-frame validity flag that RuView ignores turned out to matter a great deal.
+per-frame validity flag that Wi-Fi Dictator ignores turned out to matter a great deal.
 
 ### Evidence from the literature (graded)
 
@@ -163,7 +163,7 @@ PPDU class, bin count)`:
 **Acceptance:**
 1. Reproduce OpenCSI's zero-shot presence result on its public dataset (Zenodo
    19861032, CC BY 4.0) before claiming anything.
-2. Then run it on RuView's own S3, C3 and C6 nodes with a held-out room, following
+2. Then run it on Wi-Fi Dictator's own S3, C3 and C6 nodes with a held-out room, following
    [`ADR-423/presence-benchmark-protocol.md`](ADR-423/presence-benchmark-protocol.md)
    (radar-gated labels, leave-one-room-out threshold, majority-class baseline).
 

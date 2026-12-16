@@ -1,10 +1,10 @@
-# ADR-106: Differential privacy + biometric primitive isolation for RuView federated training
+# ADR-106: Differential privacy + biometric primitive isolation for Wi-Fi Dictator federated training
 
 **Status:** Proposed · **Date:** 2026-05-22 · **Author:** SOTA research loop tick-15 · **Supersedes:** none · **Extends:** ADR-105
 
 ## Context
 
-ADR-105 specified federated learning for RuView CSI personalisation with MERIDIAN env-normalisation + Krum byzantine-robust aggregation + R7-style update-level mincut. It deferred two questions:
+ADR-105 specified federated learning for Wi-Fi Dictator CSI personalisation with MERIDIAN env-normalisation + Krum byzantine-robust aggregation + R7-style update-level mincut. It deferred two questions:
 
 1. **Member inference defence.** A sufficiently capable adversary observing many model deltas across rounds can in principle reconstruct training samples (Shokri 2017). ADR-105 left "DP-SGD" as a future ADR.
 2. **Biometric primitive isolation.** R15 catalogued five environment-invariant biometric primitives (gait frequency, breathing rate, HRV rate, RCS frequency response, walking dynamics). R15 said: the federation aggregator MUST NOT receive any raw per-subject biometric primitive. ADR-105 didn't yet specify which primitives qualify.
@@ -48,10 +48,10 @@ Using the **Moments Accountant** (Abadi 2016) for (ε, δ)-DP across federation 
 | Configuration | Per-round σ | Rounds | Total ε (δ=1e-5) | Verdict |
 |---|---:|---:|---:|---|
 | Conservative (medical-grade) | 1.5 | 50 | **2.0** | Strong; matches HIPAA-aligned recommendations |
-| Standard (typical RuView) | 1.0 | 100 | **5.0** | Strong; consistent with Google's federated keyboard work |
+| Standard (typical Wi-Fi Dictator) | 1.0 | 100 | **5.0** | Strong; consistent with Google's federated keyboard work |
 | Lenient (faster convergence) | 0.5 | 100 | **8.0** | Moderate; below ε=10 community soft-bound |
 
-Recommended **starting σ = 1.0** for most RuView cogs, with per-cog tuning:
+Recommended **starting σ = 1.0** for most Wi-Fi Dictator cogs, with per-cog tuning:
 
 - `cog-person-count` (R8 — simple classifier): σ=1.0 sufficient.
 - AETHER re-ID head (R3 — high discriminability needed): σ=0.7 with C=1.5 to preserve discriminative power.
@@ -115,7 +115,7 @@ Status: **rejected.** Krum defends against adversarial nodes, not adversarial *i
 
 ### Positive
 
-1. RuView federation is now **formally privacy-preserving** with a documented (ε, δ) bound — meets GDPR Art 25 ("data protection by design") technical-measure expectations.
+1. Wi-Fi Dictator federation is now **formally privacy-preserving** with a documented (ε, δ) bound — meets GDPR Art 25 ("data protection by design") technical-measure expectations.
 2. R15's biometric-primitive constraints are enforced at the API surface, not just policy-documented.
 3. The threat model has been written down with explicit mitigations per row, making future security review tractable.
 4. The Moments Accountant aborts federation rather than silently consuming budget — operationally safer than naive "just keep training".

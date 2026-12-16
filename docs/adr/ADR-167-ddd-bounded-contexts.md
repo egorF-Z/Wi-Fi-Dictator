@@ -4,7 +4,7 @@
 > to ADR-167 to resolve the ADR-052 duplicate-number collision (per ADR-164 Gap Register
 > G1); the parent decision remains ADR-052.
 
-This document maps out the domain model for the RuView Tauri desktop application
+This document maps out the domain model for the Wi-Fi Dictator Tauri desktop application
 described in ADR-052. It defines bounded contexts, their aggregates, entities,
 value objects, and the domain events flowing between them.
 

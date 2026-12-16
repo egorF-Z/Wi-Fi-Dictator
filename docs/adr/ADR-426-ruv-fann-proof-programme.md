@@ -293,12 +293,12 @@ this head; its false-positive figure is the replay one in result 9.
 ## Consequences
 
 - Fitting must be treated as platform-specific until the engine uses a portable `exp`. Reported
-  upstream. RuView ships head documents, never recipes.
+  upstream. Wi-Fi Dictator ships head documents, never recipes.
 - The earlier reading in results 3 and 4, that the per-node features are not enough for a
   presence head, was wrong: those runs imitated a classifier that is itself always on. With
   reference labels the features carry usable signal (result 7).
 - The existing per-node classifier's thresholds need replacing or calibrating per link. That is a
-  defect in what RuView publishes today, independent of ruv-FANN. Filed as issue #2522.
+  defect in what Wi-Fi Dictator publishes today, independent of ruv-FANN. Filed as issue #2522.
 - Claim 3 has a first positive answer in one room and is not settled. It needs repeat sessions on
   other days, a motionless-person session, an adjacent-room session, a second room, and a radar
   so that "empty" and "still" are confirmed by something other than the operator.

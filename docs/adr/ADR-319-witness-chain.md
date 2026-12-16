@@ -16,7 +16,7 @@ ADR-260/262/277/279)**, and anchors the artifacts produced by ADR-301
 scorecards), and ADR-318 (capability certificates). In phase 2 it carries the
 independent-corroboration link from ADR-303.
 
-The strategic assessment (ADR-300) framed RuView's real product as **epistemic
+The strategic assessment (ADR-300) framed Wi-Fi Dictator's real product as **epistemic
 infrastructure for physical AI**: the value is not the claim "a person is
 present" but the *auditable reasoning* behind it. A bare boolean output discards
 everything a downstream system needs to trust or contest it — which radio
@@ -24,7 +24,7 @@ observed it, what DSP evidence supported it, which model inferred it, whether an
 independent sensor agreed, what spatial state it updated, and what policy acted
 on it. Once the answer is a boolean, "why do you believe that?" has no answer.
 
-RuView already has the pieces of a chain but not the chain itself. ADR-295
+Wi-Fi Dictator already has the pieces of a chain but not the chain itself. ADR-295
 defines a canonical `SourceState` (`Synthetic` / `LiveVerified` /
 `LiveUnverified` / `Stale` / `Disconnected`) with `Unknown` structurally
 forbidden from collapsing to live. ADR-305 defines the signed
@@ -52,7 +52,7 @@ provenance of that stage.
 
 Define the **witness chain**: a staged, append-only, signed envelope that
 accompanies an observation from radio to policy decision. Instead of emitting
-"person present," RuView emits a chain whose stages are:
+"person present," Wi-Fi Dictator emits a chain whose stages are:
 
 ```
 RF observation ▸ DSP evidence ▸ model inference ▸ independent corroboration
@@ -115,7 +115,7 @@ RF observation ▸ DSP evidence ▸ model inference ▸ independent corroboratio
 
 ## Consequences
 
-- Every RuView output becomes contestable and auditable: a downstream physical-AI
+- Every Wi-Fi Dictator output becomes contestable and auditable: a downstream physical-AI
   system can inspect the reasoning, weight it by per-stage confidence, and reject
   a chain whose weakest link is too weak — the defining property of epistemic
   infrastructure the strategic assessment asked for.

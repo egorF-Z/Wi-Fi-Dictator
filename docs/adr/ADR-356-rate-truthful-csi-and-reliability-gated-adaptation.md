@@ -6,7 +6,7 @@ Date: 2026-09-05
 
 ## Context
 
-RuView mixed three different notions of time. ESP32 firmware requested a packet
+Wi-Fi Dictator mixed three different notions of time. ESP32 firmware requested a packet
 rate, the server observed a delivered rate, and several server paths still used
 fixed 2 Hz, 10 Hz, or 20 Hz assumptions. One feature named
 `dominant_freq_hz` was not a temporal frequency at all. It was the index of the
@@ -20,7 +20,7 @@ traffic and processor scheduling rather than physical motion.
 ESP-IDF documents that `wifi_csi_info_t.first_word_invalid` marks the first four
 CSI bytes invalid because of a hardware limitation. It also documents that the
 CSI receive callback runs in the WiFi task and should hand work to a lower
-priority task rather than perform lengthy processing. RuView serialized the
+priority task rather than perform lengthy processing. Wi-Fi Dictator serialized the
 invalid bytes unchanged and fed the original buffer to edge processing.
 
 Recent work suggests four useful directions with different maturity:
@@ -35,7 +35,7 @@ Recent work suggests four useful directions with different maturity:
 4. WiFi JEPA masks complete radio links and predicts their latent embeddings,
    using real and ray traced CSI for pose representation learning.
 
-The papers report promising external results. None is measured RuView evidence,
+The papers report promising external results. None is measured Wi-Fi Dictator evidence,
 and none authorizes deployment without leakage free occupied and empty held out
 evaluation.
 

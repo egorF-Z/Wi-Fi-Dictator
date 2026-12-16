@@ -14,7 +14,7 @@ https://storage.googleapis.com/cognitum-apps/app-registry.json
 
 As of v2.1.0 (2026-05-13) the registry advertises **105 cogs across 11 categories** (health, security, building, retail, industrial, research, ai, swarm, signal, network, developer). Each entry carries `id`, `name`, `category`, `version`, `description`, `size_kb`, `difficulty`, `sha256`, `binary_size`, and a `config[]` schema describing the runtime parameters the appliance offers when installing the cog.
 
-RuView today has no live awareness of this catalog. The `README.md` capability table is hand-curated; the UI surfaces only the capabilities the dashboard's HTML knows about; nothing in `wifi-densepose-sensing-server` references the registry. Result: when Cognitum ships a new cog (the registry was last updated 6 days ago — a fast cadence), RuView stays unaware until someone manually edits the README. Customers running the RuView dashboard against a real appliance see a 10-capability bag in the UI while the appliance is actually capable of installing 105 cogs.
+Wi-Fi Dictator today has no live awareness of this catalog. The `README.md` capability table is hand-curated; the UI surfaces only the capabilities the dashboard's HTML knows about; nothing in `wifi-densepose-sensing-server` references the registry. Result: when Cognitum ships a new cog (the registry was last updated 6 days ago — a fast cadence), Wi-Fi Dictator stays unaware until someone manually edits the README. Customers running the Wi-Fi Dictator dashboard against a real appliance see a 10-capability bag in the UI while the appliance is actually capable of installing 105 cogs.
 
 Today's `cog-pose-estimation@0.0.1` release (PRs #642 / #643, ADR-100, ADR-101) is the first cog this repo ships to that registry. We need the discovery side to match.
 
@@ -27,7 +27,7 @@ GET /api/v1/edge/registry
 GET /api/v1/edge/registry?refresh=1   (force-bypass cache, log if abused)
 ```
 
-The registry is **passively surfaced**, not modified. RuView is a presentation layer for the canonical Cognitum catalog; it never re-signs entries or re-hosts binaries.
+The registry is **passively surfaced**, not modified. Wi-Fi Dictator is a presentation layer for the canonical Cognitum catalog; it never re-signs entries or re-hosts binaries.
 
 ### Module
 
@@ -77,9 +77,9 @@ The `registry` field is the upstream JSON inlined verbatim so consumers don't ne
 
 ### UI surfacing
 
-New page `ui/edge-modules.html` renders the registry into category sections with cog cards. Each card links out to the Cognitum V0 appliance's `/cogs` page (`http://cognitum-v0:9000/cogs#<id>`) for the install action — RuView itself never installs.
+New page `ui/edge-modules.html` renders the registry into category sections with cog cards. Each card links out to the Cognitum V0 appliance's `/cogs` page (`http://cognitum-v0:9000/cogs#<id>`) for the install action — Wi-Fi Dictator itself never installs.
 
-The existing dashboard's "Capabilities" section continues to show RuView-native sensing capabilities (presence, breathing, pose, etc. — the things RuView itself runs); the new edge-modules page shows the broader Cognitum cog catalog. The two are distinct surfaces and shouldn't be merged.
+The existing dashboard's "Capabilities" section continues to show Wi-Fi Dictator-native sensing capabilities (presence, breathing, pose, etc. — the things Wi-Fi Dictator itself runs); the new edge-modules page shows the broader Cognitum cog catalog. The two are distinct surfaces and shouldn't be merged.
 
 ### Failure modes
 
@@ -101,8 +101,8 @@ The existing dashboard's "Capabilities" section continues to show RuView-native 
 
 ### Positive
 
-- One source of truth for the cog catalog across RuView + Cognitum dashboards.
-- Zero ongoing maintenance: when Cognitum publishes registry v2.2.0, RuView sees it within an hour without a release.
+- One source of truth for the cog catalog across Wi-Fi Dictator + Cognitum dashboards.
+- Zero ongoing maintenance: when Cognitum publishes registry v2.2.0, Wi-Fi Dictator sees it within an hour without a release.
 - The endpoint is also useful for non-UI consumers (CI checks, fleet automation, third-party integrations).
 - Lets us deprecate the hand-curated README capability table in favour of generated content (separate PR).
 
@@ -113,7 +113,7 @@ The existing dashboard's "Capabilities" section continues to show RuView-native 
 
 ### Risks
 
-- **Upstream rug-pull**: if `cognitum-apps` is deleted or replaced, the endpoint goes dark. The `--edge-registry-url` flag lets operators repoint without a code change. Long-term, RuView could mirror the registry into its own GCS bucket if the relationship requires it.
+- **Upstream rug-pull**: if `cognitum-apps` is deleted or replaced, the endpoint goes dark. The `--edge-registry-url` flag lets operators repoint without a code change. Long-term, Wi-Fi Dictator could mirror the registry into its own GCS bucket if the relationship requires it.
 - **Cache poisoning**: the upstream is public-read; an attacker who breaches Cognitum's GCS write could push a bad registry. The cog-level signatures (ADR-100) limit the blast radius — bad registry entries can't install bad binaries, only show wrong metadata. Acceptable until registry-level signing lands.
 
 ## Security review

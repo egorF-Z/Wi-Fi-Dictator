@@ -22,10 +22,10 @@ hardware is swapped. A model that keeps returning confident classifications
 under these conditions is the single most misleading failure mode in the field,
 and it is the failure the strategic assessment (ADR-300) named explicitly.
 Confidence alone is insufficient: a softmax head is perfectly capable of being
-confidently wrong on out-of-distribution input. RuView must be able to say
+confidently wrong on out-of-distribution input. Wi-Fi Dictator must be able to say
 "I do not recognize this situation" instead of guessing.
 
-Today RuView has partial signals but no unified gate:
+Today Wi-Fi Dictator has partial signals but no unified gate:
 
 - ADR-301 produces a comparable `RoomFingerprint` and a `distance()` metric.
 - ADR-137 `QualityScore` carries fusion coherence, evidence references, and
@@ -80,7 +80,7 @@ Each inference carries four measured quantities:
   lower-evidence.
 - **UNKNOWN** — the room changed materially (empty-baseline drift beyond the
   envelope, AP channel change, transceiver-geometry change, hardware/device
-  change, or an invalidated/absent certificate). RuView **stops returning
+  change, or an invalidated/absent certificate). Wi-Fi Dictator **stops returning
   confident classifications** and returns UNKNOWN with the triggering cause.
   This is the required behavior, not an error.
 
@@ -103,7 +103,7 @@ cause are all reported — never a bare label.
 
 ## Consequences
 
-- RuView gains a uniform, auditable answer to "should I trust this inference?"
+- Wi-Fi Dictator gains a uniform, auditable answer to "should I trust this inference?"
   that combines domain, quality, calibration, and uncertainty rather than
   confidence alone.
 - Deployments will see more DEGRADED/UNKNOWN results than a

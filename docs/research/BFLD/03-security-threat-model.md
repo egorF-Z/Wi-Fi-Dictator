@@ -72,7 +72,7 @@ compromised to produce unusually high-resolution BFI, BFLD's identity_risk_score
 will correctly detect the elevated separability and flag the frames at higher risk.
 The system is self-normalizing to the quality of what is captured.
 
-### A6 — Supply-Chain Compromise of RuView Node
+### A6 — Supply-Chain Compromise of Wi-Fi Dictator Node
 
 **Capability**: Modified BFLD binary with the privacy gate removed or with an
 exfiltration path added.

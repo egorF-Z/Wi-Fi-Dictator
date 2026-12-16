@@ -1,4 +1,4 @@
-# ADR-282: Ecosystem positioning — RuView is the camera-free RF perception runtime, not the whole spatial OS
+# ADR-282: Ecosystem positioning — Wi-Fi Dictator is the camera-free RF perception runtime, not the whole spatial OS
 
 | Field | Value |
 |-------|-------|
@@ -9,11 +9,11 @@
 
 ## 1. Context
 
-RuView currently occupies a valuable but ambiguous position: the README's breadth invites reading every capability as field-validated, and the platform sometimes speaks as if it were the complete spatial intelligence operating system. The defensible identity is narrower and stronger.
+Wi-Fi Dictator currently occupies a valuable but ambiguous position: the README's breadth invites reading every capability as field-validated, and the platform sometimes speaks as if it were the complete spatial intelligence operating system. The defensible identity is narrower and stronger.
 
 ## 2. Decision — the layered identity
 
-> **RuView is an open, edge-native RF perception runtime that turns heterogeneous radio measurements into governed spatial observations.**
+> **Wi-Fi Dictator is an open, edge-native RF perception runtime that turns heterogeneous radio measurements into governed spatial observations.**
 
 It is *not* positioned as a complete world model, robotics platform, digital twin, or universal spatial OS. The stack divides:
 
@@ -23,7 +23,7 @@ It is *not* positioned as a complete world model, robotics platform, digital twi
 | Agent & decision | query planning, active sensing, automation, policy | **MetaHarness** |
 | Spatial memory & reasoning | persistent objects, Gaussian fields, scene graphs, temporal memory | **RuVector** (fed by `ruview-unified::gaussian`) |
 | Governed sensing plane | evidence, privacy, calibration, lineage, sensing tasks | **RuField** (bridged per ADR-262; contracts in ADR-277/279/280) |
-| Perception & edge inference | native capture, adapters, shared encoder, task heads, uncertainty, P0 containment | **RuView** |
+| Perception & edge inference | native capture, adapters, shared encoder, task heads, uncertainty, P0 containment | **Wi-Fi Dictator** |
 | Radio & physical sensors | WiFi CSI/CIR/BF, radar, UWB, BLE CS, cellular SRS | hardware |
 
 Competitive posture follows from the layer: **complement vision platforms** (coverage where cameras are unavailable, unwanted, or ineffective — never "replaces cameras universally"); one shared encoder + spatial field across CSI and radar; BLE/UWB as geometric anchors with WiFi for ambient sensing; and against 6G ISAC, be the practical open implementation of the sensing data plane on hardware that exists today.
@@ -51,7 +51,7 @@ Rules: (a) every capability row in README/registry carries exactly one level; (b
 
 ## 5. Commercial focus (bounded claims per vertical)
 
-Elder care (decision support and anomaly escalation, **not** diagnosis); smart buildings (occupancy/utilization; value = energy + space + safety − cost); industrial safety (works in dust/darkness/occlusion; **not** a certified safety system until field-validated); security (through-wall occupancy with the surveillance-governance gates of ADR-277/280 as a feature, not friction); robotics (RuView is probabilistic exteroception, never ground truth).
+Elder care (decision support and anomaly escalation, **not** diagnosis); smart buildings (occupancy/utilization; value = energy + space + safety − cost); industrial safety (works in dust/darkness/occlusion; **not** a certified safety system until field-validated); security (through-wall occupancy with the surveillance-governance gates of ADR-277/280 as a feature, not friction); robotics (Wi-Fi Dictator is probabilistic exteroception, never ground truth).
 
 ## 6. The moat
 
@@ -59,4 +59,4 @@ Not any single detector: the *combination* of broad hardware support (ADR-279 ad
 
 ## 7. Acceptance test (ecosystem-fit)
 
-RuView fits the mature stack when a **frozen** encoder ingests WiFi CSI, radar, and Bluetooth measurements from previously unseen hardware, emits RuField-compliant observations, updates a persistent RuVector spatial model, and supports an agent query with: ≤ 0.5 m p90 localization; < 20 % degradation across unseen rooms; explicit uncertainty on every result; complete calibration + provenance lineage; no P0 RF leaving the edge; replay/lab/live evidence clearly separated; successful fusion with a standard robotics or digital-twin platform. Tracked as the L4 gate; the synthetic analogue machinery already exists (`tests/e2e_acceptance.rs`).
+Wi-Fi Dictator fits the mature stack when a **frozen** encoder ingests WiFi CSI, radar, and Bluetooth measurements from previously unseen hardware, emits RuField-compliant observations, updates a persistent RuVector spatial model, and supports an agent query with: ≤ 0.5 m p90 localization; < 20 % degradation across unseen rooms; explicit uncertainty on every result; complete calibration + provenance lineage; no P0 RF leaving the edge; replay/lab/live evidence clearly separated; successful fusion with a standard robotics or digital-twin platform. Tracked as the L4 gate; the synthetic analogue machinery already exists (`tests/e2e_acceptance.rs`).

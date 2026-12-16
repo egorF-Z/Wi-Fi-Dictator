@@ -2,7 +2,7 @@
 
 - **Status**: proposed
 - **Date**: 2026-10-01
-- **Deciders**: rUv ("make this a showcase … the art of the possible for mods"); RuView maintainers
+- **Deciders**: rUv ("make this a showcase … the art of the possible for mods"); Wi-Fi Dictator maintainers
 - **Tags**: claude-code, mods, ui, raster, animation, csi, radar, honesty
 - **Related**: ADR-377 (the `ruview-live` mod), ADR-373 (device access),
   ADR-375 (terminal UI), ADR-018 / ADR-323 (CSI formats)

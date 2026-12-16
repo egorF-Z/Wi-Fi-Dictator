@@ -292,7 +292,7 @@ The `#yoga-panel` surfaces a `torso_not_visible` warning ("Move back — full bo
 - The `#yoga-panel` is expanded to a larger centre-screen layout with a bigger score ring (r=44) and larger pose name text (24px).
 - The sequence strip is rendered larger (100px slot width).
 - The `#helpers` panel shows only the yoga-related toggles (yoga-mode, adam-mode, mute bell).
-- The titlecard text reads "RuView · Yoga Mode".
+- The titlecard text reads "Wi-Fi Dictator · Yoga Mode".
 
 This file is created from a copy of demo 05 with the CSI and tomography sections stripped. It shares the `YogaMode` object and pose templates verbatim — no logic is duplicated.
 

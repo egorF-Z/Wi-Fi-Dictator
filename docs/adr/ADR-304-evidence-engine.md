@@ -23,7 +23,7 @@ MLflow made ML experiments trackable; physical sensing needs the equivalent for
 deployed accuracy, drift, and evidence level — an append-only ledger, not a
 dashboard that overwrites yesterday's number.
 
-RuView already has the constituent evidence types; what is missing is the ledger
+Wi-Fi Dictator already has the constituent evidence types; what is missing is the ledger
 that unifies them per deployment context:
 
 - RuField provenance/signature types (ADR-260/262/277/279) — the signed,
@@ -90,7 +90,7 @@ accuracy ledger that every model automatically writes to.
 
 ## Consequences
 
-- RuView gains a single auditable answer to "how well does this model actually
+- Wi-Fi Dictator gains a single auditable answer to "how well does this model actually
   work, here, on this device, for this subject, and how fresh is the
   calibration?" — the artifact OEM/integrator diligence actually asks for.
 - ADR-318 capability certificates become derivable (a certificate is a signed

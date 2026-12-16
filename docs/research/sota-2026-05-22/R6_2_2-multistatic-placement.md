@@ -83,7 +83,7 @@ This is a **shipping-ready cost-optimisation conclusion** with explicit numbers.
 1. **Concrete cost-optimisation answer**: 5 anchors is the practical recommendation for most consumer rooms.
 2. **Saturation curve methodology**: customer / installer can run their own room layout and see where their knee is.
 3. **ADR-029 update**: anchor-count recommendation backed by physics + benchmark.
-4. **Forward-projection**: combined with R1 (precision) and R6.2 (single-pair lift), we now have a full **sensing geometry budget** for any RuView room install.
+4. **Forward-projection**: combined with R1 (precision) and R6.2 (single-pair lift), we now have a full **sensing geometry budget** for any Wi-Fi Dictator room install.
 
 ## What this DOES NOT enable
 

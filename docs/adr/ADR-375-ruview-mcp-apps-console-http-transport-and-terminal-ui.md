@@ -2,7 +2,7 @@
 
 - **Status**: proposed
 - **Date**: 2026-10-01
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: npm, mcp, mcp-apps, chatgpt, ui, cli, http, least-authority, performance
 - **Related**: ADR-263 (harness hardening), ADR-265 (distribution and size
   budget), ADR-369 (operator surface and SDK), ADR-373 (device access),

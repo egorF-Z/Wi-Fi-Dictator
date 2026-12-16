@@ -1,4 +1,4 @@
-# RuView Beyond-SOTA Target Architecture
+# Wi-Fi Dictator Beyond-SOTA Target Architecture
 
 **Series:** ruview-beyond-sota (02)
 **Date:** 2026-06-09

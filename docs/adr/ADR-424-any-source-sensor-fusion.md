@@ -7,7 +7,7 @@
 
 ## Context
 
-RuView's sensing server ingests WiFi CSI (ESP32, Realtek, MediaTek, Qualcomm) and publishes
+Wi-Fi Dictator's sensing server ingests WiFi CSI (ESP32, Realtek, MediaTek, Qualcomm) and publishes
 presence, motion and vitals per node. Other sensors exist around it but do not combine with it:
 
 - A 60 GHz radar (MR60BHA2) is read by a standalone script (`scripts/mmwave_fusion_bridge.py`) and
@@ -23,9 +23,9 @@ Outside the repository, hardware catalogs such as the WeftOS Sensor Explorer
 (`cogs.weavelogic.ai`) package one small program per part (a "cog") that writes one JSON line per
 reading: 24 GHz and 60 GHz radars (RD-03E, LD2450, LD6002), an IMU, an 8x8 time-of-flight array, a
 single-lead ECG, a sound detector. That shape (one self-describing JSON line per reading) is the
-lowest common denominator for sensors RuView does not have drivers for. Only the catalog's landing
+lowest common denominator for sensors Wi-Fi Dictator does not have drivers for. Only the catalog's landing
 page and the start of its catalog file were read for this ADR; its cog manifest schema was not, so
-this ADR defines RuView's own input contract and does not claim wire compatibility.
+this ADR defines Wi-Fi Dictator's own input contract and does not claim wire compatibility.
 
 Nothing in this ADR is measured. Every accuracy statement it enables must come from a hardware run
 under the protocols it references.
@@ -166,7 +166,7 @@ tracking result, or the reverse.
 
 ## Consequences
 
-- Any sensor that can print a JSON line can feed RuView without RuView-specific code. Only
+- Any sensor that can print a JSON line can feed Wi-Fi Dictator without Wi-Fi Dictator-specific code. Only
   sensors with a descriptor and a measured reliability influence a fused result.
 - The stub zone endpoint becomes a real one with inspectable inputs.
 - More input surface: an unauthenticated LAN input needs strict bounds and a loopback default.

@@ -2,12 +2,12 @@
 
 - **Status**: accepted
 - **Date**: 2026-07-18
-- **Deciders**: RuView maintainers
+- **Deciders**: Wi-Fi Dictator maintainers
 - **Tags**: mediatek, filogic, mt76, csi, openwrt, rust
 
 ## Context
 
-RuView needs a high-antenna-count, router-class Wi-Fi sensing path beyond ESP32.
+Wi-Fi Dictator needs a high-antenna-count, router-class Wi-Fi sensing path beyond ESP32.
 MediaTek Filogic platforms are attractive because the upstream BSD-3-Clause
 `mt76` driver supports MT7915/MT792x/MT7996 families and OpenWrt supports
 MT7981/MT7986/MT7988 systems. The OpenWrt One (MT7981B + MT7976C) additionally
@@ -20,7 +20,7 @@ complex channel estimates. Public MediaTek SDK material likewise does not expose
 an equivalent to Espressif's CSI callback. PHY computation of channel estimates
 does not imply that firmware transfers those estimates to host memory.
 
-Existing RuView documents that describe MT7661 CSI-over-UDP or released
+Existing Wi-Fi Dictator documents that describe MT7661 CSI-over-UDP or released
 MediaTek CSI tools are unverified architectural hypotheses, not supported
 hardware claims.
 
@@ -45,7 +45,7 @@ hardware claims.
 
 - Development and integration testing can start without fabricating a vendor ABI.
 - OpenWrt One provides a repairable, upstream-friendly hardware target.
-- The same RuView ingestion path can accept simulator, replay, and future driver data.
+- The same Wi-Fi Dictator ingestion path can accept simulator, replay, and future driver data.
 - Rust bounds checking isolates untrusted kernel/network input from inference code.
 
 ### Negative

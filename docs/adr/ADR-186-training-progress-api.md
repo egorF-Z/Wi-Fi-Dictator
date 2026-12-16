@@ -7,7 +7,7 @@
 | **Deciders** | ruv |
 | **Codename** | **TRAIN-RECONNECT** — connecting a trainer that was written, committed, and then never plugged in |
 | **Relates to** | [ADR-051](ADR-051-sensing-server-decomposition.md) (main.rs decomposition into ~14 modules), [ADR-151](ADR-151-per-room-calibration.md) (`train-room` specialist bank), [ADR-152](ADR-152-wifi-pose-sota-2026.md) (MAE recipe / geometry conditioning), [ADR-166](ADR-166-quality-engineering-security-hardening.md) (WS auth + god-object decomposition) |
-| **Tracking issue** | [#1233](https://github.com/ruvnet/wifi-densepose/issues/1233) — "Training does not start – /ws/train/progress returns 404 and no model is generated" (open) |
+| **Tracking issue** | [#1233](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/1233) — "Training does not start – /ws/train/progress returns 404 and no model is generated" (open) |
 
 ---
 
@@ -473,7 +473,7 @@ All must pass before ADR-186 is Accepted:
 
 ## 10. References
 
-- **Issue #1233**: https://github.com/ruvnet/wifi-densepose/issues/1233 — the reported bug.
+- **Issue #1233**: https://github.com/egorF-Z/Wi-Fi-Dictator/issues/1233 — the reported bug.
 - **Live stubs**: `v2/crates/wifi-densepose-sensing-server/src/main.rs:4977–5023` (handlers),
   `:8068–8071` (routes), `:1125–1127` (state fields), `:1024`/`:1249` (`AppStateInner`/`SharedState`).
 - **Orphaned trainer**: `v2/crates/wifi-densepose-sensing-server/src/training_api.rs` —

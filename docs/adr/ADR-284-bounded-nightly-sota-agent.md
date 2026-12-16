@@ -8,7 +8,7 @@
 
 ## Context
 
-RuView needs a repeatable way to notice relevant state-of-the-art work and turn
+Wi-Fi Dictator needs a repeatable way to notice relevant state-of-the-art work and turn
 it into reviewable repository activity. A nightly model with simultaneous
 network, repository-write, policy-evolution, and execution authority would
 create an unacceptable prompt-injection and supply-chain boundary. It could
@@ -120,7 +120,7 @@ maintainer review remain the authority boundary.
 
 ## Consequences
 
-RuView gains a low-volume research flywheel with durable evidence, stable
+Wi-Fi Dictator gains a low-volume research flywheel with durable evidence, stable
 deduplication, and inspectable failure artifacts. A compromised paper,
 registry record, or model can at worst propose bounded new example files that
 still require static gates and human review.

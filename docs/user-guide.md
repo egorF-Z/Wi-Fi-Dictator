@@ -28,7 +28,7 @@ WiFi DensePose turns commodity WiFi signals into real-time human pose estimation
    - [Cognitum Seed Integration (ADR-069)](#cognitum-seed-integration-adr-069)
 5. [REST API Reference](#rest-api-reference)
 6. [WebSocket Streaming](#websocket-streaming)
-7. [RuView npm toolkit (`@ruvnet/ruview`)](#ruview-npm-toolkit-ruvnetruview)
+7. [Wi-Fi Dictator npm toolkit (`@ruvnet/ruview`)](#wi-fi-dictator-npm-toolkit-ruvnetruview)
    - [Hardware from the command line](#hardware-from-the-command-line)
    - [MCP for agents, ChatGPT and MCP Apps](#mcp-for-agents-chatgpt-and-mcp-apps)
    - [Claude Code mod: live sensing pane](#claude-code-mod-live-sensing-pane)
@@ -141,8 +141,8 @@ sudo zypper install -y \
 This prepares the native GTK/WebKit dependencies used by the desktop/Tauri crates in this workspace.
 
 ```bash
-git clone https://github.com/ruvnet/RuView.git
-cd RuView/v2
+git clone https://github.com/egorF-Z/Wi-Fi-Dictator.git
+cd Wi-Fi-Dictator/v2
 
 # Build
 cargo build --release
@@ -238,8 +238,8 @@ matrix on each `v*-pip` tag.
 To build the wheel from source (e.g. for a local change):
 
 ```bash
-git clone https://github.com/ruvnet/RuView.git
-cd RuView/python
+git clone https://github.com/egorF-Z/Wi-Fi-Dictator.git
+cd Wi-Fi-Dictator/python
 pip install maturin>=1.7
 maturin develop --release
 pytest tests/                              # 183 tests
@@ -255,8 +255,8 @@ Full API + tests breakdown is on the PyPI front page:
 An interactive installer that detects your hardware and recommends a profile:
 
 ```bash
-git clone https://github.com/ruvnet/RuView.git
-cd RuView
+git clone https://github.com/egorF-Z/Wi-Fi-Dictator.git
+cd Wi-Fi-Dictator
 ./install.sh
 ```
 
@@ -347,7 +347,7 @@ Uses `netsh wlan` to capture RSSI from nearby access points. No special hardware
 docker run --network host ruvnet/wifi-densepose:latest --source wifi --tick-ms 500
 ```
 
-> **Community verified:** Tested on Windows 10 (10.0.26200) with Intel Wi-Fi 6 AX201 160MHz, Python 3.14, StormFiber 5 GHz network. All 7 tutorial steps passed with stable RSSI readings at -48 dBm. See [Tutorial #36](https://github.com/ruvnet/RuView/issues/36) for the full walkthrough and test results.
+> **Community verified:** Tested on Windows 10 (10.0.26200) with Intel Wi-Fi 6 AX201 160MHz, Python 3.14, StormFiber 5 GHz network. All 7 tutorial steps passed with stable RSSI readings at -48 dBm. See [Tutorial #36](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/36) for the full walkthrough and test results.
 
 **Vital signs from RSSI:** The sensing server now supports breathing rate estimation from RSSI variance patterns (requires stationary subject near AP) and motion classification with confidence scoring. RSSI-based vital sign detection has lower fidelity than ESP32 CSI — it is best for presence detection and coarse motion classification.
 
@@ -538,12 +538,12 @@ If the ESP32 nodes are provisioned with `--target-ip <AGGREGATOR_HOST>`, that IP
 
 ### Cognitum Spaces activation
 
-Cognitum Spaces gives RuView a tenant/workspace-scoped semantic world model
+Cognitum Spaces gives Wi-Fi Dictator a tenant/workspace-scoped semantic world model
 without uploading raw RF/CSI, recordings, pose frames, vital waveforms, or
 identity observations. It represents sites, buildings, floors, bounded
 rooms/spaces, zones, anonymous entities, semantic events, and alerts.
 
-Activate the public RuView OAuth client with Authorization Code + PKCE:
+Activate the public Wi-Fi Dictator OAuth client with Authorization Code + PKCE:
 
 ```bash
 wifi-densepose login --spaces
@@ -696,7 +696,7 @@ Recording and model files live under the server's `--data-dir` (env `RUVIEW_DATA
 
 ### RuField surface (ADR-262 P3)
 
-RuView's live WiFi-CSI sensing now also speaks the standalone **RuField MFS** wire format. Each governed sensing cycle is converted (via the `wifi-densepose-rufield` anti-corruption bridge) into a **signed** `FieldEvent` (`Modality::WifiCsi`, ed25519 `ProvenanceRef`) and surfaced on two additive endpoints:
+Wi-Fi Dictator's live WiFi-CSI sensing now also speaks the standalone **RuField MFS** wire format. Each governed sensing cycle is converted (via the `wifi-densepose-rufield` anti-corruption bridge) into a **signed** `FieldEvent` (`Modality::WifiCsi`, ed25519 `ProvenanceRef`) and surfaced on two additive endpoints:
 
 - `GET /api/field` — the most recent signed events (JSON).
 - `GET /ws/field` — a WebSocket that streams each cycle's signed event (mirrors `/ws/sensing`).
@@ -942,7 +942,7 @@ Full design + operator guide: [`docs/integrations/home-assistant.md`](integratio
    docker run --rm --net=host ruvnet/wifi-densepose:0.7.0 \
        --source esp32 --mqtt --mqtt-host <ha-host-ip>
    ```
-4. Within ~5 seconds HA auto-creates one **device** per RuView node with 21 entities: 11 raw signals (presence, person count, HR, BR, motion, fall, RSSI, zones, pose, …) plus 10 semantic primitives (someone-sleeping, possible-distress, room-active, elderly-inactivity-anomaly, meeting, bathroom, fall-risk, bed-exit, no-movement, multi-room-transition).
+4. Within ~5 seconds HA auto-creates one **device** per Wi-Fi Dictator node with 21 entities: 11 raw signals (presence, person count, HR, BR, motion, fall, RSSI, zones, pose, …) plus 10 semantic primitives (someone-sleeping, possible-distress, room-active, elderly-inactivity-anomaly, meeting, bathroom, fall-risk, bed-exit, no-movement, multi-room-transition).
 
 ### Privacy mode for healthcare / AAL
 
@@ -1040,7 +1040,7 @@ Detailed surface: [`v2/crates/wifi-densepose-bfld/README.md`](../v2/crates/wifi-
 
 ### SENSE-BRIDGE — rvagent MCP server for AI agents (ADR-124)
 
-`@ruvnet/rvagent` is a dual-transport MCP server that makes RuView sensing primitives callable by Claude Code, Cursor, and ruflo swarms without bespoke HTTP client code.
+`@ruvnet/rvagent` is a dual-transport MCP server that makes Wi-Fi Dictator sensing primitives callable by Claude Code, Cursor, and ruflo swarms without bespoke HTTP client code.
 
 **Install (Claude Code)**:
 
@@ -1069,13 +1069,13 @@ RVAGENT_HTTP_TOKEN=secret npx @ruvnet/rvagent http --port 3001
 # Cross-origin requests are rejected with 403; missing/wrong token → 401.
 ```
 
-Source: [`tools/ruview-mcp/`](../tools/ruview-mcp/README.md). Tracking issue: [#787](https://github.com/ruvnet/RuView/issues/787). Full ADR: [ADR-124](adr/ADR-124-rvagent-mcp-ruvector-npm-integration.md).
+Source: [`tools/ruview-mcp/`](../tools/ruview-mcp/README.md). Tracking issue: [#787](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/787). Full ADR: [ADR-124](adr/ADR-124-rvagent-mcp-ruvector-npm-integration.md).
 
 ---
 
-## RuView npm toolkit (`@ruvnet/ruview`)
+## Wi-Fi Dictator npm toolkit (`@ruvnet/ruview`)
 
-`@ruvnet/ruview` is RuView's operator toolkit on npm. It has no runtime
+`@ruvnet/ruview` is Wi-Fi Dictator's operator toolkit on npm. It has no runtime
 dependencies and runs on Node 20+. It is tested on Windows and Linux. One tool
 registry serves:
 - a CLI;
@@ -1130,7 +1130,7 @@ npx @ruvnet/ruview@0.9.1 flash --port COM16 --bundle firmware/esp32-csi-node/rel
 |---|---|
 | `heartbeat-only sender` | A board is alive but sends no CSI. On a Realtek board, run `monitor --baud 1500000`. If it shows `lack of csi buf`, the board ran out of CSI report buffers (`csi_buffer_starvation`). Reset it. |
 | `port_in_use` | The sensing server already holds UDP 5005. Stop it, or capture on another port your nodes target. |
-| `no_decodable_packets` | Packets arrived, but none were in a known RuView format. Check the sender. |
+| `no_decodable_packets` | Packets arrived, but none were in a known Wi-Fi Dictator format. Check the sender. |
 | `seqReordered` / `seqStrays` | Out-of-order or stray sequence numbers. These are not counted as loss. |
 
 **ESPHome radar kits** (for example the Seeed MR60BHA2): the kit's firmware
@@ -1163,7 +1163,7 @@ RUVIEW_MCP_GRANTS=device-access npx @ruvnet/ruview@0.9.1 mcp start --http --port
 - It never allows flashing or calibration, whatever grants are set.
 
 Node captures, radar reads, device scans and doctor results render in the
-**RuView console**: a widget that ChatGPT and other MCP Apps hosts show inline,
+**Wi-Fi Dictator console**: a widget that ChatGPT and other MCP Apps hosts show inline,
 with a Refresh button that re-runs the tool.
 
 ### Claude Code mod: live sensing pane
@@ -1174,7 +1174,7 @@ beside the conversation, refreshed on a timer, showing:
 - an optional ESPHome radar;
 - alerts.
 
-It also keeps a status line such as `RuView · 2 nodes · radar present`.
+It also keeps a status line such as `Wi-Fi Dictator · 2 nodes · radar present`.
 
 Keys `1`, `2` and `3` switch between three views (ADR-378):
 - **Overview**: the cards.
@@ -1189,8 +1189,8 @@ The two live views draw in terminal cells and animate in place.
 ```bash
 npx @ruvnet/ruview@0.9.1 mod           # prints the mod's path in your install and how to load it
 claude --plugin-dir "<that path>"       # try it for one session
-# or from the RuView marketplace, inside Claude Code:
-#   /plugin marketplace add ruvnet/RuView
+# or from the Wi-Fi Dictator marketplace, inside Claude Code:
+#   /plugin marketplace add egorF-Z/Wi-Fi-Dictator
 #   /plugin install ruview-live@ruview
 ```
 
@@ -1259,7 +1259,7 @@ Both UIs update in real-time via WebSocket and auto-detect the sensing server on
 
 ## Dense Point Cloud (Camera + WiFi CSI Fusion)
 
-RuView can generate real-time 3D point clouds by fusing camera depth estimation with WiFi CSI spatial sensing. This creates a spatial model of the environment that updates in real-time.
+Wi-Fi Dictator can generate real-time 3D point clouds by fusing camera depth estimation with WiFi CSI spatial sensing. This creates a spatial model of the environment that updates in real-time.
 
 ### Setup
 
@@ -1473,7 +1473,7 @@ What it ships (and what it does not):
 
 | Capability | Status |
 |------------|--------|
-| Presence detection (occupied / empty) | ✅ Trained head — v2 encoder reports 82.3% held-out temporal-triplet acc (v1's "100% on validation" was a single-class recording — retracted, [#882](https://github.com/ruvnet/RuView/issues/882)) |
+| Presence detection (occupied / empty) | ✅ Trained head — v2 encoder reports 82.3% held-out temporal-triplet acc (v1's "100% on validation" was a single-class recording — retracted, [#882](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/882)) |
 | 128-dim CSI embeddings (re-ID, similarity, downstream training) | ✅ Trained encoder |
 | Single-person breathing / heart-rate | ⚠️ Server still uses heuristic DSP — model does not replace this yet |
 | 17-keypoint full-body pose | 🔬 This HF bundle ships no keypoint head — but real pose weights exist elsewhere; see the tier table below |
@@ -1489,7 +1489,7 @@ levels. Read the label, not the headline ([ADR-187](adr/ADR-187-archive-v1-depre
 | **Real but weak (honestly labeled)** | committed `v2/crates/cog-pose-estimation/cog/artifacts/pose_v1.safetensors` | First-cut on-device model. **PCK@20 = 3.0% / PCK@50 = 18.5%** on a 217-sample holdout — **below the ADR-079 target of ≥ 35%.** Learns coarse structure (`r_hip` 77% PCK@50); distal/face joints near-random. Its runtime path in `cog-pose-estimation/src/inference.rs` is still a centred-skeleton **stub returning `confidence=0`**. Full disclosure in the [cog README](../v2/crates/cog-pose-estimation/cog/README.md). Do not advertise the live single-ESP32 17-keypoint feature without this caveat. |
 | **Architecture only, no weights** | `archive/v1` `DensePoseHead` | Random `kaiming_normal_` init, **no checkpoint of any kind** (zero `.pth`/`.onnx`/`.safetensors` files under `archive/v1/`). Deprecated and superseded — see [`archive/v1/DEPRECATED.md`](../archive/v1/DEPRECATED.md). Do not expect real pose output from it. |
 
-**Does it actually run, and can a single ESP32 do pose? ([#509](https://github.com/ruvnet/RuView/issues/509), [#1125](https://github.com/ruvnet/RuView/issues/1125))** Yes, it runs, and the results are reproducible: the deterministic signal-pipeline proof (`python archive/v1/data/proof/verify.py`, must print `VERDICT: PASS`), the committed pose training dump (`v2/crates/cog-pose-estimation/cog/artifacts/train_results.json`), and the auditable MM-Fi arena all back specific numbers. But a single-antenna, 56-subcarrier CSI stream at a 20-frame window does *not* carry the fine-grained spatial information the multi-antenna NIC research relies on — so the shippable pose accuracy the project stands behind today is the **MM-Fi benchmark number**, not a live single-ESP32 number. The path to a first reproducible on-device baseline (PCK@20 ≥ 35%) is tracked in [ADR-079](adr/ADR-079-camera-ground-truth-training.md) / [#645](https://github.com/ruvnet/RuView/issues/645).
+**Does it actually run, and can a single ESP32 do pose? ([#509](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/509), [#1125](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/1125))** Yes, it runs, and the results are reproducible: the deterministic signal-pipeline proof (`python archive/v1/data/proof/verify.py`, must print `VERDICT: PASS`), the committed pose training dump (`v2/crates/cog-pose-estimation/cog/artifacts/train_results.json`), and the auditable MM-Fi arena all back specific numbers. But a single-antenna, 56-subcarrier CSI stream at a 20-frame window does *not* carry the fine-grained spatial information the multi-antenna NIC research relies on — so the shippable pose accuracy the project stands behind today is the **MM-Fi benchmark number**, not a live single-ESP32 number. The path to a first reproducible on-device baseline (PCK@20 ≥ 35%) is tracked in [ADR-079](adr/ADR-079-camera-ground-truth-training.md) / [#645](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/645).
 
 ### Model and capture compatibility
 
@@ -1669,7 +1669,7 @@ Once trained, the adaptive model runs automatically:
 
 ## World Model Prediction (OccWorld)
 
-RuView integrates [OccWorld](https://github.com/wzzheng/OccWorld) (ECCV 2024) to predict
+Wi-Fi Dictator integrates [OccWorld](https://github.com/wzzheng/OccWorld) (ECCV 2024) to predict
 future 3D occupancy from WiFi CSI — extending the Kalman tracker's 5-frame horizon to
 15 predicted frames (~7 s). See [ADR-147](adr/ADR-147-nvidia-cosmos-world-foundation-model-integration.md)
 and the [benchmark proof](adr/ADR-168-benchmark-proof.md) for full details.
@@ -1770,7 +1770,7 @@ Progressive loading enables instant startup (Layer A loads in <5ms with basic in
 
 Models trained in one room can lose substantial accuracy in a new room because the multipath
 distribution changes. ADR-027 proposes an automatic adaptation design, and the Rust tree contains
-individual research components, but RuView does **not** currently provide a validated command that
+individual research components, but Wi-Fi Dictator does **not** currently provide a validated command that
 turns ~200 unlabeled frames into a working room adapter.
 
 Current, testable calibration is the separate **labeled** reference in
@@ -1846,7 +1846,7 @@ An RVF file contains: model weights, HNSW vector index, quantization codebooks, 
 
 ## Perception Certificate Spine (Developer Preview, ADR-300)
 
-RuView's perception substrate program (ADR-300) is building a `signal → observation →
+Wi-Fi Dictator's perception substrate program (ADR-300) is building a `signal → observation →
 calibration → inference → uncertainty → evidence → certificate → policy → governed
 action` pipeline, where a downstream consumer either gets a calibrated, provenance-backed
 answer or an explicit `UNKNOWN` — never a confident-looking guess outside the sensor's
@@ -1961,7 +1961,7 @@ A 3-6 node ESP32-S3 mesh provides full CSI at 20 Hz. Total cost: ~$54 for a 3-no
 
 **Flashing firmware:**
 
-Use versioned bundles from [Releases](https://github.com/ruvnet/RuView/releases),
+Use versioned bundles from [Releases](https://github.com/egorF-Z/Wi-Fi-Dictator/releases),
 not the historical binaries in `firmware/esp32-csi-node/release_bins/`.
 The 0.8.16 prerelease adds conservative MR60BHA2 identification to the prior
 USB identity, OTA provisioning, and CSI reliability fixes.
@@ -1970,18 +1970,18 @@ pending. The previous stable firmware is 0.8.8.
 
 | Release | What It Includes | Tag |
 |---------|-----------------|-----|
-| [v0.8.16](https://github.com/ruvnet/RuView/releases/tag/v0.8.16-esp32) | **Prerelease:** conservative MR60BHA2 identification; CI/host-test coverage, without new physical firmware qualification | `v0.8.16-esp32` |
-| [v0.8.14](https://github.com/ruvnet/RuView/releases/tag/v0.8.14-esp32) | **Prerelease:** corrected C6 base-MAC identity, OTA key provisioning without a host key cache; physical qualification pending | `v0.8.14-esp32` |
-| [v0.8.8](https://github.com/ruvnet/RuView/releases/tag/v0.8.8-esp32) | Previous stable firmware: consistent occupancy and rate-aware C6 processing; see [release evidence](releases/v0.8.8-esp32.md) | `v0.8.8-esp32` |
-| [v0.7.0](https://github.com/ruvnet/RuView/releases/tag/v0.7.0-esp32) | Historical ADR-110 firmware-side substrate: ESP-NOW synchronization and sync-packet UDP emission ([WITNESS-LOG-110 §A0.7-§A0.13](WITNESS-LOG-110.md)) | `v0.7.0-esp32` |
-| [v0.6.9](https://github.com/ruvnet/RuView/releases/tag/v0.6.9-esp32) | Sync-packet UDP emission, `CONFIG_C6_SYNC_EVERY_N_FRAMES` tunable cadence | `v0.6.9-esp32` |
-| [v0.6.8](https://github.com/ruvnet/RuView/releases/tag/v0.6.8-esp32) | ESP-NOW EMA-smoothed cross-board offset (3.95× suppression, 104 µs stdev) | `v0.6.8-esp32` |
-| [v0.6.7](https://github.com/ruvnet/RuView/releases/tag/v0.6.7-esp32) | Real LP-core motion-gate RISC-V program (B4 code path complete) + Wi-Fi 6 soft-AP with TWT Responder for two-board iTWT benches (B1/B2 unblock) | `v0.6.7-esp32` |
-| [v0.5.0](https://github.com/ruvnet/RuView/releases/tag/v0.5.0-esp32) | Historical S3 mesh release — mmWave sensor fusion (MR60BHA2/LD2410 auto-detect), 48-byte fused vitals, all v0.4.3.1 fixes | `v0.5.0-esp32` |
-| [v0.4.3.1](https://github.com/ruvnet/RuView/releases/tag/v0.4.3.1-esp32) | Fall detection fix ([#263](https://github.com/ruvnet/RuView/issues/263)), 4MB flash ([#265](https://github.com/ruvnet/RuView/issues/265)), watchdog fix ([#266](https://github.com/ruvnet/RuView/issues/266)) | `v0.4.3.1-esp32` |
-| [v0.4.1](https://github.com/ruvnet/RuView/releases/tag/v0.4.1-esp32) | CSI build fix, compile guard, AMOLED display, edge intelligence ([ADR-057](../docs/adr/ADR-057-firmware-csi-build-guard.md)) | `v0.4.1-esp32` |
-| [v0.3.0-alpha](https://github.com/ruvnet/RuView/releases/tag/v0.3.0-alpha-esp32) | Alpha — adds on-device edge intelligence (ADR-039) | `v0.3.0-alpha-esp32` |
-| [v0.2.0](https://github.com/ruvnet/RuView/releases/tag/v0.2.0-esp32) | Raw CSI streaming, TDM, channel hopping, QUIC mesh | `v0.2.0-esp32` |
+| [v0.8.16](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.8.16-esp32) | **Prerelease:** conservative MR60BHA2 identification; CI/host-test coverage, without new physical firmware qualification | `v0.8.16-esp32` |
+| [v0.8.14](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.8.14-esp32) | **Prerelease:** corrected C6 base-MAC identity, OTA key provisioning without a host key cache; physical qualification pending | `v0.8.14-esp32` |
+| [v0.8.8](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.8.8-esp32) | Previous stable firmware: consistent occupancy and rate-aware C6 processing; see [release evidence](releases/v0.8.8-esp32.md) | `v0.8.8-esp32` |
+| [v0.7.0](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.7.0-esp32) | Historical ADR-110 firmware-side substrate: ESP-NOW synchronization and sync-packet UDP emission ([WITNESS-LOG-110 §A0.7-§A0.13](WITNESS-LOG-110.md)) | `v0.7.0-esp32` |
+| [v0.6.9](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.6.9-esp32) | Sync-packet UDP emission, `CONFIG_C6_SYNC_EVERY_N_FRAMES` tunable cadence | `v0.6.9-esp32` |
+| [v0.6.8](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.6.8-esp32) | ESP-NOW EMA-smoothed cross-board offset (3.95× suppression, 104 µs stdev) | `v0.6.8-esp32` |
+| [v0.6.7](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.6.7-esp32) | Real LP-core motion-gate RISC-V program (B4 code path complete) + Wi-Fi 6 soft-AP with TWT Responder for two-board iTWT benches (B1/B2 unblock) | `v0.6.7-esp32` |
+| [v0.5.0](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.5.0-esp32) | Historical S3 mesh release — mmWave sensor fusion (MR60BHA2/LD2410 auto-detect), 48-byte fused vitals, all v0.4.3.1 fixes | `v0.5.0-esp32` |
+| [v0.4.3.1](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.4.3.1-esp32) | Fall detection fix ([#263](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/263)), 4MB flash ([#265](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/265)), watchdog fix ([#266](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/266)) | `v0.4.3.1-esp32` |
+| [v0.4.1](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.4.1-esp32) | CSI build fix, compile guard, AMOLED display, edge intelligence ([ADR-057](../docs/adr/ADR-057-firmware-csi-build-guard.md)) | `v0.4.1-esp32` |
+| [v0.3.0-alpha](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.3.0-alpha-esp32) | Alpha — adds on-device edge intelligence (ADR-039) | `v0.3.0-alpha-esp32` |
+| [v0.2.0](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.2.0-esp32) | Raw CSI streaming, TDM, channel hopping, QUIC mesh | `v0.2.0-esp32` |
 
 For 0.8.14, select the correct archive, verify its release `SHA256SUMS.txt`,
 extract into a separate directory, then verify the enclosed checksums:
@@ -2006,7 +2006,7 @@ python -m esptool --chip esp32s3 --port COM7 --baud 460800 \
 
 **4 MB headless S3 boards:** use the matching application and partition table
 from `esp32-csi-node-firmware-4mb.tar.gz` on the
-[0.8.16 prerelease](https://github.com/ruvnet/RuView/releases/tag/v0.8.16-esp32)
+[0.8.16 prerelease](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.8.16-esp32)
 and select `--flash-size 4MB`:
 
 ```bash
@@ -2184,7 +2184,7 @@ docker run -p 127.0.0.1:3000:3000 -p 127.0.0.1:3001:3001 -p 5005:5005/udp \
   ruvnet/wifi-densepose:latest
 ```
 
-See [ADR-018](../docs/adr/ADR-018-esp32-dev-implementation.md), [ADR-029](../docs/adr/ADR-029-ruvsense-multistatic-sensing-mode.md), and [Tutorial #34](https://github.com/ruvnet/RuView/issues/34).
+See [ADR-018](../docs/adr/ADR-018-esp32-dev-implementation.md), [ADR-029](../docs/adr/ADR-029-ruvsense-multistatic-sensing-mode.md), and [Tutorial #34](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/34).
 
 ### Intel 5300 / Atheros NIC
 
@@ -2201,7 +2201,7 @@ These are advanced setups. See the respective driver documentation for installat
 
 ## Camera-Free Pose Training
 
-RuView can train a 17-keypoint COCO pose model **without any camera** by fusing 10 sensor signals from the ESP32 nodes and Cognitum Seed:
+Wi-Fi Dictator can train a 17-keypoint COCO pose model **without any camera** by fusing 10 sensor signals from the ESP32 nodes and Cognitum Seed:
 
 | Signal | Source | What it provides |
 |--------|--------|-----------------|
@@ -2415,7 +2415,7 @@ huggingface-cli download ruvnet/wifi-densepose-pretrained --local-dir models/pre
 
 The pre-trained encoder converts 8-dim CSI feature vectors into 128-dim embeddings. These embeddings power all 17 sensing applications:
 
-- **Presence detection** — v2 encoder: 82.3% held-out temporal-triplet accuracy (v1's "100%" was a single-class recording — retracted, [#882](https://github.com/ruvnet/RuView/issues/882))
+- **Presence detection** — v2 encoder: 82.3% held-out temporal-triplet accuracy (v1's "100%" was a single-class recording — retracted, [#882](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/882))
 - **Environment fingerprinting** — kNN search finds "states like this one"
 - **Anomaly detection** — embeddings that don't match known clusters = anomaly
 - **Activity classification** — different activities cluster in embedding space
@@ -2844,7 +2844,7 @@ docker run -p 3000:3000 -p 3001:3001 ruvnet/wifi-densepose:latest
 
 ### ESP32: "CSI not enabled in menuconfig"
 
-Firmware versions prior to v0.4.1 had `CONFIG_ESP_WIFI_CSI_ENABLED` disabled in the build config. Upgrade to [v0.4.1](https://github.com/ruvnet/RuView/releases/tag/v0.4.1-esp32) or later. If building from source, ensure `sdkconfig.defaults` exists (not just `sdkconfig.defaults.template`). See [ADR-057](../docs/adr/ADR-057-firmware-csi-build-guard.md).
+Firmware versions prior to v0.4.1 had `CONFIG_ESP_WIFI_CSI_ENABLED` disabled in the build config. Upgrade to [v0.4.1](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.4.1-esp32) or later. If building from source, ensure `sdkconfig.defaults` exists (not just `sdkconfig.defaults.template`). See [ADR-057](../docs/adr/ADR-057-firmware-csi-build-guard.md).
 
 ### ESP32: No data arriving
 
@@ -2975,7 +2975,7 @@ No. Run `docker run -p 3000:3000 ruvnet/wifi-densepose:latest` and open `http://
 No. Consumer WiFi exposes only RSSI (one number per access point), not CSI (56+ complex subcarrier values per frame). RSSI supports coarse presence and motion detection. Full pose estimation requires CSI-capable hardware like an ESP32-S3 ($8) or a research NIC.
 
 **Q: How accurate is the pose estimation?**
-The strongest published RuView result is the MM-Fi transformer benchmark (82.69% torso-PCK@20 on
+The strongest published Wi-Fi Dictator result is the MM-Fi transformer benchmark (82.69% torso-PCK@20 on
 the matched `random_split` protocol), not a live ESP32 result. The committed cog model measured
 3.0% PCK@20 on its holdout, below the ≥35% target, and the viewer's live skeleton is a heuristic
 placeholder. No measured claim currently shows a 3-node ESP32 mesh reliably tracking 17 keypoints.
@@ -2995,10 +2995,10 @@ The system uses WiFi radio signals, not cameras. No images or video are captured
 The Rust implementation (v2) is 810x faster than Python (v1) for the full CSI pipeline. The Docker image is 132 MB vs 569 MB. Rust is the primary and recommended runtime. Python v1 remains available for legacy workflows.
 
 **Q: Can I use an ESP8266 instead of ESP32-S3?**
-No. The ESP8266 does not expose WiFi Channel State Information (CSI) through its SDK, has insufficient RAM (~80 KB vs 512 KB), and runs a single-core 80 MHz CPU that cannot handle the signal processing pipeline. The ESP32-S3 is the minimum supported CSI capture device. See [Issue #138](https://github.com/ruvnet/RuView/issues/138) for alternatives including using cheap Android TV boxes as aggregation hubs.
+No. The ESP8266 does not expose WiFi Channel State Information (CSI) through its SDK, has insufficient RAM (~80 KB vs 512 KB), and runs a single-core 80 MHz CPU that cannot handle the signal processing pipeline. The ESP32-S3 is the minimum supported CSI capture device. See [Issue #138](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/138) for alternatives including using cheap Android TV boxes as aggregation hubs.
 
 **Q: Does the Windows WiFi tutorial work on Windows 10?**
-Yes. Community-tested on Windows 10 (build 26200) with an Intel Wi-Fi 6 AX201 160MHz adapter on a 5 GHz network. All 7 tutorial steps passed with Python 3.14. See [Issue #36](https://github.com/ruvnet/RuView/issues/36) for full test results.
+Yes. Community-tested on Windows 10 (build 26200) with an Intel Wi-Fi 6 AX201 160MHz adapter on a 5 GHz network. All 7 tutorial steps passed with Python 3.14. See [Issue #36](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/36) for full test results.
 
 **Q: Can I run the sensing server on an ARM device (Raspberry Pi, TV box)?**
 ARM64 deployment is planned ([ADR-046](adr/ADR-046-android-tv-box-armbian-deployment.md)) but not yet available as a pre-built binary. You can cross-compile from source using `cross build --release --target aarch64-unknown-linux-gnu -p wifi-densepose-sensing-server` if you have the Rust cross-compilation toolchain set up.

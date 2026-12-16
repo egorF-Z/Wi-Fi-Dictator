@@ -8,7 +8,7 @@
 
 ## Context
 
-RuView produces camera-free RF perception locally. Cognitum Spaces provides a
+Wi-Fi Dictator produces camera-free RF perception locally. Cognitum Spaces provides a
 tenant-scoped cloud projection of physical places. Autogenous ADR-402 proposes
 using that projection as a spatial-intelligence input for agent coordination.
 The useful product is not another sensor dashboard: it is a governed chain from
@@ -18,7 +18,7 @@ Four product pillars define the requested integration:
 
 1. **Spatial state** — sites, buildings, floors, rooms/spaces, zones, entities,
    semantic events, and alerts.
-2. **RuView perception** — camera-free sensing is normalized locally before any
+2. **Wi-Fi Dictator perception** — camera-free sensing is normalized locally before any
    permitted P2/P3 semantic event synchronizes.
 3. **Persistent memory** — RuVector grounds anomaly explanations in
    tenant-scoped spatial history.
@@ -39,7 +39,7 @@ The live API audit on 2026-08-17 established the current production boundary:
   direct Function endpoint was still publicly invokable; that bypass has now
   been closed and the exact gateway runtime service account is the only
   invoker;
-- OAuth protected-resource metadata and a RuView-scoped OAuth accept path were
+- OAuth protected-resource metadata and a Wi-Fi Dictator-scoped OAuth accept path were
   absent.
 
 The Autogenous review at commit
@@ -63,12 +63,12 @@ Adopt a one-way-by-default, typed spatial exchange with separate activation,
 data, memory, and action authorities.
 
 ```text
-RuView RF capture (P0/P1, local)
+Wi-Fi Dictator RF capture (P0/P1, local)
   -> calibrated/OOD-gated semantic observation
   -> ontology + evidence + witness envelope (P2/P3)
   -> HomeCore authoritative edge state
   -> Cognitum Spaces tenant/workspace projection
-  -> RuView bounded read client / Autogenous spatial context
+  -> Wi-Fi Dictator bounded read client / Autogenous spatial context
   -> RuVector tenant-scoped memory and explanation
   -> recommendation
   -> ruvview-policy authorization + approval + receipt
@@ -80,7 +80,7 @@ independent corroborating modality.
 
 ### 1. Activation and data-plane credentials are distinct
 
-RuView uses Cognitum's existing Authorization Code + PKCE flow with the public
+Wi-Fi Dictator uses Cognitum's existing Authorization Code + PKCE flow with the public
 `ruview` client. A user explicitly requests `spaces:read` with
 `wifi-densepose login --spaces`. The authorization-server registration is a
 ceiling; ordinary sensing login does not silently gain cloud access.
@@ -157,7 +157,7 @@ client-provided tenant filters may only narrow within it, never replace it.
 
 ### 4. Spatial model and ownership
 
-The canonical RuView vocabulary remains ADR-306:
+The canonical Wi-Fi Dictator vocabulary remains ADR-306:
 
 ```text
 Site -> Building -> Floor -> Space -> Zone
@@ -165,7 +165,7 @@ Site -> Building -> Floor -> Space -> Zone
                                   -> Observation -> Event -> Alert
 ```
 
-Cognitum may call a bounded room a “space”; RuView does not create a second
+Cognitum may call a bounded room a “space”; Wi-Fi Dictator does not create a second
 room type. Stable external IDs are namespaced and validated before entering the
 ontology. HomeCore remains authoritative for local registry state and local
 automation. Cognitum owns tenant/workspace projection and activation. RuVector
@@ -210,8 +210,8 @@ admission rule.
 
 ### 6. No feedback laundering or false corroboration
 
-A Spaces record derived from RuView evidence carries derivation lineage. If it
-returns to RuView or Autogenous, it is a **projection/recollection** of that
+A Spaces record derived from Wi-Fi Dictator evidence carries derivation lineage. If it
+returns to Wi-Fi Dictator or Autogenous, it is a **projection/recollection** of that
 lineage, not a new observation. It cannot:
 
 - increment corroborating-sensor count;
@@ -272,7 +272,7 @@ action. This ADR adds no actuator method to the Spaces client.
 
 ## Implementation
 
-### RuView
+### Wi-Fi Dictator
 
 - `ruview-cognitum-spaces` is a reusable, read-only client with typed/redacted
   credentials and a bounded response decoder.
@@ -302,16 +302,16 @@ action. This ADR adds no actuator method to the Spaces client.
 - Spaces verifies the signed OAuth principal and queries by tenant + workspace;
 - legacy API-key behavior remains available;
 - bounded semantic-state `PUT` is available only to an explicitly scoped API-key
-  publisher and is not exposed by the RuView OAuth client;
+  publisher and is not exposed by the Wi-Fi Dictator OAuth client;
 - OpenAPI documents both alternatives and RFC 9728 metadata supports discovery;
 - the Function remains gateway-only at Cloud Run IAM.
 
 ### Autogenous
 
 Autogenous must consume an explicitly typed credential. It must not imply that
-`/v1/cli/session/exchange` produces a RuView-audience token: that exchange
+`/v1/cli/session/exchange` produces a Wi-Fi Dictator-audience token: that exchange
 currently produces `client_id=cognitum-cli` and cannot pass the Spaces policy.
-An external RuView PKCE token may be supplied after activation, or a scoped API
+An external Wi-Fi Dictator PKCE token may be supplied after activation, or a scoped API
 key may be used as the compatibility path. Response validation and lineage
 rules in this ADR apply before agent belief formation.
 
@@ -343,7 +343,7 @@ Rollout order is dependency-safe:
 3. deploy the gateway relay and protected-resource metadata;
 4. verify gateway API-key access, OAuth denial matrices, direct-origin platform
    denial (`401` or `403` before application code), and tenant isolation;
-5. merge/release the RuView client and CLI activation;
+5. merge/release the Wi-Fi Dictator client and CLI activation;
 6. enable Autogenous consumption only after its strict validation/lineage gates
    pass.
 
@@ -363,7 +363,7 @@ Required automated gates:
 - gateway: spoofed relay stripped, caller OAuth preserved, Google hop identity
   substituted, OpenAPI security alternatives, RFC 9728 metadata, build and
   dependency audit;
-- RuView: semantic decoder bounds/privacy tests, redaction tests, login scope
+- Wi-Fi Dictator: semantic decoder bounds/privacy tests, redaction tests, login scope
   tests, CLI compile, and live empty/non-empty response tests without fixtures
   masquerading as production;
 - policy: no Spaces read can invoke an actuator; denial receipts are witnessed.
@@ -372,7 +372,7 @@ Production readback must prove:
 
 - unauthenticated gateway request returns `401`;
 - legacy scoped API key returns the authenticated tenant list;
-- valid RuView OAuth returns only its workspace;
+- valid Wi-Fi Dictator OAuth returns only its workspace;
 - wrong client, missing `spaces:read`, setup/workload token, and second-tenant
   token are denied;
 - the direct Function origin is rejected by the Google platform with `401` or
@@ -387,7 +387,7 @@ test, not sensing-quality evidence.
 
 ## Production evidence (2026-08-18)
 
-The bounded Spaces read slice and RuView activation path are deployed. The exact
+The bounded Spaces read slice and Wi-Fi Dictator activation path are deployed. The exact
 production release chain is:
 
 - Spaces run `32148530629`, revision `spacesapi-00003-xij`, source
@@ -408,7 +408,7 @@ The live API-key matrix returned `200` with an empty bounded list,
 No credential returned `401`. A direct-origin request received a Google
 Frontend Bearer challenge (`401`) before application code.
 
-Two independent RuView Authorization Code + PKCE principals also passed the
+Two independent Wi-Fi Dictator Authorization Code + PKCE principals also passed the
 live matrix. Each token used ES256, exact issuer/audience/client checks,
 `sensing:read spaces:read`, signed UUID organization/workspace claims, refresh
 rotation, and revocation. Each gateway read returned `200`, an empty bounded
@@ -418,9 +418,9 @@ the production empty-tenant behavior and independent claim binding. Non-empty
 cross-tenant isolation remains emulator/staging evidence because production was
 not mutated to manufacture a fixture.
 
-Identity metadata deliberately advertises `spaces:read` for RuView but not
+Identity metadata deliberately advertises `spaces:read` for Wi-Fi Dictator but not
 `spaces:write`. The deployed semantic-state `PUT` remains an API-key-only
-publisher surface. RuView therefore has no OAuth write, command, policy-approval,
+publisher surface. Wi-Fi Dictator therefore has no OAuth write, command, policy-approval,
 or actuator capability.
 
 That receipt was for the initial flat Space slice. The following production
@@ -441,16 +441,16 @@ remain outside the completed claim.
   traffic. Every versioned collection returned HTTP 200 through the public
   edge; the hierarchy composite index is `READY` and both retention TTL fields
   are `ACTIVE`.
-- The dedicated RuView service credential was rotated to exactly
+- The dedicated Wi-Fi Dictator service credential was rotated to exactly
   `spaces:read` and `spaces:write`; its predecessor returns 401. A non-mutating
   invalid-body probe reached write validation without persisting customer data.
   Other potentially affected owner keys and residual log retention remain
   tracked in Cognitum API #217.
-- A live RuView Authorization Code + S256 PKCE consent requested exactly
+- A live Wi-Fi Dictator Authorization Code + S256 PKCE consent requested exactly
   `sensing:read spaces:read`. Its in-memory token read versioned `sites` with
   HTTP 200 and schema `1.0`; the verifier then revoked the temporary refresh
   credential and persisted no token.
-- RuView PR #1650 merged `ruview-cognitum-spaces`,
+- Wi-Fi Dictator PR #1650 merged `ruview-cognitum-spaces`,
   `ruview-spatial-memory`, the ADR-327 policy extension, CLI paging, and the
   guarded `ruview_spaces_list` metaharness surface. PR #1651 removed stale
   feature-branch guidance and refreshed the signed package manifest.
@@ -480,10 +480,10 @@ remain outside the completed claim.
 
 ### Positive
 
-- One Cognitum identity can explicitly activate RuView's cloud spatial read
+- One Cognitum identity can explicitly activate Wi-Fi Dictator's cloud spatial read
   capability without sharing a long-lived static bearer.
 - Tenant and workspace become cryptographically bound inputs to the data query.
-- RuView and Autogenous gain useful spatial context without importing raw RF or
+- Wi-Fi Dictator and Autogenous gain useful spatial context without importing raw RF or
   inventing independent evidence.
 - The design keeps a path for RuVector-grounded explanations and separately
   governed action without treating either as part of the deployed read slice.
@@ -498,7 +498,7 @@ remain outside the completed claim.
   design contract without deployment evidence.
 - OAuth workspace IDs will return only documents populated with `workspaceId`;
   legacy owner-only documents require an explicit migration, never a broad query.
-- The RuView client exposes no write, command, or agent execution surface. The
+- The Wi-Fi Dictator client exposes no write, command, or agent execution surface. The
   separate API-key semantic-state ingress is neither OAuth activation nor
   actuator authority.
 
@@ -517,7 +517,7 @@ and user authorization are distinct, and authorization must remain valid if the
 route topology changes.
 
 **Make Spaces state independent corroboration.** Rejected: it is derived from
-the same RuView/HomeCore lineage and would double-count evidence.
+the same Wi-Fi Dictator/HomeCore lineage and would double-count evidence.
 
 **Allow agents to execute from `spaces:read`.** Rejected: read consent is not
 action authority, and perception confidence alone cannot authorize consequence.
@@ -531,12 +531,12 @@ the edge privacy boundary and is unnecessary for the semantic product.
 - Cognitum API ADR-094, `docs/adr/ADR-094-cognitum-spaces-homecore-edge-boundary.md`
 - Cognitum API hierarchy/events/alerts follow-up,
   `https://github.com/cognitum-one/api/issues/206`
-- RuView metaharness OAuth surface,
-  `https://github.com/ruvnet/RuView/issues/1643`
+- Wi-Fi Dictator metaharness OAuth surface,
+  `https://github.com/egorF-Z/Wi-Fi-Dictator/issues/1643`
 - RuVector spatial-history follow-up,
-  `https://github.com/ruvnet/RuView/issues/1640`
+  `https://github.com/egorF-Z/Wi-Fi-Dictator/issues/1640`
 - governed-action and witness-receipt follow-up,
-  `https://github.com/ruvnet/RuView/issues/1641`
+  `https://github.com/egorF-Z/Wi-Fi-Dictator/issues/1641`
 - RFC 7636, Proof Key for Code Exchange
 - RFC 8414, OAuth 2.0 Authorization Server Metadata
 - RFC 9700, OAuth 2.0 Security Best Current Practice

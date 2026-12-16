@@ -22,7 +22,7 @@ gcloud secrets versions access latest \
     --secret=PYPI_TOKEN \
     --project=cognitum-20260110 \
   | tr -d '\r\n\xef\xbb\xbf' \
-  | gh secret set PYPI_API_TOKEN --repo ruvnet/RuView
+  | gh secret set PYPI_API_TOKEN --repo egorF-Z/Wi-Fi-Dictator
 ```
 
 The `tr` step strips any BOM / CRLF that PowerShell pipes or

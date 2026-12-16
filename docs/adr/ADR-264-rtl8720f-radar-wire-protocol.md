@@ -11,7 +11,7 @@
 
 ADR-263 adopts RTL8720F radar behind an anti-corruption boundary. The Realtek presentation names
 CFR, near Range-FFT, far Range-FFT, and interference reports, but does not specify their binary ABI.
-RuView needs a stable, testable contract that can be implemented before the vendor SDK arrives and
+Wi-Fi Dictator needs a stable, testable contract that can be implemented before the vendor SDK arrives and
 that will not expose vendor structs, pointer layouts, padding, or callback lifetime rules over the
 network.
 
@@ -21,7 +21,7 @@ ESP32 packet would make source detection ambiguous and erase radar-specific cali
 ## Decision
 
 Define a new little-endian `RtlRadarFrameV1` envelope with its own magic and explicit payload type.
-This is a RuView protocol, not a claim about Realtek's native memory layout.
+This is a Wi-Fi Dictator protocol, not a claim about Realtek's native memory layout.
 
 ### Envelope
 
@@ -69,7 +69,7 @@ compact header. V1 favors auditable provenance over premature byte savings.
 
 The identical envelope is supported over:
 
-- UDP datagrams for normal RuView ingestion;
+- UDP datagrams for normal Wi-Fi Dictator ingestion;
 - USB CDC or UART with COBS framing and a zero-byte delimiter;
 - file replay as a length-prefixed sequence of envelopes.
 
@@ -90,7 +90,7 @@ The host parser:
    provenance;
 7. labels fixture/generated frames as synthetic.
 
-No vendor-provided presence probability bypasses RuView privacy, provenance, or quality gates.
+No vendor-provided presence probability bypasses Wi-Fi Dictator privacy, provenance, or quality gates.
 
 ## Consequences
 
@@ -127,7 +127,7 @@ Host-side steps 1–3 are implemented in `wifi-densepose-hardware::rtl8720f`: ty
 element enums, semantic type/format validation, bounded length arithmetic, CRC verification,
 finite-float checks, encode/decode round trips, corruption/truncation tests, and deterministic
 arbitrary-input panic checks. Cross-language vectors remain blocked on the vendor SDK callback ABI.
-Bit 15 of `flags` is reserved by RuView as `SYNTHETIC`; the Rust simulator always sets it and real
+Bit 15 of `flags` is reserved by Wi-Fi Dictator as `SYNTHETIC`; the Rust simulator always sets it and real
 firmware must never set it. The simulator is deterministic by seed and exercises the production
 encoder/parser rather than a parallel mock representation.
 

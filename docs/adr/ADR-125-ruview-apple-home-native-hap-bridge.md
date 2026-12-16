@@ -1,11 +1,11 @@
-# ADR-125: RuView ↔ Apple Home native HAP bridge — direct HomeKit accessory advertisement from the Seed
+# ADR-125: Wi-Fi Dictator ↔ Apple Home native HAP bridge — direct HomeKit accessory advertisement from the Seed
 
 | Field | Value |
 |-------|-------|
 | **Status** | Proposed |
 | **Date** | 2026-05-25 |
 | **Deciders** | ruv |
-| **Codename** | **APPLE-FABRIC** — RuView speaks HomeKit directly so Apple HomePod / Apple TV act as the discovery + automation surface with zero Home-Assistant middle layer |
+| **Codename** | **APPLE-FABRIC** — Wi-Fi Dictator speaks HomeKit directly so Apple HomePod / Apple TV act as the discovery + automation surface with zero Home-Assistant middle layer |
 | **Relates to** | [ADR-115](ADR-115-home-assistant-integration.md) (HA-DISCO MQTT publisher), [ADR-116](ADR-116-cog-ha-matter-seed.md) (cog-ha-matter §P7 left HAP/Matter as a feature-flag stub), [ADR-118](ADR-118-bfld-beamforming-feedback-layer-for-detection.md) (BFLD presence + identity-risk events), [ADR-122](ADR-122-bfld-ruview-ha-matter-exposure.md) (BFLD HA/Matter exposure) |
 | **Tracking issue** | TBD |
 
@@ -20,7 +20,7 @@ A naive integration tries to **push** data to a HomePod — open a socket, send 
 The correct direction of flow is therefore:
 
 ```text
-RuView / Seed
+Wi-Fi Dictator / Seed
       ↓                  (advertise HAP / Matter accessory on LAN)
 HomeKit / Matter accessory
       ↓                  (mDNS discovery)
@@ -34,7 +34,7 @@ Apple Home ecosystem (iPhone, Watch, Mac, Siri, automations)
 ADR-115 ships an **MQTT auto-discovery publisher** that talks to Home Assistant. ADR-116's `cog-ha-matter` Cognitum cog wraps that publisher into a Seed-installable artifact with mDNS, an embedded rumqttd broker, RuVector-backed thresholds, and an Ed25519 witness chain. ADR-122 explicitly extends the same publisher with the BFLD presence / identity-risk / Soul-Match topics so a Home Assistant install sees them as auto-discovered entities. The current path to HomePod therefore runs:
 
 ```text
-RuView sensing-server ──► cog-ha-matter (MQTT HA-DISCO + HA-MIND)
+Wi-Fi Dictator sensing-server ──► cog-ha-matter (MQTT HA-DISCO + HA-MIND)
                               ↓
                        Home Assistant broker
                               ↓
@@ -51,22 +51,22 @@ ADR-116 §P7 anticipated this — the `cog-ha-matter` `Cargo.toml` already carri
 
 Three forces line up in 2026-05:
 
-1. **The BFLD privacy gate (ADR-118 / 120 / 121) is shipped.** Class-2 and class-3 frames are the only ones eligible to cross the Matter boundary (ADR-122 §2.4). Without that gate we could not safely expose RuView signals to a consumer ecosystem. With it, every Anonymous / Restricted event is safe to advertise as a HomeKit sensor.
-2. **`@ruvnet/rvagent` (ADR-124) is on npm.** The MCP surface that lets agents query RuView is live. A first-class Apple-Home presence widens RuView's reach from "agents that speak MCP" to "anyone with an iPhone and a HomePod" — the consumer wedge.
+1. **The BFLD privacy gate (ADR-118 / 120 / 121) is shipped.** Class-2 and class-3 frames are the only ones eligible to cross the Matter boundary (ADR-122 §2.4). Without that gate we could not safely expose Wi-Fi Dictator signals to a consumer ecosystem. With it, every Anonymous / Restricted event is safe to advertise as a HomeKit sensor.
+2. **`@ruvnet/rvagent` (ADR-124) is on npm.** The MCP surface that lets agents query Wi-Fi Dictator is live. A first-class Apple-Home presence widens Wi-Fi Dictator's reach from "agents that speak MCP" to "anyone with an iPhone and a HomePod" — the consumer wedge.
 3. **The Cognitum Seed Docker image now bundles `cog-ha-matter`** (this branch's `Dockerfile.rust` change, see #794) — the runtime where a HAP advertiser would live is finally a single-image deployment.
 
 ### 1.4 Strategic framing
 
 The combination is asymmetric:
 
-| Layer | RuView contributes | Apple Home contributes |
+| Layer | Wi-Fi Dictator contributes | Apple Home contributes |
 |-------|---------------------|------------------------|
 | Sensing | Passive RF presence, breathing, heart rate, fall risk, BFLD identity-risk, through-wall occupancy, longitudinal wellness | (none — Apple has no native RF sensing surface) |
 | Adoption | (limited — researcher-grade hardware today) | iPhone, Watch, Mac, HomePod, Apple TV installed base; consumer trust; voice; on-device intelligence |
 | UX | (utility CLI + a Web UI) | Home app, Siri, automation engine, notifications, accessibility |
 | Trust | Ed25519 witness chain, privacy class gate, local-first | Apple HomeKit local pairing, end-to-end encrypted, no cloud requirement |
 
-RuView supplies the **invisible cognition layer** Apple cannot provide on its own; Apple supplies the **distribution and UX** that an open sensing stack cannot bootstrap. Direct HAP integration removes the only structural barrier between those two layers — Home Assistant as a mandatory intermediary.
+Wi-Fi Dictator supplies the **invisible cognition layer** Apple cannot provide on its own; Apple supplies the **distribution and UX** that an open sensing stack cannot bootstrap. Direct HAP integration removes the only structural barrier between those two layers — Home Assistant as a mandatory intermediary.
 
 ---
 
@@ -127,22 +127,22 @@ class RuViewSensor(Accessory):
             time.sleep(1.0)
 
 driver = AccessoryDriver(port=51826)
-driver.add_accessory(accessory=RuViewSensor(driver, 'RuView Sense'))
+driver.add_accessory(accessory=RuViewSensor(driver, 'Wi-Fi Dictator Sense'))
 driver.start()
 ```
 
 Pairing flow on the operator's iPhone:
 
 1. Open Apple Home → `Add Accessory` → `More Options`
-2. Tap `RuView Sense` (appears via mDNS automatically)
+2. Tap `Wi-Fi Dictator Sense` (appears via mDNS automatically)
 3. Enter the setup code shown in `docker logs` (or pinned in env)
 4. Done — Siri can say "Hey Siri, is anyone in the living room?"
 
-Replace the `motion_present` / `occupancy` mappings progressively as RuView capabilities mature: BFLD class-2 `presence` event → `OccupancyDetected`; BFLD class-3 `identity_risk_score > threshold` → `SecuritySystemCurrentState`; `breathing_present` → `OccupancyDetected` (sleep room); `fall_risk` → a programmable switch that fires an Apple Home automation.
+Replace the `motion_present` / `occupancy` mappings progressively as Wi-Fi Dictator capabilities mature: BFLD class-2 `presence` event → `OccupancyDetected`; BFLD class-3 `identity_risk_score > threshold` → `SecuritySystemCurrentState`; `breathing_present` → `OccupancyDetected` (sleep room); `fall_risk` → a programmable switch that fires an Apple Home automation.
 
 Acceptance criteria for 2.1.a:
 
-- A1: `docker run ... hap-accessory --privacy-mode` advertises an `_hap._tcp` service that the HomePod sees within 30s (`dns-sd -B _hap._tcp local.` on a peer Mac shows `RuView Sense`).
+- A1: `docker run ... hap-accessory --privacy-mode` advertises an `_hap._tcp` service that the HomePod sees within 30s (`dns-sd -B _hap._tcp local.` on a peer Mac shows `Wi-Fi Dictator Sense`).
 - A2: Pairing from Apple Home succeeds and the entity appears in the Home app under the configured room.
 - A3: `MotionDetected` flips within 2 s of an actual RF presence detection from a calibrated ESP32 source (`CSI_SOURCE=esp32`).
 - A4: Restarting the container preserves the pairing (HAP state persisted under `/var/lib/ruview-hap/`).
@@ -169,13 +169,13 @@ with a runtime subcommand `cog-ha-matter --mode hap` that mirrors the Python adv
 
 ### 2.1.c — **Topology: one HAP bridge, N child accessories** (decided)
 
-The advertiser publishes a **single HAP bridge** (`RuView Sense`) that owns N child accessories — one per logical sensor surface (presence-bedroom, presence-office, vitals-bedroom, semantic-events, …). Operators pair the bridge once; child accessories appear automatically and can be re-assigned to rooms in the Apple Home app.
+The advertiser publishes a **single HAP bridge** (`Wi-Fi Dictator Sense`) that owns N child accessories — one per logical sensor surface (presence-bedroom, presence-office, vitals-bedroom, semantic-events, …). Operators pair the bridge once; child accessories appear automatically and can be re-assigned to rooms in the Apple Home app.
 
-The alternative — N independent accessories each advertised separately — was rejected. It forces operators to pair RuView once per room (`RuView Bedroom`, `RuView Office`, `RuView Wellness`, `RuView Presence`, …), which becomes messy after the second or third room, and diverges from how every reference HomeKit accessory in the Home app behaves (a Hue bridge with bulbs, an Eve Energy bridge, etc.). Single pairing also makes container restart / re-image trivial — one persisted pairing key, not N.
+The alternative — N independent accessories each advertised separately — was rejected. It forces operators to pair Wi-Fi Dictator once per room (`Wi-Fi Dictator Bedroom`, `Wi-Fi Dictator Office`, `Wi-Fi Dictator Wellness`, `Wi-Fi Dictator Presence`, …), which becomes messy after the second or third room, and diverges from how every reference HomeKit accessory in the Home app behaves (a Hue bridge with bulbs, an Eve Energy bridge, etc.). Single pairing also makes container restart / re-image trivial — one persisted pairing key, not N.
 
 ### 2.1.d — **Identity-risk mapping: semantic events, not probabilistic surveillance** (decided)
 
-`identity_risk_score` is a continuous 0..1 confidence from the BFLD identity-features pipeline (ADR-121 §2.6). It must NOT cross the HomeKit boundary as a raw value, and must NOT be wired to `SecuritySystemCurrentState`. Apple-Home users read security-system state as **"intruder detected"** — exposing a probability there turns RuView into surveillance UX with all the false-positive blame that entails.
+`identity_risk_score` is a continuous 0..1 confidence from the BFLD identity-features pipeline (ADR-121 §2.6). It must NOT cross the HomeKit boundary as a raw value, and must NOT be wired to `SecuritySystemCurrentState`. Apple-Home users read security-system state as **"intruder detected"** — exposing a probability there turns Wi-Fi Dictator into surveillance UX with all the false-positive blame that entails.
 
 Instead, the bridge exposes **thresholded semantic events** that read like ambient awareness, not threat detection:
 
@@ -191,22 +191,22 @@ What stays internal:
 - Soul-Signature match probability — never published
 - `rf_signature_hash` — never published (already enforced by ADR-118 §2.5 / ADR-122 §2.4 — this is the structural invariant restated at the HAP boundary)
 
-The naming is the contract. "Unknown Presence" is *who's-here-and-it's-fine-but-worth-noting*; an end user will write an automation ("turn on the porch light when Unknown Presence is detected after 9pm") without ever thinking it accuses anyone of being an intruder. That semantic framing is the difference between RuView becoming the calm-tech ambient substrate Apple Home needs vs. another paranoid surveillance widget.
+The naming is the contract. "Unknown Presence" is *who's-here-and-it's-fine-but-worth-noting*; an end user will write an automation ("turn on the porch light when Unknown Presence is detected after 9pm") without ever thinking it accuses anyone of being an intruder. That semantic framing is the difference between Wi-Fi Dictator becoming the calm-tech ambient substrate Apple Home needs vs. another paranoid surveillance widget.
 
-This is the part of the ADR that determines whether RuView's HomeKit story ages well or generates the wrong kind of headlines.
+This is the part of the ADR that determines whether Wi-Fi Dictator's HomeKit story ages well or generates the wrong kind of headlines.
 
 ### 2.2 What we DO NOT do in 2.1.a or 2.1.b
 
 - **No Matter (CHIP) controller code.** Matter is the long-term play but its SDK in Rust is not yet stable and the certificate provisioning is heavy. HAP-1.1 over Bonjour gives 95% of the UX for 10% of the complexity, today.
-- **No direct connection to the HomePod.** As the framing in §1.1 makes explicit, RuView never opens a socket to the HomePod. It advertises; the HomePod discovers.
-- **No iCloud account binding.** HAP pairing is local-network-only by design — RuView gets adoption without ever touching Apple ID, which is a privacy story we keep cleanly.
+- **No direct connection to the HomePod.** As the framing in §1.1 makes explicit, Wi-Fi Dictator never opens a socket to the HomePod. It advertises; the HomePod discovers.
+- **No iCloud account binding.** HAP pairing is local-network-only by design — Wi-Fi Dictator gets adoption without ever touching Apple ID, which is a privacy story we keep cleanly.
 - **No Class-0 (`Raw`) BFI exposure.** Structural invariant I1 (ADR-118 §2.2) holds. Only privacy-class-2 (Anonymous) and class-3 (Restricted) frames may be mapped onto HomeKit characteristics. The advertiser refuses to start in any other mode.
 
 ### 2.3 Sequencing
 
 1. **P1** (this ADR-125 + 1 PR) — HAP-python sidecar (§2.1.a) lands as a separate entrypoint in the same Docker image. AC A1–A5 are gates.
 2. **P2** (follow-up PR after operator feedback from 5+ Apple Home pairings) — Rust-native HAP (§2.1.b). Replaces P1; P1's `bridges/hap-python/` becomes an archived reference implementation.
-3. **P3** (when matter-rs stabilizes) — Matter Controller path (still RuView-as-accessory, but using the Matter clusters rather than HAP-1.1 services). The Cognitum Cog gains a Matter QR code; pairing flow widens to "any Matter-capable controller, not just Apple."
+3. **P3** (when matter-rs stabilizes) — Matter Controller path (still Wi-Fi Dictator-as-accessory, but using the Matter clusters rather than HAP-1.1 services). The Cognitum Cog gains a Matter QR code; pairing flow widens to "any Matter-capable controller, not just Apple."
 
 ---
 
@@ -214,22 +214,22 @@ This is the part of the ADR that determines whether RuView's HomeKit story ages 
 
 ### 3.1 Wins
 
-- **Direct discoverability on Apple Home.** A Seed in the kitchen appears as `RuView Sense` in the Home app within seconds of `docker run`. No HA, no MQTT broker, no Home-Assistant HomeKit Bridge add-on.
-- **Siri natively answers RuView questions.** "Hey Siri, is anyone in the kitchen?" — the question reaches the HomeKit characteristic without any custom skill or HA template sensor.
-- **Apple-Home automations gain ambient triggers** RuView already produces (presence, breathing, fall, identity-risk) for free — they become first-class automation triggers in the Home app's UI.
-- **Strategically corrects RuView's distribution problem.** The Apple Home installed base is the largest consumer surface for HomeKit-grade accessories. RuView's sensing IP becomes addressable to that base without an SDK port.
+- **Direct discoverability on Apple Home.** A Seed in the kitchen appears as `Wi-Fi Dictator Sense` in the Home app within seconds of `docker run`. No HA, no MQTT broker, no Home-Assistant HomeKit Bridge add-on.
+- **Siri natively answers Wi-Fi Dictator questions.** "Hey Siri, is anyone in the kitchen?" — the question reaches the HomeKit characteristic without any custom skill or HA template sensor.
+- **Apple-Home automations gain ambient triggers** Wi-Fi Dictator already produces (presence, breathing, fall, identity-risk) for free — they become first-class automation triggers in the Home app's UI.
+- **Strategically corrects Wi-Fi Dictator's distribution problem.** The Apple Home installed base is the largest consumer surface for HomeKit-grade accessories. Wi-Fi Dictator's sensing IP becomes addressable to that base without an SDK port.
 - **Closes ADR-116 §P7** — the long-flagged matter / HAP gap is now scheduled, not deferred indefinitely.
 
 ### 3.2 Costs
 
 - **Python runtime in the Docker image (only for 2.1.a, until 2.1.b lands).** Adds ~30 MB to the runtime layer. Mitigation: P2 removes it; P1 isolates the Python dep in a side-stage so the sensing-server / cog-ha-matter layers stay clean.
-- **Network-mode constraint.** HAP pairing needs the controller and accessory on the same L2 segment (mDNS broadcasts). Operators who run RuView in a container behind a NAT/bridge need `--network host` or a macvlan — same constraint HA's HomeKit Bridge has, but worth documenting.
+- **Network-mode constraint.** HAP pairing needs the controller and accessory on the same L2 segment (mDNS broadcasts). Operators who run Wi-Fi Dictator in a container behind a NAT/bridge need `--network host` or a macvlan — same constraint HA's HomeKit Bridge has, but worth documenting.
 - **Pairing state persistence.** HAP-python stores pairing data in a local file; that state must survive container restarts. Volume-mount `/var/lib/ruview-hap/` to a persistent location.
 
 ### 3.3 Risks
 
 - **HAP-python maintenance.** The library is community-maintained; if it goes stale, P2 (Rust-native) absorbs the risk. 2.1.a is explicitly a stepping stone, not a long-term commitment.
-- **Apple's evolving requirements.** HomeKit Accessory Certification is required to put a HAP logo on hardware, not to ship a software accessory that pairs locally. RuView's container deployment is squarely in the "uncertified developer accessory" lane, which Apple explicitly permits for local pairing. Worth restating in the operator README.
+- **Apple's evolving requirements.** HomeKit Accessory Certification is required to put a HAP logo on hardware, not to ship a software accessory that pairs locally. Wi-Fi Dictator's container deployment is squarely in the "uncertified developer accessory" lane, which Apple explicitly permits for local pairing. Worth restating in the operator README.
 - **Privacy-class enforcement at the bridge boundary.** A bug that lets a class-0 BFI frame's data influence a HAP characteristic update would violate I1. Mitigation: the bridge consumes only the BFLD `MqttEvent` stream (which is already gated by `PrivacyGate` per ADR-120), never raw BFI; tests assert this in the same style as ADR-122 §4.3.
 
 ### 3.4 Reversibility
@@ -251,10 +251,10 @@ docker run -d --name hap --network host \
     -e RUVIEW_BFLD_PRIVACY_CLASS=2 \
     ruvnet/wifi-densepose:latest hap-accessory --privacy-mode
 
-# 3. From a Mac on the same LAN: should see RuView Sense as HAP
-dns-sd -B _hap._tcp local.   # expect: "RuView Sense" within 30 s
+# 3. From a Mac on the same LAN: should see Wi-Fi Dictator Sense as HAP
+dns-sd -B _hap._tcp local.   # expect: "Wi-Fi Dictator Sense" within 30 s
 
-# 4. From iPhone Home app: Add Accessory → More Options → RuView Sense
+# 4. From iPhone Home app: Add Accessory → More Options → Wi-Fi Dictator Sense
 #    Enter setup code from `docker logs hap`
 #    Expect: pairing completes, entity appears in selected Room
 
@@ -279,7 +279,7 @@ Two questions from the original draft were resolved during review (§2.1.c and �
 - ADR-115 — Home-Assistant integration (HA-DISCO MQTT publisher)
 - ADR-116 — `cog-ha-matter` Seed cog (this is where the `matter` feature stub lives)
 - ADR-118 — BFLD beamforming-feedback layer (privacy gate + class invariants)
-- ADR-122 — BFLD RuView HA/Matter exposure (current MQTT-based bridge that this ADR's HAP-native path complements)
+- ADR-122 — BFLD Wi-Fi Dictator HA/Matter exposure (current MQTT-based bridge that this ADR's HAP-native path complements)
 - HomeKit Accessory Protocol Specification (Non-Commercial Version), Apple — https://developer.apple.com/apple-home/
 - HAP-python — https://github.com/ikalchev/HAP-python
 - `hap` (Rust) — https://crates.io/crates/hap

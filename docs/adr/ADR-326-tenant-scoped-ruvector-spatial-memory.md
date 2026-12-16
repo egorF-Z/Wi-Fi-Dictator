@@ -2,9 +2,9 @@
 
 - **Status**: Accepted — implementation complete; repository-wide and deployment gates pending
 - **Date**: 2026-08-19
-- **Decision owners**: RuView maintainers
+- **Decision owners**: Wi-Fi Dictator maintainers
 - **Extends**: ADR-312, ADR-319, ADR-325
-- **Implements**: ruvnet/RuView#1640
+- **Implements**: egorF-Z/Wi-Fi-Dictator#1640
 - **Tags**: cognitum-spaces, ruvector, memory, tenant-isolation, explanation, privacy
 
 ## Context
@@ -13,7 +13,7 @@ ADR-325 requires anomaly explanations grounded in tenant-local spatial history,
 but the deployed client only returns a current list. A global vector index would
 be unsafe: filtering nearest-neighbor results after the search can reveal that a
 different tenant has a close match, even when identifiers are removed. A memory
-record can also launder returned RuView-derived state into a second independent
+record can also launder returned Wi-Fi Dictator-derived state into a second independent
 observation, reset freshness, or form circular evidence.
 
 Spatial memory must be useful without storing OAuth/API credentials, raw CSI/CIR,
@@ -134,4 +134,4 @@ even when raw sensing is excluded.
 - ADR-319: Witness chain
 - ADR-325: Cognitum Spaces activation and governed exchange
 - Cognitum API ADR-101
-- ruvnet/RuView#1640
+- egorF-Z/Wi-Fi-Dictator#1640

@@ -8,7 +8,7 @@
 | **Deciders** | ruv |
 | **Codename** | **ORCA** — OS-native Radio Channel Acquisition |
 | **Relates to** | ADR-013 (Feature-Level Sensing Commodity Gear), ADR-022 (Windows WiFi Enhanced Fidelity), ADR-014 (SOTA Signal Processing), ADR-018 (ESP32 Dev Implementation) |
-| **Issue** | [#56](https://github.com/ruvnet/wifi-densepose/issues/56) |
+| **Issue** | [#56](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/56) |
 | **Build/Test Target** | Mac Mini (M2 Pro, macOS 26.3) |
 
 ---
@@ -313,7 +313,7 @@ All verification on Mac Mini (M2 Pro, macOS 26.3).
 - [macOS 15 airport removal](https://developer.apple.com/forums/thread/732431) — Apple Developer Forums
 - ADR-022: Windows WiFi Enhanced Fidelity (analogous platform adapter)
 - ADR-013: Feature-Level Sensing from Commodity Gear
-- Issue [#56](https://github.com/ruvnet/wifi-densepose/issues/56): macOS support request
+- Issue [#56](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/56): macOS support request
 
 ---
 

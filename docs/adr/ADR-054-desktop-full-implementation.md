@@ -1,11 +1,11 @@
-# ADR-054: RuView Desktop Full Implementation
+# ADR-054: Wi-Fi Dictator Desktop Full Implementation
 
 ## Status
 **Accepted** — Implementation in progress
 
 ## Context
 
-RuView Desktop v0.3.0 shipped with a complete React/TypeScript frontend but stub-only Rust backend commands. Users report:
+Wi-Fi Dictator Desktop v0.3.0 shipped with a complete React/TypeScript frontend but stub-only Rust backend commands. Users report:
 - Settings cannot be saved (#206) ✅ Fixed in PR #209
 - Flash firmware does nothing
 - OTA updates are non-functional

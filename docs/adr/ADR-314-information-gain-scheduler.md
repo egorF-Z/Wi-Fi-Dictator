@@ -18,7 +18,7 @@ phase-1 swarm.
 With multiple sensors, processing every stream at full rate is wasteful: many
 radios are, at any moment, contributing little to the current estimate while
 consuming compute, energy, and bandwidth — the three scarce resources on the
-edge nodes RuView targets (ESP32-S3/C6 and small gateways). Treating all sensors
+edge nodes Wi-Fi Dictator targets (ESP32-S3/C6 and small gateways). Treating all sensors
 equally is precisely the design that does not survive a real deployment of
 "hundreds of sensors."
 
@@ -41,7 +41,7 @@ Relevant existing assets to build on rather than duplicate:
   reduction is computed against that covariance, not a private one.
 - **ADR-315** (RF twin) provides the per-sensor forward model used to predict a
   candidate measurement's expected informativeness before sampling.
-- **ADR-320** (RuView sensor HAL, phase 2) exposes each radio's real
+- **ADR-320** (Wi-Fi Dictator sensor HAL, phase 2) exposes each radio's real
   compute/energy/bandwidth cost descriptors; the denominator is read from the
   HAL, not guessed per platform.
 - **ADR-309** (active sensing) is the paired actuator: the scheduler ranks

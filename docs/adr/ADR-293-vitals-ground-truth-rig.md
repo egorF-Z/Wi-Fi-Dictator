@@ -12,7 +12,7 @@ rate (0.8–2.0 Hz) from CSI. The 2026 research sweep found that every credible
 vitals result in the literature ships with reference-sensor ground truth
 (chest strap, pulse oximeter, ECG, or PSG), and that WiFi heart-rate numbers
 without stated scope (single person, static, line-of-sight, short range) are
-systematically misleading. RuView currently has no way to produce a MEASURED
+systematically misleading. Wi-Fi Dictator currently has no way to produce a MEASURED
 vitals number: there is no reference-signal ingest, no time alignment between
 CSI-derived estimates and a reference device, and no agreement statistics.
 
@@ -73,7 +73,7 @@ Add a `groundtruth` module to `v2/crates/wifi-densepose-vitals`:
 
 ## Consequences
 
-- RuView can convert vitals claims from CLAIMED to MEASURED with a
+- Wi-Fi Dictator can convert vitals claims from CLAIMED to MEASURED with a
   reproducible offline analysis, session by session, scope by scope.
 - Honest reporting will likely show heart-rate performance below marketing
   intuition, especially NLOS/moving — that is the purpose.

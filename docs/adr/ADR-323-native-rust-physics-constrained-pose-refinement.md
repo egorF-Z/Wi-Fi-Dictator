@@ -3,7 +3,7 @@
 - **Status**: Proposed
 - **Date**: 2026-08-15
 - **Deciders**: ruv
-- **Owners**: RuView perception and edge runtime maintainers
+- **Owners**: Wi-Fi Dictator perception and edge runtime maintainers
 - **Tags**: pose, physics, rust, uncertainty, provenance, abstention, edge
 - **Numbering note**: ADR-323 is the next free number in the authoring checkout. Re-run the ADR index/collision check immediately before merge and rename if needed.
 - **Extends**: ADR-020, ADR-027, ADR-079, ADR-101, ADR-135, ADR-145, ADR-150, ADR-273, ADR-279, ADR-282, ADR-295, ADR-296, ADR-297, ADR-298, ADR-302, ADR-303, ADR-304, ADR-305, ADR-306
@@ -11,7 +11,7 @@
 
 ## Executive decision
 
-RuView will add a clean-room native Rust boundary between RF pose inference and
+Wi-Fi Dictator will add a clean-room native Rust boundary between RF pose inference and
 semantic publication. It will preserve the immutable RF observation, publish a
 physics assessment, optionally produce a bounded corrected candidate, and
 abstain when required evidence is absent. It must never increase observational
@@ -42,7 +42,7 @@ observed coordinates from derived correction. The rejected premise is:
 many incorrect poses are plausible.
 
 GRIP is architectural inspiration for an observer/controller split, but it
-observes four wearable IMUs and pressure insoles and drives a simulator. RuView
+observes four wearable IMUs and pressure insoles and drives a simulator. Wi-Fi Dictator
 observes RF, so GRIP weights are not input-compatible. External code, weights,
 simulators, and datasets require independent license review and never enter the
 runtime dependency graph by implication.
@@ -230,8 +230,8 @@ scanner versions, and advisory-feed timestamp.
 ## Evidence protocol
 
 Evidence levels are L0 deterministic synthetic, L1 public measured replay, L2
-controlled RuView RF plus optical truth, L3 subject/room/hardware/session-
-disjoint RuView, L4 privacy-safe shadow fleet aggregates, and L5 independent
+controlled Wi-Fi Dictator RF plus optical truth, L3 subject/room/hardware/session-
+disjoint Wi-Fi Dictator, L4 privacy-safe shadow fleet aggregates, and L5 independent
 vertical validation outside this ADR.
 
 No sequence, contiguous take, subject, room, or calibration session may cross

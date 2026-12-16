@@ -10,7 +10,7 @@
 This ADR is a child of **ADR-300** and owns primitive #10, *802.11bf-native
 architecture*. In the ADR-300 phasing it is a phase-2 integration primitive: it
 sits on the phase-1 spine (authenticated identity ADR-305, spatial ontology
-ADR-306, evidence engine ADR-304) and **feeds ADR-320** (the RuView sensor HAL),
+ADR-306, evidence engine ADR-304) and **feeds ADR-320** (the Wi-Fi Dictator sensor HAL),
 which is the clause of the acceptance test that "identifies the hardware." It is
 authored as **Proposed**.
 
@@ -19,8 +19,8 @@ against the IEEE SA record in `wifi-densepose-hardware` (`ieee80211bf/mod.rs`
 header, "evidence grade MEASURED", ADR-152 §1.1). Standardization is complete
 for sub-7 GHz and >45 GHz (DMG) bands: formal sensing measurement setup,
 measurement instances, feedback/reporting, and sensing-by-proxy (SBP). This
-changes RuView's strategic frame: rather than treating every WiFi measurement as
-an *opportunistic* extraction from incidental traffic, RuView can be the **open
+changes Wi-Fi Dictator's strategic frame: rather than treating every WiFi measurement as
+an *opportunistic* extraction from incidental traffic, Wi-Fi Dictator can be the **open
 reference sensing stack around the standard** — the day commodity silicon
 exposes it.
 
@@ -111,7 +111,7 @@ replacing — normalized CSI.
 
 ## Consequences
 
-- RuView is positioned as the open reference stack *around* the standard: when a
+- Wi-Fi Dictator is positioned as the open reference stack *around* the standard: when a
   chipset exposes 802.11bf, its native reports flow through calibration, fusion,
   ontology, and evidence with no bespoke pipeline — the plumbing is already
   tested against `SimTransport` and synthetic fixtures.

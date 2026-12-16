@@ -15,7 +15,7 @@ enrollment, and **ADR-318** (capability certificate) for the signed models,
 calibration validity, and capability envelopes a device is allowed to run. It is
 authored as Proposed and is not implemented by the phase-1 swarm.
 
-The external and internal reviews both named the same operational gap: RuView
+The external and internal reviews both named the same operational gap: Wi-Fi Dictator
 has strong per-device primitives but no **release identity** and no **bill of
 materials** binding a fielded sensor to the exact firmware, model, and
 calibration it is running — and no plane to manage that across many devices.
@@ -46,7 +46,7 @@ Relevant existing assets to build on rather than duplicate:
   stale) rather than redefining calibration.
 - **ADR-319** (witness chain) provides the append-only, re-verifiable record;
   fleet audit trails are witness-chain entries, not a parallel log format.
-- **ADR-320** (RuView sensor HAL, phase 2) provides hardware/firmware capability
+- **ADR-320** (Wi-Fi Dictator sensor HAL, phase 2) provides hardware/firmware capability
   descriptors used for firmware-compatibility checks before staging an update.
 - `wifi-densepose-bfld` `CapabilityAttestation` (ADR-141) is the device-side
   attestation the plane checks against declared cohort capabilities.
@@ -57,17 +57,17 @@ Relevant existing assets to build on rather than duplicate:
    scale past a handful of nodes, produces no release identity, no audit trail,
    and no safe rollback — exactly the operational nightmare the reviews named.
 2. **Adopt a generic third-party IoT device-management platform wholesale.**
-   Rejected as the core: generic platforms do not understand RuView's signed
+   Rejected as the core: generic platforms do not understand Wi-Fi Dictator's signed
    capability certificate, calibration validity, or witness chain, and would
    fork trust away from the phase-1 spine. A generic transport/agent *may* be a
-   backend, but identity, certificates, and audit remain RuView's.
-3. **A RuView-native control plane layered on ADR-305 identity, ADR-318
+   backend, but identity, certificates, and audit remain Wi-Fi Dictator's.
+3. **A Wi-Fi Dictator-native control plane layered on ADR-305 identity, ADR-318
    certificates, ADR-301 calibration lifecycle, and ADR-319 audit — covering
    provisioning through rollback and retention.** Chosen.
 
 ## Decision
 
-Define a **fleet control plane** that manages RuView sensors and their signed
+Define a **fleet control plane** that manages Wi-Fi Dictator sensors and their signed
 artifacts across their lifecycle, built on the phase-1 identity/certificate
 spine.
 

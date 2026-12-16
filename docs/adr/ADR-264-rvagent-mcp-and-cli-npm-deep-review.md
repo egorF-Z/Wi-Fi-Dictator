@@ -10,7 +10,7 @@
 
 ## Context
 
-Two TypeScript npm packages expose RuView sensing to agents and shells:
+Two TypeScript npm packages expose Wi-Fi Dictator sensing to agents and shells:
 
 - **`@ruvnet/rvagent@0.1.0`** (`tools/ruview-mcp/`) — SENSE-BRIDGE, the MCP
   server over the sensing-server HTTP API + cog binaries: 12 tools

@@ -1,4 +1,4 @@
-# ADR-265: RuView npm Distribution Strategy — CI Gate, Provenance, Version Single-Sourcing, Namespace
+# ADR-265: Wi-Fi Dictator npm Distribution Strategy — CI Gate, Provenance, Version Single-Sourcing, Namespace
 
 | Field | Value |
 |-------|-------|

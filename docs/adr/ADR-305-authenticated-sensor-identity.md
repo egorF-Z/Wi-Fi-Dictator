@@ -12,7 +12,7 @@ primitive #5, *authenticated sensor identity*. In the ADR-300 dependency DAG it
 is a spine root that, together with **ADR-306** (canonical spatial ontology),
 feeds **ADR-301** (calibration certificate) and **ADR-319** (witness chain).
 
-RuView's inference outputs are only as trustworthy as the measurements that
+Wi-Fi Dictator's inference outputs are only as trustworthy as the measurements that
 produced them, yet today a measurement's origin is essentially assertional. The
 UDP data plane accepts frames from any reachable host: **ADR-296** shipped step
 one — a loopback-default bind (`--udp-bind`) and an optional source

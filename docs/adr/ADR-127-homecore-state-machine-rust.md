@@ -33,7 +33,7 @@ Python HA's `core.py` is a single-process Python 3.12 module that:
 
 For HOMECORE the same semantic requirements apply, but the implementation must support:
 - **Concurrent reads** from dozens of integration WASM sandboxes polling current state
-- **High-frequency writes** from the RuView sensing stack (CSI at 100 Hz; state updates at up to 20 Hz per entity)
+- **High-frequency writes** from the Wi-Fi Dictator sensing stack (CSI at 100 Hz; state updates at up to 20 Hz per entity)
 - **Ordered delivery** of state_changed events to automation triggers (ADR-129) and recorder (ADR-132) subscribers
 - **Zero-copy reads** where possible for the REST API (ADR-130) path
 

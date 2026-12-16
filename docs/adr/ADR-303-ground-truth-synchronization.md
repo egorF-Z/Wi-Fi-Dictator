@@ -14,7 +14,7 @@ spine and feeds the evidence engine (ADR-304) and the real benchmark service
 (ADR-317). It generalizes the vitals ground-truth rig (ADR-293) from a single
 measurand to a modality-agnostic plane.
 
-RuView's evidence discipline (CLAUDE.md; ADR-282 ladder) requires MEASURED
+Wi-Fi Dictator's evidence discipline (CLAUDE.md; ADR-282 ladder) requires MEASURED
 accuracy claims to be backed by an independent reference. ADR-293 built exactly
 this for vitals: reference-series ingest, time alignment (cross-correlation
 lag + optional clock-drift fit), and agreement statistics (MAE/RMSE/bias/
@@ -23,7 +23,7 @@ constructible as `Measured` when a real reference, non-zero paired samples,
 minimum coverage, and a reproducer are present. That machinery is measurand- and
 device-shaped: it knows about heart rate and breathing rate.
 
-The substrate needs the same discipline for *every* phenomenon RuView senses —
+The substrate needs the same discipline for *every* phenomenon Wi-Fi Dictator senses —
 presence, count, localization, pose, posture, activity — and for reference
 sources of many modalities (cameras, mmWave, pressure mats, wearables, pulse
 oximeters, microphones, manual labels). The critical design decision is that
@@ -33,10 +33,10 @@ inputs.
 ## Options considered
 
 1. **Fuse reference sensors as extra inference inputs.** Rejected on principle:
-   folding cameras/mmWave into the estimator would make RuView's RF claims
+   folding cameras/mmWave into the estimator would make Wi-Fi Dictator's RF claims
    unfalsifiable — the reference would be training the thing it is meant to
    check, and a camera-fed result is no longer a camera-free RF result. It
-   would also violate the ADR-282 layering (RuView is probabilistic
+   would also violate the ADR-282 layering (Wi-Fi Dictator is probabilistic
    exteroception, never ground truth) and the honesty rule against presenting
    fused-with-camera output as WiFi sensing.
 2. **One-off rigs per measurand (extend ADR-293 ad hoc each time).** Rejected:
@@ -97,7 +97,7 @@ compares RF inference against independent observation and never feeds it.
 
 ## Consequences
 
-- Every phenomenon RuView senses gets the same MEASURED-vs-independent-observer
+- Every phenomenon Wi-Fi Dictator senses gets the same MEASURED-vs-independent-observer
   discipline vitals already has, in one shared surface.
 - Keeping references strictly as validation preserves the falsifiability and
   the camera-free identity of RF results; it costs the (tempting) accuracy a

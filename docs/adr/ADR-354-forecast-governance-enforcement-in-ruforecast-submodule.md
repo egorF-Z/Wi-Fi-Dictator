@@ -3,7 +3,7 @@
 - **Status**: Accepted
 - **Date**: 2026-09-02
 - **Deciders**: ruv
-- **Owners**: RuView forecast training, security, and release maintainers
+- **Owners**: Wi-Fi Dictator forecast training, security, and release maintainers
 - **Tags**: forecasting, training, fal, governance, submodule, cost-control
 - **Parent**: ADR-349
 - **Extends**: ADR-348, ADR-349
@@ -11,7 +11,7 @@
 
 ## Decision
 
-ADR-349 specified two governance controls for RuView Forecast's fal.ai
+ADR-349 specified two governance controls for Wi-Fi Dictator Forecast's fal.ai
 hosted path: operator-verified dataset/schema/policy/recipe authorization,
 and an explicit local spend-approval record bound to the request digest and
 maximum units. A 9-agent code review of the training stack merged as PR
@@ -24,7 +24,7 @@ That code no longer lives directly in this repository. Between the review
 and this fix, `v2/crates/ruview-forecast-{core,model,train}` was extracted
 into its own repository, `github.com/ruvnet/RuForecast`, and is now vendored
 back into `v2/crates/ruforecast` as a git submodule (crates renamed to
-`ruforecast-{core,model,train}`). This ADR records two things at the RuView
+`ruforecast-{core,model,train}`). This ADR records two things at the Wi-Fi Dictator
 level:
 
 1. **The governance and spend-approval gaps are fixed**, in
@@ -43,38 +43,38 @@ level:
    were fixed in the same pass.
 2. **The submodule pointer in this repository is bumped** to the commit
    containing that fix, once `ruvnet/RuForecast`'s own CI is green on that
-   PR and it merges. This RuView-side change is deliberately small: a
+   PR and it merges. This Wi-Fi Dictator-side change is deliberately small: a
    pointer bump plus this ADR, not a re-implementation or re-review of code
    that now lives, is tested, and is reviewed in its own repository.
 
 ## Context
 
-RuView's own copies of ADR-348 and ADR-349 predate the extraction and still
+Wi-Fi Dictator's own copies of ADR-348 and ADR-349 predate the extraction and still
 describe the crates as if they lived directly under `v2/crates/`. They are
 left as-is here (not corrected path-by-path) since the canonical, actively
 maintained copies of the forecast-specific ADRs now live in
 `ruvnet/RuForecast`'s own `docs/adr/`, which was seeded with copies of
 ADR-348/349 at extraction time and now also carries ADR-350. Consult that
 repository for the forecast subsystem's own decision history going forward;
-this repository's ADR series should record RuView-level integration
+this repository's ADR series should record Wi-Fi Dictator-level integration
 decisions about the vendored submodule (like this one), not attempt to
 re-host the submodule's internal history.
 
 This repo's CLAUDE.md requires an ADR for load-bearing upstream changes.
-The governance-enforcement fix is load-bearing for RuView even though none
-of its source lines are: it changes what RuView's vendored forecast
+The governance-enforcement fix is load-bearing for Wi-Fi Dictator even though none
+of its source lines are: it changes what Wi-Fi Dictator's vendored forecast
 subsystem actually requires before it will reach real, billable fal.ai
-infrastructure on behalf of a RuView deployment.
+infrastructure on behalf of a Wi-Fi Dictator deployment.
 
 ## Consequences
 
-Once the submodule pointer here is bumped, any RuView-side code, CLI
+Once the submodule pointer here is bumped, any Wi-Fi Dictator-side code, CLI
 wrapper, or documentation that assumes the old, unenforced fal.ai
 submission path (a bare `SourceState::synthetic` claim with no verified
 governance receipt or spend approval) will no longer compile or run against
 the vendored crate — `TrainSpec::new_fal_synthetic` and
 `ReservedSyntheticSubmission::reserve` both gained new required parameters.
-A repository-wide search found no such RuView-side caller today; this ADR
+A repository-wide search found no such Wi-Fi Dictator-side caller today; this ADR
 records the change in case one is added later without checking the
 submodule's current API first.
 

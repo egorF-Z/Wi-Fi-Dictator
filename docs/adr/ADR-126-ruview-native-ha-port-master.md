@@ -5,7 +5,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-05-25 |
 | **Deciders** | ruv |
-| **Codename** | **HOMECORE** — native hub, RuView-first, WASM-safe, semantically aware |
+| **Codename** | **HOMECORE** — native hub, Wi-Fi Dictator-first, WASM-safe, semantically aware |
 | **Relates to** | [ADR-115](ADR-115-home-assistant-integration.md) (HA-DISCO), [ADR-116](ADR-116-cog-ha-matter-seed.md) (HA-COG), [ADR-117](ADR-117-pip-wifi-densepose-modernization.md) (PIP-PHOENIX), [ADR-118](ADR-118-bfld-beamforming-feedback-layer-for-detection.md) (BFLD), [ADR-124](ADR-124-rvagent-mcp-ruvector-npm-integration.md) (SENSE-BRIDGE), [ADR-125](ADR-125-ruview-apple-home-native-hap-bridge.md) (APPLE-FABRIC) |
 | **Tracking issue** | TBD |
 | **Sub-ADRs** | ADR-127 through ADR-134 |
@@ -16,11 +16,11 @@
 
 ### 1.1 Strategic position in 2026
 
-Home Assistant (HA) is the dominant open-source home automation hub with more than 500,000 active installs (ADR-115 §1.2 competitive scan). Every prior RuView integration decision has been made with HA as a given constraint: ADR-115 built an MQTT auto-discovery publisher to fit inside HA, ADR-116 packaged it as a Cognitum Seed cog, ADR-122 extended it with BFLD presence events, and ADR-125 layered a native HAP bridge on top of the same stack.
+Home Assistant (HA) is the dominant open-source home automation hub with more than 500,000 active installs (ADR-115 §1.2 competitive scan). Every prior Wi-Fi Dictator integration decision has been made with HA as a given constraint: ADR-115 built an MQTT auto-discovery publisher to fit inside HA, ADR-116 packaged it as a Cognitum Seed cog, ADR-122 extended it with BFLD presence events, and ADR-125 layered a native HAP bridge on top of the same stack.
 
-This approach yields functioning integrations, but it positions RuView permanently as a **guest in someone else's hub**. The architectural limits of Python HA are not just cosmetic:
+This approach yields functioning integrations, but it positions Wi-Fi Dictator permanently as a **guest in someone else's hub**. The architectural limits of Python HA are not just cosmetic:
 
-| Limit | Impact on RuView's roadmap |
+| Limit | Impact on Wi-Fi Dictator's roadmap |
 |---|---|
 | **Single-process Python GIL** | CSI DSP pipeline, BFLD analysis, and ruvector semantic search cannot run concurrently inside the HA process; they must run as external services connected over MQTT or WebSocket, introducing a round-trip on every sensor update |
 | **Startup time (15–30 s on a Pi 5)** | The Cognitum Seed appliance restarts firmware-update-by-firmware-update; a 30 s hub startup on every OTA cycle is user-visible latency |
@@ -37,10 +37,10 @@ These are not HA's failures — they are Python architectural realities. For a g
 Three recent ADR shipments create the inflection point:
 
 1. **ADR-117 (PIP-PHOENIX)** — `wifi-densepose==2.0.0a1` + `ruview==2.0.0a1` on PyPI as PyO3/maturin wheels, providing a Python developer surface over the Rust sensing core.
-2. **ADR-118 (BFLD)** — a complete beamforming feedback capture and privacy-risk scoring layer, proving that RuView's sensing stack can be a compliance instrument, not just a sensor.
+2. **ADR-118 (BFLD)** — a complete beamforming feedback capture and privacy-risk scoring layer, proving that Wi-Fi Dictator's sensing stack can be a compliance instrument, not just a sensor.
 3. **ADR-124 (SENSE-BRIDGE)** — `@ruvnet/rvagent` on npm as a dual-transport MCP server, proving that the sensing stack can be expressed as a first-class AI-agent tool surface.
 
-The gap that remains: there is no hub that treats all of these as **native first-class features** rather than bolt-on integrations. HOMECORE fills that gap by porting the HA data model and API surface to Rust, replacing HA's Python internals with the RuView Rust crates, and wrapping community integrations in WASM sandboxes.
+The gap that remains: there is no hub that treats all of these as **native first-class features** rather than bolt-on integrations. HOMECORE fills that gap by porting the HA data model and API surface to Rust, replacing HA's Python internals with the Wi-Fi Dictator Rust crates, and wrapping community integrations in WASM sandboxes.
 
 ### 1.3 What this ADR is *not*
 
@@ -54,7 +54,7 @@ The gap that remains: there is no hub that treats all of these as **native first
 
 ## 2. Decision
 
-Build **HOMECORE**: a native Rust + WASM + TypeScript implementation of the Home Assistant hub contract, integrated with the RuView sensing platform, the ruflo agent toolchain, and the ruvector vector layer.
+Build **HOMECORE**: a native Rust + WASM + TypeScript implementation of the Home Assistant hub contract, integrated with the Wi-Fi Dictator sensing platform, the ruflo agent toolchain, and the ruvector vector layer.
 
 HOMECORE is wire-compatible with HA's REST and WebSocket APIs so that existing HA-native clients (the iOS/Android Home Assistant companion apps, HACS, Nabu Casa Cloud, and the HA voice satellite stack) operate without modification against a HOMECORE instance.
 
@@ -96,7 +96,7 @@ HOMECORE is NOT a drop-in replacement on day one. The compatibility contract is 
 │  └──────────────┘  └──────────────────────────────────────┘ │
 │                                                               │
 │  ┌──────────────────────────────────────────────────────┐   │
-│  │  RuView sensing core (wifi-densepose-sensing-server) │   │
+│  │  Wi-Fi Dictator sensing core (wifi-densepose-sensing-server) │   │
 │  │  CSI → presence / vitals / pose / BFLD / semantic    │   │
 │  └──────────────────────────────────────────────────────┘   │
 └──────────────────────────────────────────────────────────────┘
@@ -271,7 +271,7 @@ scaffold   state+API  wire-compat  plugins+    full
 
 ## 8. Alternatives rejected
 
-### Alt-A: Contribute RuView sensing features upstream to Python HA
+### Alt-A: Contribute Wi-Fi Dictator sensing features upstream to Python HA
 
 Add the HOMECORE features (WASM plugins, ruvector recorder, ruflo assist) as Python HA components via PRs to `home-assistant/core`.
 
@@ -279,13 +279,13 @@ Add the HOMECORE features (WASM plugins, ruvector recorder, ruflo assist) as Pyt
 
 ### Alt-B: Thin Rust wrapper that calls into Python HA via PyO3
 
-Keep Python HA as the runtime; expose RuView sensing primitives via PyO3 bindings so they run at native speed inside the Python HA process.
+Keep Python HA as the runtime; expose Wi-Fi Dictator sensing primitives via PyO3 bindings so they run at native speed inside the Python HA process.
 
 **Rejected because**: the GIL is not resolved by PyO3 calls — the HA event loop still serialises all state changes. Startup time and memory footprint are unchanged. WASM plugin safety is unchanged. This is a tactical optimisation, not an architectural solution.
 
 ### Alt-C: OpenHAB or Domoticz as the base
 
-Port RuView's sensing stack on top of an alternative hub (openHAB/Java, Domoticz/C++).
+Port Wi-Fi Dictator's sensing stack on top of an alternative hub (openHAB/Java, Domoticz/C++).
 
 **Rejected because**: neither has HA's community network effects, companion app ecosystem, or HACS plugin catalog. A clean-room Rust implementation preserves the HA compatibility contract (the most valuable asset) without inheriting the Python runtime limitations.
 

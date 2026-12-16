@@ -2,9 +2,9 @@
 
 - **Status**: Accepted — implementation complete; repository-wide and deployment gates pending
 - **Date**: 2026-08-19
-- **Decision owners**: RuView maintainers
+- **Decision owners**: Wi-Fi Dictator maintainers
 - **Extends**: ADR-318, ADR-319, ADR-321, ADR-325
-- **Implements**: ruvnet/RuView#1641
+- **Implements**: egorF-Z/Wi-Fi-Dictator#1641
 - **Tags**: policy, governed-action, approval, idempotency, witness, cognitum-spaces
 
 ## Context
@@ -130,4 +130,4 @@ approval are security-relevant terminal facts.
 - ADR-321: Decision policy action authorization
 - ADR-325: Cognitum Spaces activation and governed exchange
 - ADR-326: Tenant-scoped RuVector spatial memory
-- ruvnet/RuView#1641
+- egorF-Z/Wi-Fi-Dictator#1641

@@ -2,14 +2,14 @@
 
 - **Status**: proposed
 - **Date**: 2026-09-30
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: training, evaluation, evidence, pose, honesty
 - **Related**: ADR-079 (camera-supervised pose), ADR-151 (room calibration),
   ADR-181 (baseline-relative PCK), ADR-369
 
 ## Context
 
-RuView has a retracted pose result (a CLAIMED 92.9%/100% that did not survive
+Wi-Fi Dictator has a retracted pose result (a CLAIMED 92.9%/100% that did not survive
 baseline and leakage review). The project rule is that pose
 PCK is quoted only with the mean-pose baseline, on a leakage-free held-out
 split, with an evidence tag. The `train-pose` skill says this in prose, but

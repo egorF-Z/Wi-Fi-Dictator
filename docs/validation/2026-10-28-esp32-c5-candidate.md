@@ -7,10 +7,10 @@ esptool 5.6.0 identified production ESP32-C5HR8 revision 1.2, 8 MB flash and
 8 MB embedded PSRAM. Secure boot and flash encryption were disabled.
 These are identification measurements, not proof of firmware operation.
 Subsequent installation and runtime findings are recorded below. See the
-[release page](https://github.com/ruvnet/RuView/releases/tag/v0.8.17-esp32)
+[release page](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.8.17-esp32)
 for publication status; this record was prepared before publication.
 
-Track remaining qualification in [issue #2388](https://github.com/ruvnet/RuView/issues/2388).
+Track remaining qualification in [issue #2388](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/2388).
 The [public setup checklist](https://gist.github.com/ruvnet/bacfc5ac6b4feed7cfc1f76c03d12f4c)
 contains no credentials, device identifiers or raw captures.
 
@@ -96,7 +96,7 @@ succeeded, and a separate 64 KiB sample readback matched. No backup, credentials
 device identifiers or raw CSI are committed here.
 
 The exact C5 bundle from successful firmware CI run
-[40904823542](https://github.com/ruvnet/RuView/actions/runs/40904823542)
+[40904823542](https://github.com/egorF-Z/Wi-Fi-Dictator/actions/runs/40904823542)
 passed checksums and embedded version/chip checks, installed, and booted as
 0.8.17. Provisioning used private existing WiFi state and a dedicated local
 test sink. **MEASURED failed baseline:** a 60.032-second run received three

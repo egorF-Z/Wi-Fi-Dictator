@@ -18,7 +18,7 @@ and witness.
 The product need is to reason about *persistent entities* — "person_7 entered
 the kitchen, then the hallway, then the bedroom" — across radios, modalities,
 rooms, and time. The hard constraint is that this must happen **without
-establishing civil identity**. RuView is camera-free (ADR-282), and a
+establishing civil identity**. Wi-Fi Dictator is camera-free (ADR-282), and a
 persistent pseudonymous track must never become, or be joinable to, a real-
 world named individual. This is a privacy property to be enforced *by
 construction*, not a policy footnote.
@@ -105,7 +105,7 @@ layer** that produces ADR-306 `Track`/`Person` nodes.
 
 ## Consequences
 
-- RuView can express persistent, cross-room trajectories for automation and
+- Wi-Fi Dictator can express persistent, cross-room trajectories for automation and
   analytics while remaining camera-free and civil-identity-free.
 - The privacy-safe failure mode is **under-linking** (mint a fresh pseudonym
   when unsure), which will fragment a trajectory across long gaps or sparse

@@ -2,7 +2,7 @@
 
 - **Status**: accepted
 - **Date**: 2026-09-15
-- **Deciders**: RuView maintainers
+- **Deciders**: Wi-Fi Dictator maintainers
 - **Tags**: realtek, ameba, amebadplus, rtl8721dx, csi, protocol, rust, udp
 
 ## Context

@@ -1,9 +1,9 @@
-# ADR-348: Independent Rust multivariate forecasting for RuView
+# ADR-348: Independent Rust multivariate forecasting for Wi-Fi Dictator
 
 - **Status**: Proposed
 - **Date**: 2026-09-01
 - **Deciders**: ruv
-- **Owners**: RuView perception, model, security, and data-governance maintainers
+- **Owners**: Wi-Fi Dictator perception, model, security, and data-governance maintainers
 - **Tags**: forecasting, rust, ruvector, temporal, uncertainty, clean-room, provenance
 - **Extends**: ADR-016, ADR-020, ADR-145, ADR-273, ADR-282, ADR-295,
   ADR-298, ADR-302, ADR-304, ADR-317, ADR-318, ADR-319
@@ -11,14 +11,14 @@
 
 ## Executive decision
 
-RuView will develop an independently specified and independently trained Rust
+Wi-Fi Dictator will develop an independently specified and independently trained Rust
 multivariate forecasting subsystem. It will forecast bounded, versioned
 temporal feature streams, publish calibrated quantiles and an explicit
 abstention state, optionally use a split-safe RuVector analogue index, and
 remain advisory until all release gates in this ADR pass.
 
 This is not a port, compatibility layer, distillation, or behavioural clone of
-Google TimesFM. The implementation API is derived from RuView requirements.
+Google TimesFM. The implementation API is derived from Wi-Fi Dictator requirements.
 Its weights must descend from an approved random initialization and approved
 training data only.
 
@@ -30,7 +30,7 @@ claim and approves no production model.
 
 ## Context
 
-RuView currently observes present and recent RF state. Forecasting could add a
+Wi-Fi Dictator currently observes present and recent RF state. Forecasting could add a
 separate answer to questions such as whether a feature trajectory is consistent
 with real occupancy, whether motion is likely to transition between zones, or
 whether a radio link is degrading. A forecast is not a sensor observation. It
@@ -50,7 +50,7 @@ two distinct surfaces:
 An Apache-compliant Rust port would be a permissible but attributed derivative
 source path, subject to its exact license obligations. It would not support the
 strongest independent-development claim. Using the restricted TimesFM 3 model
-or its outputs to create a RuView commercial model is outside this ADR. The
+or its outputs to create a Wi-Fi Dictator commercial model is outside this ADR. The
 project therefore chooses the stricter clean-room protocol in
 [`../security/ruview-forecast-clean-room.md`](../security/ruview-forecast-clean-room.md).
 
@@ -60,12 +60,12 @@ dataset, or replace legal review in a launch jurisdiction.
 
 ## Options considered
 
-1. **Use the TimesFM 3 checkpoint in RuView.** Rejected for commercial and
+1. **Use the TimesFM 3 checkpoint in Wi-Fi Dictator.** Rejected for commercial and
    production use under the current checkpoint license.
 2. **Translate the Apache-licensed implementation into Rust.** Not selected.
    This can be evaluated under a separate ADR, with attribution and license
    compliance, but must not be mixed with the independent-development path.
-3. **Build an independent Rust forecasting specialist for RuView.** Chosen.
+3. **Build an independent Rust forecasting specialist for Wi-Fi Dictator.** Chosen.
    This narrows model scope, keeps inference native, controls provenance, and
    makes RF-specific evaluation the source of authority.
 4. **Do not add forecasting.** Retained as the deployment baseline. Forecasting
@@ -102,7 +102,7 @@ The initial implementation is split across three crates:
 This PR does not connect the forecaster to the sensing server. A shadow bridge
 requires a follow-up change after the core contract and evidence receipt have
 stabilized. Landing crates or passing synthetic tests therefore creates no
-live RuView forecasting capability.
+live Wi-Fi Dictator forecasting capability.
 
 Version one activates only the exact reviewed `tiny_ci` and `large_linux`
 architecture profiles. The model and training boundaries enforce checked
@@ -129,7 +129,7 @@ point forecast + ordered quantiles + validity mask + abstention
         v
 signed derived-evidence record
         |
-        +----> RuView policy/evidence engine
+        +----> Wi-Fi Dictator policy/evidence engine
         +----> RuVLLM explanation with no numeric mutation authority
 ```
 
@@ -242,7 +242,7 @@ Targets below are release criteria, not current results.
 | G1 data and lineage | RF-002, RF-003, RF-010 | 100% of training/evaluation bytes resolve to approved manifests; zero unknown, noncommercial, research-only, no-ML, or no-derivatives sources; checkpoint lineage reaches approved random initialization; local/hosted receipts bind identical governed inputs. | **OPEN / UNMEASURED** |
 | G2 bounded Rust contract | RF-004, RF-005, RF-006 | Unit/property/fuzz tests cover dimensions, non-finite values, timestamp order, masks, quantile order, stale/OOD/insufficient context, deterministic hashes, offline loading, evidence labels, and resource caps; 24-hour accelerated replay has no panic or unbounded growth. | **OPEN / UNMEASURED** |
 | G3 leakage-free model evidence | RF-007, RF-008, RF-011 | Frozen site/session/device-disjoint report; all baseline and ablation rows present; nominal 80% interval coverage target is 75%-85%; weighted quantile loss target is at least 10% better than seasonal naive; every metric has a reproducer. | **OPEN / TARGETS UNMEASURED** |
-| G4 RuView shadow value | RF-006, RF-007, RF-008, RF-009 | At least 14 days shadow-only; empty-room false-alert target is at least 50% relative reduction without more than 2 percentage points occupied-room recall loss; no safety-critical action authority; drift and abstention reported by deployment. | **OPEN / TARGETS UNMEASURED** |
+| G4 Wi-Fi Dictator shadow value | RF-006, RF-007, RF-008, RF-009 | At least 14 days shadow-only; empty-room false-alert target is at least 50% relative reduction without more than 2 percentage points occupied-room recall loss; no safety-critical action authority; drift and abstention reported by deployment. | **OPEN / TARGETS UNMEASURED** |
 | G5 deployment fitness | RF-004, RF-009, RF-010, RF-011, RF-012 | CPU p95 target is at most 1 second for 32 declared streams with peak process memory at most 4 GiB; signed model card/SBOM/provenance; privacy, security, trademark, dataset, and patent reviews; rollback drill; no open severity 1/2 issue. | **OPEN / TARGETS UNMEASURED** |
 
 Failure at any gate keeps the model offline or shadow-only. Passing a software
@@ -261,7 +261,7 @@ This ADR does not authorize autonomous action. Each transition records actor,
 old/new mode, artifact and configuration digests, evidence report, and reason.
 Regression, provenance failure, calibration drift, security incident, or
 licensing uncertainty returns immediately to `OFF` or `SHADOW` while observed
-RuView sensing continues unchanged.
+Wi-Fi Dictator sensing continues unchanged.
 
 Rollback deactivates the forecast artifact atomically, clears ephemeral model
 and retrieval state, preserves signed aggregate evidence and incident records,
@@ -289,7 +289,7 @@ are normative in
 
 ### Positive
 
-- RuView gains a provider-neutral predictive evidence primitive with explicit
+- Wi-Fi Dictator gains a provider-neutral predictive evidence primitive with explicit
   uncertainty and abstention.
 - Rust-native inference can be evaluated on CPU without requiring a Python or
   cloud runtime in production.
@@ -310,7 +310,7 @@ are normative in
 ### Neutral
 
 - This ADR does not repair an inaccurate upstream presence or pose estimator.
-- It does not approve TimesFM 3 for RuView use.
+- It does not approve TimesFM 3 for Wi-Fi Dictator use.
 - It does not select a final model size, training budget, or hosted provider.
 - No production checkpoint or measured benchmark is created by this decision.
 
@@ -323,8 +323,8 @@ are normative in
 - [17 U.S.C. section 102](https://www.copyright.gov/title17/92chap1.html)
 - [USPTO Patent Public Search](https://www.uspto.gov/patents/search/patent-public-search)
 - [USPTO comprehensive trademark clearance](https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks)
-- [RuView Forecast clean-room protocol](../security/ruview-forecast-clean-room.md)
-- [RuView Forecast model-card template](../huggingface/RUVIEW_FORECAST_MODEL_CARD_TEMPLATE.md)
+- [Wi-Fi Dictator Forecast clean-room protocol](../security/ruview-forecast-clean-room.md)
+- [Wi-Fi Dictator Forecast model-card template](../huggingface/RUVIEW_FORECAST_MODEL_CARD_TEMPLATE.md)
 - [ADR-145](./ADR-145-ablation-eval-harness-privacy-leakage.md)
 - [ADR-282](./ADR-282-ruview-ecosystem-positioning.md)
 - [ADR-295](./ADR-295-source-provenance-state-machine.md)

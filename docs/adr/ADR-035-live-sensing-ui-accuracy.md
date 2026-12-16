@@ -93,6 +93,6 @@ The `pose_source` field from the WebSocket message was being dropped in `convert
 - `assets/screen.png` — screenshot asset
 
 ## References
-- Issue: https://github.com/ruvnet/wifi-densepose/issues/86
+- Issue: https://github.com/egorF-Z/Wi-Fi-Dictator/issues/86
 - ADR-029: RuvSense multistatic sensing mode (proposed — full pipeline integration)
 - ADR-014: SOTA signal processing

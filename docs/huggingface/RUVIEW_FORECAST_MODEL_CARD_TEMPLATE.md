@@ -1,4 +1,4 @@
-# RuView Forecast model card template
+# Wi-Fi Dictator Forecast model card template
 
 > **Template only. Do not publish or treat this file as a model release.** Copy
 > it for one immutable candidate, replace every `<REQUIRED>` field, and retain
@@ -7,7 +7,7 @@
 
 This template implements the model-card requirements in
 [ADR-348](../adr/ADR-348-independent-rust-multivariate-forecasting.md) and the
-[RuView Forecast clean-room protocol](../security/ruview-forecast-clean-room.md).
+[Wi-Fi Dictator Forecast clean-room protocol](../security/ruview-forecast-clean-room.md).
 It does not imply that source, training, evaluation, clean-room, security,
 privacy, trademark, patent, or production gates have passed.
 
@@ -83,7 +83,7 @@ than 150 words. Do not copy competitor marketing language.>`
 | Field | Value |
 |---|---|
 | Developer/owner | `<REQUIRED>` |
-| Model family | `RuView Forecast` |
+| Model family | `Wi-Fi Dictator Forecast` |
 | Model version | `<REQUIRED immutable version>` |
 | Artifact format | `<REQUIRED, including RVF/safetensors/version>` |
 | Parameter count | `<REQUIRED or UNMEASURED>` |
@@ -126,7 +126,7 @@ bridge is deferred`:
 
 ### Approved candidate use
 
-`<REQUIRED: identify the exact RuView feature streams, deployment class,
+`<REQUIRED: identify the exact Wi-Fi Dictator feature streams, deployment class,
 forecast horizons, mode, users, and decision support purpose.>`
 
 ### Out-of-scope and prohibited use
@@ -327,7 +327,7 @@ Report and digest:
 | Field | Value |
 |---|---|
 | Random initialization | `true` required for this model family |
-| Parent checkpoint | `NONE` or approved RuView artifact and digest |
+| Parent checkpoint | `NONE` or approved Wi-Fi Dictator artifact and digest |
 | Source commit | `<REQUIRED>` |
 | Cargo.lock digest | `<REQUIRED>` |
 | Rust toolchain | `<REQUIRED exact>` |
@@ -361,8 +361,8 @@ Every row uses the same frozen examples and metric implementation.
 | Last value | `<REQUIRED>` | no | n/a | `<REQUIRED>` | deterministic baseline |
 | Seasonal naive | `<REQUIRED>` | no | n/a | `<REQUIRED>` | `<REQUIRED period>` |
 | Small classical/recurrent baseline | `<REQUIRED>` | no | `<REQUIRED>` | `<REQUIRED>` | `<REQUIRED>` |
-| RuView Forecast | `<REQUIRED>` | no | `<REQUIRED>` | `<REQUIRED>` | required ablation |
-| RuView Forecast | `<REQUIRED>` | yes | `<REQUIRED>` | `<REQUIRED>` | required if retrieval is enabled |
+| Wi-Fi Dictator Forecast | `<REQUIRED>` | no | `<REQUIRED>` | `<REQUIRED>` | required ablation |
+| Wi-Fi Dictator Forecast | `<REQUIRED>` | yes | `<REQUIRED>` | `<REQUIRED>` | required if retrieval is enabled |
 
 Do not use TimesFM 3 as an implementation oracle, label source, tuning signal,
 or required acceptance baseline.
@@ -384,7 +384,7 @@ ADR-348 G3 targets are at least 10% weighted-quantile-loss improvement over
 seasonal naive and 75%-85% measured coverage for a nominal 80% interval. These
 remain `UNMEASURED targets` until populated by qualifying evidence.
 
-### RuView shadow outcomes
+### Wi-Fi Dictator shadow outcomes
 
 | Metric | Baseline | Candidate | Delta/CI | Evidence label | Reproducer |
 |---|---:|---:|---:|---|---|
@@ -573,7 +573,7 @@ download restricted material:
 | G1 data and lineage | RF-002, RF-003, RF-010 | dataset approvals, lineage, local/hosted receipts | `<OPEN, PASS, or FAIL>` |
 | G2 bounded Rust contract | RF-004, RF-005, RF-006 | contract/fuzz/replay/resource/dependency reports | `<OPEN, PASS, or FAIL>` |
 | G3 leakage-free model evidence | RF-007, RF-008, RF-011 | frozen split, baselines, ablations, calibration, reproducers | `<OPEN, PASS, or FAIL>` |
-| G4 RuView shadow value | RF-006, RF-007, RF-008, RF-009 | 14-day outcomes, drift, abstention, no action authority | `<OPEN, PASS, or FAIL>` |
+| G4 Wi-Fi Dictator shadow value | RF-006, RF-007, RF-008, RF-009 | 14-day outcomes, drift, abstention, no action authority | `<OPEN, PASS, or FAIL>` |
 | G5 deployment fitness | RF-004, RF-009, RF-010, RF-011, RF-012 | runtime, approvals, signed bundle, rollback | `<OPEN, PASS, or FAIL>` |
 
 Highest permitted deployment mode from these results:

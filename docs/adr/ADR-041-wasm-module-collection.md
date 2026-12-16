@@ -1,6 +1,6 @@
 # ADR-041: WASM Module Collection -- Curated Sensing Algorithm Registry
 
-**Status**: Accepted (Phase 1 implemented, hardware-validated on RuView ESP32-S3)
+**Status**: Accepted (Phase 1 implemented, hardware-validated on Wi-Fi Dictator ESP32-S3)
 **Date**: 2026-03-02
 **Deciders**: @ruvnet
 **Supersedes**: None
@@ -2517,7 +2517,7 @@ extensions.
 
 ```bash
 # Clone the repo and navigate to the module template
-git clone https://github.com/ruvnet/wifi-densepose.git
+git clone https://github.com/egorF-Z/Wi-Fi-Dictator.git
 cd wifi-densepose/modules
 
 # Copy the template

@@ -3,7 +3,7 @@
 - **Status**: Accepted
 - **Date**: 2026-09-02
 - **Deciders**: ruv
-- **Owners**: RuView visualization / neural-styling maintainers
+- **Owners**: Wi-Fi Dictator visualization / neural-styling maintainers
 - **Tags**: fal, lora, synthetic-visualization, display-only, cost-control
 - **Parent**: None
 - **Extends**: None
@@ -11,16 +11,16 @@
 
 ## Decision
 
-RuView will use one real, fal.ai-trained LoRA fine-tune (a "synthetic visual
+Wi-Fi Dictator will use one real, fal.ai-trained LoRA fine-tune (a "synthetic visual
 teacher") to steer fal.ai image/video generation toward a consistent
-"RuView-style" room visualization — glowing pose overlays, WiFi signal arcs,
+"Wi-Fi Dictator-style" room visualization — glowing pose overlays, WiFi signal arcs,
 vitals readout panels, dark tech aesthetic — instead of relying on ad hoc
 prompt engineering against a stock model.
 
 **The architecture boundary is non-negotiable:**
 
 > The implementation boundary is now clear: fal.ai will train an optional
-> synthetic visual teacher, while RuView's measured RF, pose, vitals,
+> synthetic visual teacher, while Wi-Fi Dictator's measured RF, pose, vitals,
 > identity, and confidence remain local and authoritative.
 
 Concretely:
@@ -71,7 +71,7 @@ data in these clips, they are synthetic renders). `scripts/fal-visual-teacher/ex
 extracts one JPEG frame every 1.5 seconds from each of the 7 real style-preset
 videos (architectural, abstract, branded, h3-architectural, h3-cinematic,
 h3-minimal, h3-abstract), producing 27 frames total, each paired with a
-caption `.txt` describing the shared RuView visual motifs. Frames and the
+caption `.txt` describing the shared Wi-Fi Dictator visual motifs. Frames and the
 training zip are gitignored (`scripts/fal-visual-teacher/training-data/`,
 `training-data.zip`) — they are regenerable from the source MP4s and are not
 committed, consistent with the repo's no-generated-artifacts rule.
@@ -133,7 +133,7 @@ committed, consistent with the repo's no-generated-artifacts rule.
   using the trained LoRA, generated 2026-09-02. The image shows a glowing
   cyan pose skeleton, WiFi signal arcs, vitals-style readout panels, and a
   HUD-style TV overlay in a dark living room — confirming the LoRA learned
-  and reproduces the intended RuView visual motifs.
+  and reproduces the intended Wi-Fi Dictator visual motifs.
 - **Consumer**: `realtime-dual-renderer` (separate worktree
   `~/projects/ruview-worktrees/realtime-render`) — notified directly with the
   model id above.
@@ -144,7 +144,7 @@ A real trained LoRA gives the display layer a specific, repeatable style
 target instead of prompt engineering against a stock model, at a bounded and
 small real cost ($2 training + cents per generated image). Because the model
 only ever produces pixels for a prompt, and has no schema path into any
-measured/derived RuView value, it cannot silently become a second source of
+measured/derived Wi-Fi Dictator value, it cannot silently become a second source of
 truth for pose, vitals, identity, or confidence — that boundary is structural
 (no shared types, no shared data path), not just documented convention.
 

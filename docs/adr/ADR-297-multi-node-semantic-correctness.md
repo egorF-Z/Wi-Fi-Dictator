@@ -8,7 +8,7 @@
 ## Context
 
 The external review confirmed three defects on the multi-node path — the core
-mechanism RuView uses to reduce blind spots and room dependence:
+mechanism Wi-Fi Dictator uses to reduce blind spots and room dependence:
 
 1. The active `NodeInfo` payload carries RSSI/position/subcarrier/sync but **no
    per-node classification**; the MQTT mapper reads `node.classification` and

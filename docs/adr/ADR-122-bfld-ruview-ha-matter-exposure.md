@@ -1,4 +1,4 @@
-# ADR-122: BFLD RuView Surface — Home Assistant, Matter, MQTT Exposure
+# ADR-122: BFLD Wi-Fi Dictator Surface — Home Assistant, Matter, MQTT Exposure
 
 | Field | Value |
 |-------|-------|
@@ -14,7 +14,7 @@
 
 ## 1. Context
 
-ADR-115 shipped the RuView Home Assistant surface (21 entities, MQTT auto-discovery, mTLS, privacy mode) on the `wifi-densepose-sensing-server` Rust binary. ADR-116 is packaging this as the `cog-ha-matter` Cognitum Seed cog. BFLD must integrate into this surface without expanding the privacy-sensitive footprint already in production.
+ADR-115 shipped the Wi-Fi Dictator Home Assistant surface (21 entities, MQTT auto-discovery, mTLS, privacy mode) on the `wifi-densepose-sensing-server` Rust binary. ADR-116 is packaging this as the `cog-ha-matter` Cognitum Seed cog. BFLD must integrate into this surface without expanding the privacy-sensitive footprint already in production.
 
 The integration must:
 

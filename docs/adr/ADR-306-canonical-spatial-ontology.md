@@ -15,7 +15,7 @@ consumes `Track`/`Person`), **ADR-319** (witness chain), and every external
 surface named in the ADR-300 consequences (MQTT, REST, WebSocket, RuField,
 Matter, agents).
 
-RuView currently expresses "where something is" in several overlapping,
+Wi-Fi Dictator currently expresses "where something is" in several overlapping,
 per-surface schemas: the MQTT/Home-Assistant mapper has its own node/room
 shapes (**ADR-297** just introduced `NodeInference`/`RoomInference` to
 disambiguate node vs. room state); the `worldgraph` crate models a spatial
@@ -57,7 +57,7 @@ existing per-surface schemas.
 ## Decision
 
 Adopt **one canonical spatial ontology**, hosted in the `worldgraph` crate,
-that every RuView surface reads from and writes to.
+that every Wi-Fi Dictator surface reads from and writes to.
 
 ### 1. The containment spine and entity types
 

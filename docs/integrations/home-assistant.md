@@ -1,6 +1,6 @@
 # Home Assistant integration
 
-RuView publishes its full WiFi-sensing capability set to **Home Assistant** via MQTT auto-discovery (HA-DISCO) and to **any Matter controller** (Apple Home / Google Home / Alexa / SmartThings / HA) via a built-in Matter Bridge (HA-FABRIC). This document is the operator guide for both paths. Design rationale: [ADR-115](../adr/ADR-115-home-assistant-integration.md).
+Wi-Fi Dictator publishes its full WiFi-sensing capability set to **Home Assistant** via MQTT auto-discovery (HA-DISCO) and to **any Matter controller** (Apple Home / Google Home / Alexa / SmartThings / HA) via a built-in Matter Bridge (HA-FABRIC). This document is the operator guide for both paths. Design rationale: [ADR-115](../adr/ADR-115-home-assistant-integration.md).
 
 > **Tested against** Home Assistant Core **2025.5**, Mosquitto add-on **6.4**, and Matter (chip-tool) **1.3**. Bump the matrix when you change tested versions.
 
@@ -12,7 +12,7 @@ RuView publishes its full WiFi-sensing capability set to **Home Assistant** via 
 
 - A running **MQTT broker** on your LAN. The easiest path is the [Mosquitto add-on](https://github.com/home-assistant/addons/tree/master/mosquitto) inside Home Assistant OS (one click from the Add-on Store). EMQX and VerneMQ also work — see §Advanced brokers below.
 - Home Assistant **2025.5 or newer** with the MQTT integration enabled and pointed at your broker.
-- A RuView **`wifi-densepose-sensing-server`** v0.7.0+ binary (or `cargo run` from source).
+- A Wi-Fi Dictator **`wifi-densepose-sensing-server`** v0.7.0+ binary (or `cargo run` from source).
 
 ### 2. Start the publisher
 
@@ -35,7 +35,7 @@ cargo run --release -p wifi-densepose-sensing-server \
 
 Within ~5 seconds of the first CSI frame, Home Assistant should auto-create:
 
-- One **device** per RuView node, named `RuView node <client-id>-node<N>` (see [Device identity](#device-identity))
+- One **device** per Wi-Fi Dictator node, named `Wi-Fi Dictator node <client-id>-node<N>` (see [Device identity](#device-identity))
 - **15 entities** per device (13 with `--privacy-mode`): the raw signals and six semantic primitives listed in the [Entity reference](#entity-reference)
 
 If nothing appears in HA's Settings → Devices, see [Troubleshooting](#troubleshooting).
@@ -83,7 +83,7 @@ Per-node motion is a three-level classification, so the motion thresholds above 
 
 ### Not announced
 
-These entities from ADR-115 §3.1 and §3.12 are not announced, because the sensing broadcast has nothing to drive them. Announcing them only produced entities stuck at "unknown" ([#2085](https://github.com/ruvnet/RuView/issues/2085)).
+These entities from ADR-115 §3.1 and §3.12 are not announced, because the sensing broadcast has nothing to drive them. Announcing them only produced entities stuck at "unknown" ([#2085](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/2085)).
 
 | Slug | Why not |
 |---|---|
@@ -102,7 +102,7 @@ These entities from ADR-115 §3.1 and §3.12 are not announced, because the sens
 | `fall` | once per detected fall | 1 / not retained |
 | availability | on every transition, and all topics every 30 s | 1 / retained |
 
-Before [#2093](https://github.com/ruvnet/RuView/issues/2093), `presence` was published on every CSI frame (MEASURED 37.9 msg/s with one node, 1 msg per ~45 s after the fix; see [ADR-115 §11](../adr/ADR-115-home-assistant-integration.md#11-status-note-p45-semantic-states-on-the-live-publisher-2026-10-02)).
+Before [#2093](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/2093), `presence` was published on every CSI frame (MEASURED 37.9 msg/s with one node, 1 msg per ~45 s after the fix; see [ADR-115 §11](../adr/ADR-115-home-assistant-integration.md#11-status-note-p45-semantic-states-on-the-live-publisher-2026-10-02)).
 
 ### Device identity
 
@@ -112,9 +112,9 @@ Releases before this change used `wifi-densepose-<pid>`, so every restart create
 
 ### Matter device-type mapping
 
-Per ADR-115 §3.11.1, the Matter Bridge exposes a subset on standard clusters so Apple Home / Google Home / Alexa / SmartThings can consume RuView without HA. Biometrics and pose stay MQTT-only — Matter has no clusters for HR / BR / pose keypoints yet.
+Per ADR-115 §3.11.1, the Matter Bridge exposes a subset on standard clusters so Apple Home / Google Home / Alexa / SmartThings can consume Wi-Fi Dictator without HA. Biometrics and pose stay MQTT-only — Matter has no clusters for HR / BR / pose keypoints yet.
 
-| RuView | Matter cluster | Matter endpoint device type |
+| Wi-Fi Dictator | Matter cluster | Matter endpoint device type |
 |---|---|---|
 | Presence | `OccupancySensing` (0x0406) | `OccupancySensor` (0x0107) |
 | Motion (above 10%) | (same endpoint, attribute on OccupancySensing) | (same) |
@@ -186,9 +186,9 @@ Drop these YAML files into `<HA config>/blueprints/automation/ruvnet/` and impor
 
 ```yaml
 blueprint:
-  name: RuView — notify on possible distress
+  name: Wi-Fi Dictator — notify on possible distress
   description: >
-    Send a push notification when RuView detects sustained elevated heart
+    Send a push notification when Wi-Fi Dictator detects sustained elevated heart
     rate + agitated motion (possible distress).
   domain: automation
   input:
@@ -209,14 +209,14 @@ action:
     data:
       title: "Possible distress detected"
       message: >
-        RuView flagged sustained elevated heart rate + agitated motion.
+        Wi-Fi Dictator flagged sustained elevated heart rate + agitated motion.
 ```
 
 ### 2. Dim hallway when someone is sleeping
 
 ```yaml
 blueprint:
-  name: RuView — dim hallway when someone sleeping
+  name: Wi-Fi Dictator — dim hallway when someone sleeping
   description: >
     Drop hallway lights to 10 % brightness when anyone in the bedroom is
     in the someone-sleeping state, so a midnight bathroom trip doesn't
@@ -259,7 +259,7 @@ action:
 
 ```yaml
 blueprint:
-  name: RuView — wake-up routine on bed exit
+  name: Wi-Fi Dictator — wake-up routine on bed exit
   description: >
     When bed_exit fires between 05:00 and 09:00, ramp up bedroom lights
     over 10 minutes, start the coffee maker, and disarm the home alarm.
@@ -346,11 +346,11 @@ cards:
 
 Mosquitto is the recommended default. The integration also works with:
 
-- **EMQX** (https://www.emqx.io/) — clustering, MQTT 5.0, dashboard UI. Good for ≥10 RuView nodes.
+- **EMQX** (https://www.emqx.io/) — clustering, MQTT 5.0, dashboard UI. Good for ≥10 Wi-Fi Dictator nodes.
 - **VerneMQ** (https://vernemq.com/) — Erlang-based, multi-protocol bridges (AMQP, WebSocket).
 - **HiveMQ Edge** (https://www.hivemq.com/edge/) — managed cloud relay if you need off-LAN access.
 
-All three accept the same HA discovery topics RuView publishes. Performance and discovery semantics are identical.
+All three accept the same HA discovery topics Wi-Fi Dictator publishes. Performance and discovery semantics are identical.
 
 ---
 
@@ -363,7 +363,7 @@ All three accept the same HA discovery topics RuView publishes. Performance and 
    mosquitto_sub -h <broker> -t 'homeassistant/#' -v | head -50
    ```
    You should see one `config` topic per entity per node, with a JSON payload.
-2. If `mosquitto_sub` shows nothing, RuView is not reaching the broker. Check `--mqtt-host`, network reachability, and credentials.
+2. If `mosquitto_sub` shows nothing, Wi-Fi Dictator is not reaching the broker. Check `--mqtt-host`, network reachability, and credentials.
 3. If `mosquitto_sub` shows configs but HA shows no devices, HA's MQTT integration may not be pointed at the same broker. Verify under Settings → Devices & Services → MQTT.
 
 ### Entities appear but state never updates
@@ -397,7 +397,7 @@ The Matter Bridge can't be started from `sensing-server` yet (see the note under
 
 1. Check the setup code in your `--matter-setup-file` log (defaults to printing on startup).
 2. Make sure the host running `sensing-server` is on the same WiFi subnet as the controller.
-3. If Apple Home complains about an unknown vendor, that's expected — RuView uses dev VID `0xFFF1` until P10 (see [ADR §9.9](../adr/ADR-115-home-assistant-integration.md#9b-matter-path-p7p10)). Tap "Add anyway".
+3. If Apple Home complains about an unknown vendor, that's expected — Wi-Fi Dictator uses dev VID `0xFFF1` until P10 (see [ADR §9.9](../adr/ADR-115-home-assistant-integration.md#9b-matter-path-p7p10)). Tap "Add anyway".
 
 ---
 
@@ -425,7 +425,7 @@ The 15 entities per node (9 raw signals and 6 semantic states, see the [Entity r
 |---|---|---|
 | **Fall detection + escalation** | `fall_detected` | Phase-acceleration spike + 3-frame debounce. Trigger a Lovelace alert, then escalate to a phone call if the person stays still for >2 min. Blueprint `07-fall-risk-escalation.yaml`. |
 | **Elderly inactivity anomaly** | `elderly_inactivity_anomaly` | Learns a person's normal day-pattern and flags deviations (e.g. usually up by 9 am, hasn't moved by 11 am). Blueprint `04-alert-elderly-inactivity-anomaly.yaml`. |
-| **Privacy-mode care monitoring** | `possible_distress` + `no_movement` + `someone_sleeping` | Run with `--privacy-mode` — heart rate and breathing values are stripped at the wire, but the *inferred states* keep working. Care staff sees "Distress detected" without ever seeing the underlying biometric numbers. The architectural win that makes RuView legally deployable in care homes. |
+| **Privacy-mode care monitoring** | `possible_distress` + `no_movement` + `someone_sleeping` | Run with `--privacy-mode` — heart rate and breathing values are stripped at the wire, but the *inferred states* keep working. Care staff sees "Distress detected" without ever seeing the underlying biometric numbers. The architectural win that makes Wi-Fi Dictator legally deployable in care homes. |
 | **Sleep apnea screening** | `breathing_rate_bpm` + `breathing_confidence` | Track per-night BPM histograms; flag dips that correlate with apnea events. |
 | **Post-surgery recovery monitoring** | `no_movement` + `bed_exit` + `breathing_rate_bpm` | Hospital-discharge patient at home; rule: "no bed exits in 12 h" triggers a check-in call. |
 | **Dementia wandering detection** | `multi_room_transition` + nighttime gate | Multi-room transitions between 23:00 and 06:00 alert a caregiver — without GPS tags or wearables the person may refuse to wear. |
@@ -493,7 +493,7 @@ The 15 entities per node (9 raw signals and 6 semantic states, see the [Entity r
 | **Behavioral studies** | Full snapshot stream | Anonymous behavioral data — count, motion, vitals — without IRB-blocking cameras. |
 | **HCI experiments** | `multi_room_transition` + `presence` | Path-following studies in living labs. |
 | **Healthcare datasets** | `breathing_rate_bpm` time-series | Generate breathing-rate corpora for ML training without consent forms for facial data. |
-| **Custom RuView Cogs** | Raw CSI feed + the WebSocket sync field | Bring your own model, consume the firmware-side mesh-aligned timestamps for multistatic fusion. |
+| **Custom Wi-Fi Dictator Cogs** | Raw CSI feed + the WebSocket sync field | Bring your own model, consume the firmware-side mesh-aligned timestamps for multistatic fusion. |
 
 ### Combining entities — recipe patterns
 
@@ -509,7 +509,7 @@ A few patterns appear over and over; if you understand these you can build most 
 
 With `--privacy-mode`, heart rate and breathing rate never reach the broker; their entities are not even announced. The semantic states still reach Home Assistant, and two of them (`someone_sleeping`, `possible_distress`) are derived from those vitals inside the server, so their ON/OFF values are themselves health-related information.
 
-Privacy mode narrows what crosses the MQTT wire. It is not a compliance certification, and RuView makes no HIPAA, GDPR or CCPA compliance claim. Whether a deployment meets a regulation depends on the whole system: broker access control and TLS, Home Assistant's recorder retention, who can see the dashboards, consent, and local law. Assess that with whoever is responsible for compliance in your setting.
+Privacy mode narrows what crosses the MQTT wire. It is not a compliance certification, and Wi-Fi Dictator makes no HIPAA, GDPR or CCPA compliance claim. Whether a deployment meets a regulation depends on the whole system: broker access control and TLS, Home Assistant's recorder retention, who can see the dashboards, consent, and local law. Assess that with whoever is responsible for compliance in your setting.
 
 ## References
 

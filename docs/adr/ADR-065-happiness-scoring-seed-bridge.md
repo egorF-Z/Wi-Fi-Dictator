@@ -119,7 +119,7 @@ The Seed's built-in drift detection compares incoming vectors against a rolling 
 - **Trend window:** Last 20 vectors (~10 minutes at 30s intervals).
 - **Alert routing:** Seed webhook notifies hotel management system when happiness trend is declining.
 
-### 5. RuView Live Dashboard Update
+### 5. Wi-Fi Dictator Live Dashboard Update
 
 `ruview_live.py` gains a `--seed` flag:
 
@@ -169,7 +169,7 @@ This mode displays:
                               v
                     +------------------+
                     | Hotel Management |
-                    | System / RuView  |
+                    | System / Wi-Fi Dictator  |
                     | Live Dashboard   |
                     +------------------+
 ```

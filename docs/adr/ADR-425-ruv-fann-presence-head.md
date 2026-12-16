@@ -5,7 +5,7 @@
 - **Relates to:** ADR-420 (managed source-aware room learner, PR #2423, not yet on `main`),
   ADR-423 (HE-LTF validity gate, presence benchmark protocol), ADR-424 (any-source fusion),
   issue #2418 (room learner epic)
-- **Source analysis:** *RuFANN and RuView Integration Analysis*, 2026-11-09
+- **Source analysis:** *RuFANN and Wi-Fi Dictator Integration Analysis*, 2026-11-09
 
 ## Context
 

@@ -8,9 +8,9 @@ distribution remains a release gate.
 
 ## Context
 
-RuView operators currently provision ESP32 nodes with command line tooling.
+Wi-Fi Dictator operators currently provision ESP32 nodes with command line tooling.
 The macOS app can list server accepted node identities, but it cannot establish
-that an attached serial device is RuView firmware, assign a collision free node
+that an attached serial device is Wi-Fi Dictator firmware, assign a collision free node
 identity, preserve its WiFi configuration, or prove that it joined the sensing
 server. A UI that merely stores a friendly name would create false success.
 
@@ -24,7 +24,7 @@ application diagnostics or provisioning receipts.
    channel. A discovery request carries a random 128 bit nonce. The device
    response binds that nonce to chip family, firmware version, current node
    identity, private server target, configuration state, and a pseudonymous
-   64 bit device digest derived from the base MAC under a RuView domain.
+   64 bit device digest derived from the base MAC under a Wi-Fi Dictator domain.
 
 2. A configuration request is accepted only for the most recently issued
    nonce within 60 seconds. The nonce is single use. Node identity is limited
@@ -46,7 +46,7 @@ application diagnostics or provisioning receipts.
    server inventory as active with evidence no older than three seconds.
 
 6. Old firmware is reported as requiring an update. The app must not claim it
-   provisioned a device based only on generic RuView serial logs.
+   provisioned a device based only on generic Wi-Fi Dictator serial logs.
 
 7. Automatic firmware flashing is outside this decision. Flashing requires an
    exact chip and port check, a private backup, a matching image, and captured
@@ -75,7 +75,7 @@ rescanned over USB.
 
 ## Acceptance test
 
-Connect an ESP32 with firmware 0.8.12 to a Mac that is already receiving RuView
+Connect an ESP32 with firmware 0.8.12 to a Mac that is already receiving Wi-Fi Dictator
 nodes. Use only the macOS Add Sensor workflow to preserve WiFi, assign the
 lowest unused identity, and set the Mac private address. Pass when the UI
 reports the expected chip and firmware, the reassigned node remains fresh for

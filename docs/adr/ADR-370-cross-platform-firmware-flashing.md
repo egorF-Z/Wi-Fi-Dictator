@@ -2,7 +2,7 @@
 
 - **Status**: proposed
 - **Date**: 2026-09-30
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: firmware, esp32, esptool, supply-chain, hardware-evidence
 - **Related**: ADR-028 (capability audit / witness), ADR-369, firmware
   `README.md` §0 and §2

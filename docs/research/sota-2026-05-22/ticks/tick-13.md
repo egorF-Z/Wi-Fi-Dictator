@@ -38,7 +38,7 @@ The protocol is the deliverable. ADR-105 specifies it; ruview-fed crate implemen
 - Cross-installation federation explicitly **deferred** to a future ADR (legal + DP work needed)
 - Member inference defence → ADR-106 with formal DP-SGD
 - The 500 LOC + 2-week-effort estimates assume AgentDB / microlora / mincut crates are stable
-- Krum byzantine bound: f < (K-2)/2 — practical f ≤ 4 for typical RuView installs
+- Krum byzantine bound: f < (K-2)/2 — practical f ≤ 4 for typical Wi-Fi Dictator installs
 
 ## Coordination
 

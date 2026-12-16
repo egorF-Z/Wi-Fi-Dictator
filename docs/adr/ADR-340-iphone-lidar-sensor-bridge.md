@@ -4,7 +4,7 @@ Status: Proposed
 
 ## Context
 
-RuView needs a low cost mobile geometry sensor that can contribute calibrated spatial observations without coupling the perception substrate to Apple frameworks.
+Wi-Fi Dictator needs a low cost mobile geometry sensor that can contribute calibrated spatial observations without coupling the perception substrate to Apple frameworks.
 
 ARKit exposes rear LiDAR scene depth through `ARFrame.sceneDepth` and `smoothedSceneDepth` on supported devices. Ordinary mobile web pages do not receive this ARKit depth surface directly, so native capture and web visualization must be separated.
 
@@ -13,7 +13,7 @@ ARKit exposes rear LiDAR scene depth through `ARFrame.sceneDepth` and `smoothedS
 Use a two layer architecture.
 
 1. Native Swift and ARKit perform acquisition.
-2. A modality neutral wire frame transports geometry into browser tools and, next, the RuView HAL.
+2. A modality neutral wire frame transports geometry into browser tools and, next, the Wi-Fi Dictator HAL.
 
 The native client will capture depth, confidence, camera intrinsics, and world tracking pose. RGB imagery is excluded from the default transport.
 
@@ -21,7 +21,7 @@ The protocol identifier is `ruview.lidar.depth.v1`.
 
 Depth samples are quantized to UInt16 millimeters for transport. Confidence remains UInt8. The default sender downsamples by two spatially and caps transmission at 15 FPS. Full fidelity depth remains available locally for future on device inference.
 
-## RuView integration boundary
+## Wi-Fi Dictator integration boundary
 
 The transport must not become a second world model. The production receiver converts each packet into the canonical `ruview-hal::Observation`, then passes it through authenticated sensor identity, provenance, OOD gating, uncertainty aware fusion, spatial memory, and WorldGraph adapters.
 
@@ -48,7 +48,7 @@ Production requires WSS, authenticated sensor identity, replay protection, messa
 
 ## Consequences
 
-Benefits include commodity hardware, metric depth, tracked camera pose, rapid room scanning, calibration support for RF sensing, and a practical ground truth source for RuView experiments.
+Benefits include commodity hardware, metric depth, tracked camera pose, rapid room scanning, calibration support for RF sensing, and a practical ground truth source for Wi-Fi Dictator experiments.
 
 The main limitation is that Apple provides processed scene depth rather than the underlying raw transient LiDAR waveform. Therefore this implementation supports direct geometry and sensor fusion now, but does not reproduce research systems that require raw multipath time of flight transients for non line of sight reconstruction.
 

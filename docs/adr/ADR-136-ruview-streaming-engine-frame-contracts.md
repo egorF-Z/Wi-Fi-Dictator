@@ -1,4 +1,4 @@
-# ADR-136: RuView Rust Streaming Engine: Architecture, Frame Contracts, and Stage Abstraction
+# ADR-136: Wi-Fi Dictator Rust Streaming Engine: Architecture, Frame Contracts, and Stage Abstraction
 
 | Field | Value |
 |-------|-------|
@@ -6,15 +6,15 @@
 | **Date** | 2026-05-28 |
 | **Deciders** | ruv |
 | **Codebase target** | `wifi-densepose-core` (`types.rs`: `CsiFrame`/`CsiMetadata`); `wifi-densepose-signal/src/ruvsense/mod.rs` (`RuvSensePipeline`, six-stage flow); `v2/Cargo.toml` (workspace topology) |
-| **Relates to** | ADR-028 (ESP32 Capability Audit — witness/deterministic proof), ADR-031 (RuView Sensing-First RF Mode), ADR-119 (BFLD Frame Format and Wire Protocol — LE determinism + reserved-flag forward-compat), ADR-127 (HomeCore State Machine), ADR-134 (First-Class CIR Support), ADR-135 (Empty-Room Baseline Calibration), ADR-137 (Fusion Quality Scoring), ADR-138 (LinkGroup / ArrayCoordinator), ADR-140 (Semantic State Record), ADR-145 (Ablation Eval Harness) |
+| **Relates to** | ADR-028 (ESP32 Capability Audit — witness/deterministic proof), ADR-031 (Wi-Fi Dictator Sensing-First RF Mode), ADR-119 (BFLD Frame Format and Wire Protocol — LE determinism + reserved-flag forward-compat), ADR-127 (HomeCore State Machine), ADR-134 (First-Class CIR Support), ADR-135 (Empty-Room Baseline Calibration), ADR-137 (Fusion Quality Scoring), ADR-138 (LinkGroup / ArrayCoordinator), ADR-140 (Semantic State Record), ADR-145 (Ablation Eval Harness) |
 
 ---
 
 ## 1. Context
 
-This is the **foundational umbrella ADR** for the RuView streaming engine. It does not introduce a new algorithm or sensing capability. Instead it makes three load-bearing decisions that every downstream ADR in the 136–146 series depends on: (a) what the streaming engine *is* in terms of the existing crate workspace, (b) the unified typed frame contracts that flow between stages, and (c) the trait surface and determinism guarantee that lets stages compose and be replayed deterministically.
+This is the **foundational umbrella ADR** for the Wi-Fi Dictator streaming engine. It does not introduce a new algorithm or sensing capability. Instead it makes three load-bearing decisions that every downstream ADR in the 136–146 series depends on: (a) what the streaming engine *is* in terms of the existing crate workspace, (b) the unified typed frame contracts that flow between stages, and (c) the trait surface and determinism guarantee that lets stages compose and be replayed deterministically.
 
-A future contributor reading the spec for "the RuView streaming engine" expects to find a crate named `ruview_engine` or a set of `ruview_*` crates. They will not find one. This ADR is the source-of-truth mapping that explains why, and what the spec's role names actually point at.
+A future contributor reading the spec for "the Wi-Fi Dictator streaming engine" expects to find a crate named `ruview_engine` or a set of `ruview_*` crates. They will not find one. This ADR is the source-of-truth mapping that explains why, and what the spec's role names actually point at.
 
 ### 1.1 The Gap
 
@@ -77,7 +77,7 @@ The streaming engine **is** the existing 35-crate `v2/` workspace. The spec's te
 
 - **Commit history preservation.** `wifi-densepose-signal` carries the full provenance of ADR-014, -029, -030, -134, -135. A rename detaches blame/log lineage from 1,000+ tests and the ADR-028 witness chain that hashes `ruvsense/*.rs` source.
 - **Migration cost with no functional gain.** A rename touches every `use wifi_densepose_*::` path across 35 crates, the `v2/Cargo.toml` `members` list, the publishing order in `CLAUDE.md`, and the witness `source-hashes.txt`. None of this changes runtime behaviour.
-- **"RuView" is a product surface, not a crate.** RuView (ADR-031) is the sensing-first *mode* and UI/appliance brand (cognitum-v0 dashboard). The engine beneath it is the wifi-densepose/homecore workspace. Keeping the names distinct avoids implying a code reorganisation that is not happening.
+- **"Wi-Fi Dictator" is a product surface, not a crate.** Wi-Fi Dictator (ADR-031) is the sensing-first *mode* and UI/appliance brand (cognitum-v0 dashboard). The engine beneath it is the wifi-densepose/homecore workspace. Keeping the names distinct avoids implying a code reorganisation that is not happening.
 
 This table is normative: ADR-137 through ADR-146 reference roles by this mapping, not by inventing crate names.
 
@@ -129,7 +129,7 @@ CSI uses `Complex64` (`types.rs:16`), CIR uses `Complex32` (`cir.rs:27`). Neithe
 
 use num_complex::Complex64;
 
-/// Canonical complex sample for all RuView frame contracts (CSI, CIR, Doppler).
+/// Canonical complex sample for all Wi-Fi Dictator frame contracts (CSI, CIR, Doppler).
 ///
 /// Wraps `num_complex::Complex64`. The `serde` impl writes `(re, im)` as two
 /// little-endian f64, matching the ADR-119 endianness-stability guarantee so
@@ -341,7 +341,7 @@ All tests live in `wifi-densepose-core` (contract types) and `wifi-densepose-sig
 | ADR | Relationship |
 |-----|-------------|
 | ADR-028 (ESP32 Capability Audit) | **Witness extended**: `CanonicalFrame::witness_hash()` adds `streaming_engine_replay_v1` to `expected_features.sha256`; `verify.py` regenerates it |
-| ADR-031 (RuView Sensing-First Mode) | **Named**: clarifies RuView is the product mode/brand atop this engine, not a crate to rename to |
+| ADR-031 (Wi-Fi Dictator Sensing-First Mode) | **Named**: clarifies Wi-Fi Dictator is the product mode/brand atop this engine, not a crate to rename to |
 | ADR-119 (BFLD Frame Format) | **Generalised**: this ADR lifts ADR-119's LE determinism, reserved-flag forward-compat (§2.1), and BLAKE3 witness from one frame type to all frame types |
 | ADR-127 (HomeCore State Machine) | **Consumer**: `homecore` is the `world` role; semantic state it holds traces to `FrameMeta` provenance |
 | ADR-134 (First-Class CIR) | **Unified**: `CirFrame` adopts `ComplexSample`; `as_complex32()` feeds the ISTA path; CIR is a `Stage` in the chain |

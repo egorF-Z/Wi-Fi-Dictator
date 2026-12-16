@@ -32,7 +32,7 @@ need independent, explicit cadence contracts.
 The device free gesture preprint at
 `https://www.preprints.org/manuscript/202602.0018` reinforces the importance of
 timestamp correct Doppler features, but its 100 Hz controlled link is not a
-safe firmware default for RuView. Existing S3 and C6 evidence records WiFi ISR
+safe firmware default for Wi-Fi Dictator. Existing S3 and C6 evidence records WiFi ISR
 and packet buffer failures under sustained callback pressure above 50 Hz.
 
 ## Decision

@@ -99,9 +99,9 @@ with a secret key, not from access-control rules.
 
 ---
 
-## 4. Relationship to RuView's Ambient Intelligence Positioning
+## 4. Relationship to Wi-Fi Dictator's Ambient Intelligence Positioning
 
-The project memory records RuView's positioning as "ambient intelligence platform, not
+The project memory records Wi-Fi Dictator's positioning as "ambient intelligence platform, not
 sensor; packaging (HA, Docker, mDNS, blueprints) is the bottleneck." This framing is
 load-bearing for BFLD's design.
 

@@ -1,4 +1,4 @@
-# RuView Beyond-SOTA — 04: Performance Review & Optimization Roadmap
+# Wi-Fi Dictator Beyond-SOTA — 04: Performance Review & Optimization Roadmap
 
 **Scope:** the streaming sensing pipeline (CSI ingest → multistatic fusion → CIR gate →
 pose publish) in `v2/`, hot-path crates `wifi-densepose-signal` (ruvsense),
@@ -17,7 +17,7 @@ that reorders float additions, enables FMA contraction, fast-math, or parallel r
 
 ## 1. What we actually have measured (and what we don't)
 
-`/home/user/RuView/benchmark_baseline.json` is a **signal-quality soak baseline**, not a
+`/home/user/Wi-Fi-Dictator/benchmark_baseline.json` is a **signal-quality soak baseline**, not a
 latency benchmark: 1,566 samples (ticks 51131–52395) of
 `variance / motion / presence / confidence / est_persons / kp_spread / rssi`, with a
 summary block (`confidence_mean: 0.643`, `presence_ratio: 0.934`,

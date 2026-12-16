@@ -3,7 +3,7 @@
 - **Status**: Proposed
 - **Date**: 2026-09-01
 - **Deciders**: ruv
-- **Owners**: RuView forecast, RuVector, evidence, and RuVLLM integration maintainers
+- **Owners**: Wi-Fi Dictator forecast, RuVector, evidence, and RuVLLM integration maintainers
 - **Tags**: forecasting, ruvector, ruvllm, retrieval, memory, receipts, authority
 - **Parent**: ADR-348
 - **Extends**: ADR-004, ADR-010, ADR-016, ADR-145, ADR-261, ADR-295,
@@ -12,7 +12,7 @@
 
 ## Decision
 
-RuVector may augment RuView Forecast by retrieving analogous historical
+RuVector may augment Wi-Fi Dictator Forecast by retrieving analogous historical
 feature/forecast states from a tenant- and split-scoped predictive-memory
 index. Retrieval is optional context, never ground truth. Every release must
 report the same frozen examples with retrieval disabled and enabled so its
@@ -207,8 +207,8 @@ correct release keeps retrieval and explanation disabled.
 
 - [ADR-348](./ADR-348-independent-rust-multivariate-forecasting.md)
 - [ADR-349](./ADR-349-governed-local-and-fal-forecast-training.md)
-- [RuView Forecast clean-room protocol](../security/ruview-forecast-clean-room.md)
-- [RuView Forecast model-card template](../huggingface/RUVIEW_FORECAST_MODEL_CARD_TEMPLATE.md)
+- [Wi-Fi Dictator Forecast clean-room protocol](../security/ruview-forecast-clean-room.md)
+- [Wi-Fi Dictator Forecast model-card template](../huggingface/RUVIEW_FORECAST_MODEL_CARD_TEMPLATE.md)
 - [RuForecast benchmark protocol](../benchmarks/ruforecast.md)
 - [ADR-016](./ADR-016-ruvector-integration.md)
 - [ADR-145](./ADR-145-ablation-eval-harness-privacy-leakage.md)

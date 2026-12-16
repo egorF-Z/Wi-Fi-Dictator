@@ -33,7 +33,7 @@ The "Using with the Rust sensing server" section below is not on the Hub page
 upstream card doesn't cover.
 -->
 
-# RuView — WiFi Sensing Models
+# Wi-Fi Dictator — WiFi Sensing Models
 
 **Turn WiFi signals into spatial intelligence.** Detect people, measure breathing and heart rate, track movement, and monitor rooms — through walls, in the dark, with no cameras. Just radio physics.
 
@@ -113,7 +113,7 @@ like optimizer-step count) is now reported as separate `epochs`/`tripletUpdatesP
 fields instead.
 
 Repro: `node scripts/train-ruvllm.js --data data/recordings/overnight-1775217646.csi.jsonl
---output <dir> --epochs 20` in [github.com/ruvnet/RuView](https://github.com/ruvnet/RuView)
+--output <dir> --epochs 20` in [github.com/egorF-Z/Wi-Fi-Dictator](https://github.com/egorF-Z/Wi-Fi-Dictator)
 (the `aether-arena/staging/train_csi_embed.py` path cited above is for the separate
 `csi-embed-v2*` files and was not touched by this fix).
 
@@ -126,7 +126,7 @@ Repro: `node scripts/train-ruvllm.js --data data/recordings/overnight-1775217646
 | `csi-embed-v2-metrics.json` | — | full honest metrics + quantization scales |
 
 - Encoder weights SHA-256: `3b37bca66e6050c50ccbc0f6e0501824f258bfdd8675dc0f4541b1e2e96feecd`
-- Repro: `python aether-arena/staging/train_csi_embed.py` in [github.com/ruvnet/RuView](https://github.com/ruvnet/RuView)
+- Repro: `python aether-arena/staging/train_csi_embed.py` in [github.com/egorF-Z/Wi-Fi-Dictator](https://github.com/egorF-Z/Wi-Fi-Dictator)
 - Trained on the same local capture (`data/recordings/overnight-1775217646.csi.jsonl`, 6,063 feature frames).
 
 > **What v2 does *not* claim.** This is one room, one capture, two nodes. The triplet metric
@@ -171,9 +171,9 @@ Validated on real hardware (Apple M4 Pro + 2x ESP32-S3):
 pip install huggingface_hub
 huggingface-cli download ruv/ruview --local-dir models/
 
-# Use with RuView sensing pipeline
-git clone https://github.com/ruvnet/RuView.git
-cd RuView
+# Use with Wi-Fi Dictator sensing pipeline
+git clone https://github.com/egorF-Z/Wi-Fi-Dictator.git
+cd Wi-Fi-Dictator
 
 # Flash an ESP32-S3 ($9 on Amazon/AliExpress)
 python -m esptool --chip esp32s3 --port COM9 --baud 460800 \
@@ -259,7 +259,7 @@ The encoder converts 8 WiFi Channel State Information (CSI) features into a 128-
 
 ## 17 Sensing Applications
 
-Built on these embeddings ([RuView](https://github.com/ruvnet/RuView)):
+Built on these embeddings ([Wi-Fi Dictator](https://github.com/egorF-Z/Wi-Fi-Dictator)):
 
 **Core:** Presence, person counting, RF scanning, SNN learning, CNN fingerprinting
 
@@ -287,17 +287,17 @@ Built on these embeddings ([RuView](https://github.com/ruvnet/RuView)):
 
 ```bibtex
 @software{ruview2026,
-  title={RuView: WiFi Sensing with Self-Supervised Contrastive Learning},
+  title={Wi-Fi Dictator: WiFi Sensing with Self-Supervised Contrastive Learning},
   author={rUv},
   year={2026},
-  url={https://github.com/ruvnet/RuView},
+  url={https://github.com/egorF-Z/Wi-Fi-Dictator},
   note={Models: https://huggingface.co/ruv/ruview}
 }
 ```
 
 ## Links
 
-- **GitHub**: https://github.com/ruvnet/RuView
+- **GitHub**: https://github.com/egorF-Z/Wi-Fi-Dictator
 - **Cognitum Seed**: https://cognitum.one
 - **RuVector**: https://github.com/ruvnet/ruvector
 - **License**: MIT

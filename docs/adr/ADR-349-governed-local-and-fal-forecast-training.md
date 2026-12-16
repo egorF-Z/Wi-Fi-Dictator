@@ -3,7 +3,7 @@
 - **Status**: Proposed
 - **Date**: 2026-09-01
 - **Deciders**: ruv
-- **Owners**: RuView forecast training, security, and release maintainers
+- **Owners**: Wi-Fi Dictator forecast training, security, and release maintainers
 - **Tags**: forecasting, training, fal, rust, receipts, idempotency, cost-control
 - **Parent**: ADR-348
 - **Extends**: ADR-010, ADR-145, ADR-298, ADR-319, ADR-348
@@ -11,9 +11,9 @@
 
 ## Decision
 
-RuView Forecast will use one Rust training engine behind two deliberately
+Wi-Fi Dictator Forecast will use one Rust training engine behind two deliberately
 different request boundaries. The local Linux request may bind a governed,
-hash-addressed RuView JSONL shard. Hosted v1 accepts only a bounded,
+hash-addressed Wi-Fi Dictator JSONL shard. Hosted v1 accepts only a bounded,
 deterministic synthetic generator recipe. It cannot serialize a local
 `TrainSpec`, `DataPolicy`, path, dataset bytes, tenant/account/workspace/site/
 device/session identity, split receipt, or RuVector namespace.
@@ -225,7 +225,7 @@ training environment.
 ## References
 
 - [ADR-348](./ADR-348-independent-rust-multivariate-forecasting.md)
-- [RuView Forecast clean-room protocol](../security/ruview-forecast-clean-room.md)
+- [Wi-Fi Dictator Forecast clean-room protocol](../security/ruview-forecast-clean-room.md)
 - [`ruview-forecast-train` manifest](../../v2/crates/ruview-forecast-train/Cargo.toml)
 - [`ruview-forecast-core` receipts](../../v2/crates/ruview-forecast-core/src/receipt.rs)
 - [`ruview-forecast-model` public artifact boundary](../../v2/crates/ruview-forecast-model/src/lib.rs)

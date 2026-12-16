@@ -4,7 +4,7 @@
 - **Date**: 2026-07-21
 - **Deciders**: ruv
 - **Tags**: archive-v1, deprecation, densepose-head, model-weights, honest-labeling, prove-everything, credibility, pip-tombstone
-- **Refs**: [#509](https://github.com/ruvnet/RuView/issues/509) (missing model weights / reproducibility), [#1125](https://github.com/ruvnet/RuView/issues/1125) ("has anyone got this to work?")
+- **Refs**: [#509](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/509) (missing model weights / reproducibility), [#1125](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/1125) ("has anyone got this to work?")
 - **Relates to**: [ADR-117](ADR-117-pip-wifi-densepose-modernization.md) (pip modernization + 1.99.0 tombstone), [ADR-160](ADR-160-edge-skill-library-honest-labeling.md) (honest-labeling precedent), [ADR-079](ADR-079-camera-ground-truth-training.md) (camera-supervised pose target), [ADR-152](ADR-152-wifi-pose-sota-2026-intake.md) (WiFlow-STD PCK@20 measurement), [ADR-175](ADR-175-int8-quantization-half-pose-model-measured.md) (int8 pose trade-off), [ADR-101](ADR-101-pose-estimation-cog.md) (pose cog)
 
 ---
@@ -65,7 +65,7 @@ anywhere" reading is FALSE at the project level.** Git-tracked, committed checkp
   (a pose model reporting **82.69% torso-PCK@20** on the MM-Fi `random_split` protocol).
 - ADR-152 measurement (a): the *external* WiFlow-STD (DY2434) model was reproduced at
   **96.09% PCK@20** on an RTX 5080 (graded MEASURED-EQUIVALENT). That is an external
-  baseline, not RuView's own weights.
+  baseline, not Wi-Fi Dictator's own weights.
 
 **3. The honest gap is narrow and specific — the live, on-device ESP32 17-keypoint
 pose path.** Per `v2/crates/cog-pose-estimation/cog/README.md` (already an exemplary

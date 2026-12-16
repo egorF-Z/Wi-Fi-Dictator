@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>RuView Enterprise — офис</title>
+  <title>Wi-Fi Dictator Enterprise — офис</title>
   <link rel="stylesheet" href="enterprise-dashboard.css">
 </head>
 <body>
-  <header><div><p class="eyebrow">RUView · ENTERPRISE</p><h1>Состояние офиса</h1></div><div id="live-state" role="status">Подключение…</div></header>
+  <header><div><p class="eyebrow">WI-FI DICTATOR · ENTERPRISE</p><h1>Состояние офиса</h1></div><div id="live-state" role="status">Подключение…</div></header>
   <main>
     <section class="panel map-panel" aria-labelledby="map-title"><div class="panel-head"><div><p class="eyebrow">LIVE</p><h2 id="map-title">Карта зон</h2></div><div class="legend"><span><i class="free"></i>Свободно</span><span><i class="busy"></i>Занято</span><span><i class="unknown"></i>Нет данных</span></div></div><div class="map-wrap"><svg id="floorplan" viewBox="0 0 1000 560" role="img" aria-label="Интерактивная карта этажа"></svg></div><p class="caption">Загрузка вычисляется по сигналу присутствия. Значение не является гарантированным подсчётом людей.</p></section>
     <section id="fleet-panel" class="panel"><div class="panel-head"><div><p class="eyebrow">FLEET</p><h2>Здоровье датчиков</h2></div><span id="ota-progress">OTA: нет активного rollout</span></div><div id="fleet-groups" class="fleet-grid"></div><p id="calibration-summary" class="caption"></p></section>

@@ -15,13 +15,13 @@ plans against. It reads the **ADR-306** canonical ontology for the physical
 scene and, after install, compares its predictions against ADR-302 observability
 and the ADR-318 capability certificate.
 
-The problem it solves is the single most common cause of a bad RuView
+The problem it solves is the single most common cause of a bad Wi-Fi Dictator
 deployment: sensors placed by guesswork. Whether a room can be reliably sensed
 depends on AP/sensor geometry relative to walls, Fresnel-zone clearance,
 multipath structure, and where people actually move. Today an installer has no
 principled way to answer "where do I put the two nodes I have so the kitchen is
 observable?" — and no way, after install, to know whether reality matched the
-plan. This is a genuine **differentiator**: it turns RuView from "sense
+plan. This is a genuine **differentiator**: it turns Wi-Fi Dictator from "sense
 whatever the given placement happens to allow" into "recommend the placement
 that makes the requested sensing feasible."
 
@@ -48,7 +48,7 @@ Relevant existing assets to build on rather than duplicate:
    feedback.
 2. **Full electromagnetic solver per site.** Rejected for the default path:
    too heavy for an installer workflow and overkill relative to the coarse
-   `rf_attenuation_db` scene RuView actually has; reserved as an optional
+   `rf_attenuation_db` scene Wi-Fi Dictator actually has; reserved as an optional
    high-fidelity backend inside ADR-315.
 3. **A coverage optimizer that consumes the ADR-315 RF twin over the ADR-306
    scene, then validates predicted vs. measured observability after install.**

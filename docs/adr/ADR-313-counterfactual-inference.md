@@ -15,7 +15,7 @@ research-forward primitive that sits on top of the fused world state: it
 distributions. It is design intent, authored as Proposed, and is expected to be
 revised as the phase-1 spine and the phase-2 fusion layer land.
 
-RuView today reasons discriminatively: a task head maps measurements to a label
+Wi-Fi Dictator today reasons discriminatively: a task head maps measurements to a label
 or a pose. That answers "what does the classifier say?" but not the questions an
 operator actually asks — *would these RF measurements still make sense if nobody
 were present? Does one person explain the observation better than two?* Those
@@ -111,7 +111,7 @@ generative forward model.
 
 ## Consequences
 
-- RuView gains the ability to answer absence and "which explanation is better"
+- Wi-Fi Dictator gains the ability to answer absence and "which explanation is better"
   questions that discriminative heads structurally cannot — a step toward
   generative spatial reasoning and a differentiator for security and
   facility-monitoring applications where *absence* is the valuable signal.

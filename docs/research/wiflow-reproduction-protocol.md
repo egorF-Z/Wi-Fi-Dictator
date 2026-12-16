@@ -6,7 +6,7 @@ Tracks issue #1786.
 
 ## Objective
 
-Determine whether a CSI optical flow style representation improves reusable camera free motion intelligence in RuView rather than only improving a proxy flow metric.
+Determine whether a CSI optical flow style representation improves reusable camera free motion intelligence in Wi-Fi Dictator rather than only improving a proxy flow metric.
 
 ## Required capture metadata
 
@@ -14,7 +14,7 @@ Every run records hardware family, firmware, antenna count and geometry, channel
 
 ## Baselines
 
-1. current RuView CSI preprocessing plus strongest task specific sensing head
+1. current Wi-Fi Dictator CSI preprocessing plus strongest task specific sensing head
 2. WiFlow style motion field representation
 3. simpler temporal derivative or phase and amplitude motion baseline
 
@@ -50,7 +50,7 @@ Test unseen rooms, unseen participants, changed antenna geometry, a second RF ha
 
 ## Promotion gate
 
-The representation graduates only when the same learned representation improves at least two downstream RuView tasks on held out environments, or reaches equivalent downstream quality with materially lower edge cost.
+The representation graduates only when the same learned representation improves at least two downstream Wi-Fi Dictator tasks on held out environments, or reaches equivalent downstream quality with materially lower edge cost.
 
 A better optical flow proxy score alone is insufficient.
 
@@ -60,4 +60,4 @@ Visual or LiDAR labels may be used as privileged training evidence but must not 
 
 ## Rollback
 
-The experiment is isolated behind a representation interface. Existing RuView sensing heads remain the production fallback.
+The experiment is isolated behind a representation interface. Existing Wi-Fi Dictator sensing heads remain the production fallback.

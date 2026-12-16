@@ -8,7 +8,7 @@
 | **Codename** | **HOMECORE-MIGRATE** |
 | **Crate** | `v2/crates/homecore-migrate` |
 | **Relates to** | [ADR-126](ADR-126-ruview-native-ha-port-master.md) (HOMECORE master — series map row "ADR-134 HOMECORE-MIGRATE"), [ADR-127](ADR-127-homecore-state-machine-rust.md) (HOMECORE-CORE), [ADR-132](ADR-132-homecore-recorder-history-semantic-search.md) (HOMECORE-RECORDER — P2 side-by-side export target) |
-| **Tracking issue** | [#800](https://github.com/ruvnet/RuView/pull/800) (HOMECORE intake) |
+| **Tracking issue** | [#800](https://github.com/egorF-Z/Wi-Fi-Dictator/pull/800) (HOMECORE intake) |
 
 > **Number-collision resolution (2026-06-12).** The HOMECORE series in ADR-126 §4 planned
 > "ADR-134 = HOMECORE-MIGRATE", and the `homecore-migrate` crate cites "ADR-134" throughout.

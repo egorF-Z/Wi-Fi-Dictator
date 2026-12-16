@@ -2,14 +2,14 @@
 
 - **Status**: accepted
 - **Date**: 2026-07-18
-- **Deciders**: RuView maintainers
+- **Deciders**: Wi-Fi Dictator maintainers
 - **Tags**: mediatek, csi, protocol, rust, udp, replay
 
 ## Context
 
 The MediaTek simulator, captured regression fixtures, and a future `mt76` agent
 need one safe host-side representation. Copying an undocumented firmware layout
-would couple RuView to a private ABI and make malformed kernel/network data risky.
+would couple Wi-Fi Dictator to a private ABI and make malformed kernel/network data risky.
 MIMO CSI also requires explicit Tx/Rx/subcarrier dimensions and per-Rx-chain RSSI.
 
 ## Decision

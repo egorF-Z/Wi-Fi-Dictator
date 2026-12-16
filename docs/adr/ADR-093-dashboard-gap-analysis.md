@@ -6,7 +6,7 @@
 | **Date** | 2026-04-26 |
 | **Authors** | ruv |
 | **Refines** | ADR-092 (nvsim dashboard implementation) |
-| **Companion** | `assets/NVsim Dashboard.zip` (mockup, ~4200 LOC), live deploy https://ruvnet.github.io/RuView/nvsim/ |
+| **Companion** | `assets/NVsim Dashboard.zip` (mockup, ~4200 LOC), live deploy https://egorF-Z.github.io/Wi-Fi-Dictator/nvsim/ |
 | **Trigger** | Manual UI walkthrough after the GH-Pages deploy revealed several rail buttons were no-ops, the Ghost Murmur research spec had no dashboard surface, and a handful of mockup features (scene toolbar, frame strip rate badge, scene-toolbar zoom, density toggle, cmd palette items) had not landed. |
 
 ---
@@ -100,7 +100,7 @@ The dynamic /loop continues with one P0/P1 item per iteration:
 | **N** | Light-theme contrast (P2.4) + keyboard scene nav (P2.6) | ✅ AA-compliant `--ink-3`/`--ink-4`/`--line` palette in light mode; Tab/arrows/Shift-arrow/Esc on scene draggables |
 
 Each iteration ends with: `npx tsc --noEmit` clean → production
-build with `NVSIM_BASE=/RuView/nvsim/` → push to `gh-pages/nvsim/`
+build with `NVSIM_BASE=/Wi-Fi-Dictator/nvsim/` → push to `gh-pages/nvsim/`
 preserving siblings → `agent-browser` validation including console
 errors → commit on `feat/nvsim-pipeline-simulator`.
 
@@ -114,4 +114,4 @@ prerequisite for declaring §11.1 (faithful UI) green.
 - ADR-092 §11 — 12 acceptance gates.
 - `assets/NVsim Dashboard.zip` — canonical mockup (committed).
 - `docs/research/quantum-sensing/16-ghost-murmur-ruview-spec.md` — Ghost Murmur source material.
-- Live deploy — https://ruvnet.github.io/RuView/nvsim/ (verified: rail buttons functional, witness verifies, App Store catalog renders, onboarding tour works).
+- Live deploy — https://egorF-Z.github.io/Wi-Fi-Dictator/nvsim/ (verified: rail buttons functional, witness verifies, App Store catalog renders, onboarding tour works).

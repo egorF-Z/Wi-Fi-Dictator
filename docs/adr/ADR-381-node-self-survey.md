@@ -2,7 +2,7 @@
 
 - **Status**: Proposed
 - **Date**: 2026-10-04
-- **Deciders**: RuView maintainers; acceptance pending
+- **Deciders**: Wi-Fi Dictator maintainers; acceptance pending
 - **Tags**: node-positions, ranging, ftm, uwb, multistatic, least-authority
 - **Related**: ADR-018 (ESP32 wire format), ADR-110 (ESP-NOW time sync),
   ADR-141 (privacy control plane), ADR-144 (UWB range-constraint fusion),

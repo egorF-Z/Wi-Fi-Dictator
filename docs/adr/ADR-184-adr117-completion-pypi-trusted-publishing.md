@@ -7,7 +7,7 @@
 | **Deciders** | ruv |
 | **Codename** | **PHOENIX-LANDING** — the PIP-PHOENIX wheel that never actually took off |
 | **Relates to** | [ADR-117](ADR-117-pip-wifi-densepose-modernization.md) (PIP-PHOENIX modernization — this ADR completes it), [ADR-028](ADR-028-esp32-capability-audit.md) (witness chain), [ADR-115](ADR-115-home-assistant-integration.md) (HA/Matter sibling), [ADR-168](ADR-168-benchmark-proof.md) (measured-not-claimed house style) |
-| **Tracking issue** | [#785](https://github.com/ruvnet/RuView/issues/785) (ADR-117, still OPEN) |
+| **Tracking issue** | [#785](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/785) (ADR-117, still OPEN) |
 
 ---
 
@@ -90,7 +90,7 @@ design doc.**
 (§"Done") require `wifi-densepose==2.0.0` (**not** alpha) published, plus all 10
 acceptance criteria in §11. None of those can be true today given §1.1–§1.2.
 
-**Why this matters:** ADR-117 is the sole Python entry point for the whole RuView
+**Why this matters:** ADR-117 is the sole Python entry point for the whole Wi-Fi Dictator
 ecosystem (per its §2 "PyPI org presence check"). A stale token silently blocking
 every release means the entire "plug-and-play Python entry point for the pip +
 Jupyter customer base" thesis (issue #785 "Strategic alignment") is stalled behind a
@@ -163,7 +163,7 @@ Complete ADR-117 by closing four gaps, in order:
    fact 403-breaking — until the manual pypi.org registration (§3.1) exists, so the
    OIDC change must land *together* with that registration. Until then, token auth
    (the freshly-rotated `PYPI_API_TOKEN`, §1.4) is the correct active path and is
-   what the `RuView#786-pypi-token-auth` fix-marker guard enforces. An OIDC migration
+   what the `PyPI token-auth fix-marker` fix-marker guard enforces. An OIDC migration
    was attempted (`cc153e8b5`) and reverted (`82d5c7339`) for exactly this reason.
 
 2. **Promote `wifi-densepose` from `2.0.0a1` to stable `2.0.0`** in
@@ -188,7 +188,7 @@ succeed, a human with owner rights on both PyPI projects must:
 2. For **`wifi-densepose`**: Project → *Publishing* → *Add a new pending/trusted
    publisher* → GitHub, with:
    - Owner: `ruvnet`
-   - Repository: `RuView`
+   - Repository: `Wi-Fi Dictator`
    - Workflow filename: `pip-release.yml`
    - Environment: `pypi`
 3. Repeat the identical step for the **`ruview`** project. Because `ruview` is not
@@ -298,7 +298,7 @@ unblock  (gated)   promote   publish  #785
   `2026-07-21T22:57:29Z` via `twine upload --skip-existing`). Token-based publishing
   works today.
 - [x] Keep `password: ${{ secrets.PYPI_API_TOKEN }}` as the active auth path,
-  satisfying the `RuView#786-pypi-token-auth` fix-marker guard.
+  satisfying the `PyPI token-auth fix-marker` fix-marker guard.
 - [ ] Rewrite the `pip-release.yml` header comment block so the next maintainer
   knows OIDC is the intended P1b end-state (not a token to keep re-rotating forever).
 
@@ -310,7 +310,7 @@ unblock  (gated)   promote   publish  #785
 The OIDC migration was implemented (commit `cc153e8b5` — `id-token: write` +
 `environment: pypi` on both publish jobs, all four `PYPI_API_TOKEN` password
 inputs removed) but then **reverted** (commit `82d5c7339`) after it tripped the
-pre-existing `RuView#786-pypi-token-auth` fix-marker guard
+pre-existing `PyPI token-auth fix-marker` fix-marker guard
 (`scripts/fix-markers.json`). That guard `require`s
 `password: ${{ secrets.PYPI_API_TOKEN }}` and `forbid`s `id-token: write`
 precisely because a half-activated OIDC path (id-token permission present, but no
@@ -337,11 +337,11 @@ enforce — applied here to our own change.
 ### P1b — Switch to OIDC Trusted Publishing (gated follow-up)
 
 - [ ] **(human, manual, pypi.org — BLOCKING)** Complete the §3.1 Trusted Publisher
-  registration for BOTH `wifi-densepose` and `ruview` (owner=ruvnet, repo=RuView,
+  registration for BOTH `wifi-densepose` and `ruview` (owner=ruvnet, repo=Wi-Fi Dictator,
   workflow=pip-release.yml, environment=pypi). P1b must not start until this exists.
 - [ ] Re-apply the `cc153e8b5` change (add `id-token: write` + `environment: pypi`,
   drop the four `password:` inputs) as its own follow-up commit.
-- [ ] Update the `RuView#786-pypi-token-auth` fix-marker in `scripts/fix-markers.json`
+- [ ] Update the `PyPI token-auth fix-marker` fix-marker in `scripts/fix-markers.json`
   in the *same* commit — invert it to `require: id-token: write` / `forbid:
   password: ${{ secrets.PYPI_API_TOKEN }}` — so the guard tracks the new intended
   state instead of blocking it (referencing the TODO comment now in pip-release.yml).
@@ -447,7 +447,7 @@ python -c "import ruview; print(ruview.__version__)"
 
 ```bash
 pip install wifi-densepose==1.99.0
-python -c "import wifi_densepose" 2>&1 | grep -q "github.com/ruvnet/RuView" \
+python -c "import wifi_densepose" 2>&1 | grep -q "github.com/egorF-Z/Wi-Fi-Dictator" \
   && echo "PASS: tombstone raises with migration URL" \
   || echo "FAIL"
 ```
@@ -455,7 +455,7 @@ python -c "import wifi_densepose" 2>&1 | grep -q "github.com/ruvnet/RuView" \
 ### 7.4 Workflow auth state
 
 **Current state (P1, active today):** token auth is the working path and is what
-the `RuView#786-pypi-token-auth` fix-marker requires. The honest check today is
+the `PyPI token-auth fix-marker` fix-marker requires. The honest check today is
 that token auth is present and the fix-marker guard passes:
 
 ```bash
@@ -502,7 +502,7 @@ not done — regardless of what any commit message or checkbox says.
 
 ### Positive
 
-- The Python entry point for the entire RuView ecosystem (issue #785 "Strategic
+- The Python entry point for the entire Wi-Fi Dictator ecosystem (issue #785 "Strategic
   alignment") is unblocked with a credential that cannot silently expire.
 - The claimed-vs-measured gap in commit `b71d243b4` (`ruview` never published) is
   closed with reproducible proof, upholding the project's "prove everything" posture.
@@ -534,7 +534,7 @@ not done — regardless of what any commit message or checkbox says.
 
 - **ADR-117** — `docs/adr/ADR-117-pip-wifi-densepose-modernization.md` (the design
   this ADR completes; §5.4/§5.5 OIDC intent, §7.2 tombstone, §11.3 witness hash)
-- **Issue #785** — https://github.com/ruvnet/RuView/issues/785 (tracking issue,
+- **Issue #785** — https://github.com/egorF-Z/Wi-Fi-Dictator/issues/785 (tracking issue,
   OPEN; §11 acceptance criteria transcribed in §6)
 - **Workflow** — `.github/workflows/pip-release.yml` (four `password:` inputs at
   lines 249/258/282/291; `contents: read` only at 49–50)

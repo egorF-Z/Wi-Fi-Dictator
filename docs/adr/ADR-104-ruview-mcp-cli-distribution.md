@@ -1,4 +1,4 @@
-# ADR-104: RuView MCP Server + CLI Distribution
+# ADR-104: Wi-Fi Dictator MCP Server + CLI Distribution
 
 - **Status:** Accepted
 - **Date:** 2026-05-21
@@ -12,7 +12,7 @@
 
 The Cognitum cog ecosystem ships binaries to appliances via a signed GCS catalog (ADR-100). The cogs themselves run inside `/var/lib/cognitum/apps/` on a Pi 5 or Pi+Hailo cluster node. This is the right deployment target for production inference — sub-5 ms per frame, Hailo hardware acceleration, offline operation.
 
-However, three user classes need to interact with RuView capabilities **without owning a Cognitum appliance**:
+However, three user classes need to interact with Wi-Fi Dictator capabilities **without owning a Cognitum appliance**:
 
 1. **Developer agents** — Claude Code, Cursor, Codex instances that want to call `ruview_pose_infer` during a research session (e.g. the SOTA loop in `docs/research/sota-2026-05-22/PROGRESS.md`).
 2. **CI pipelines** — automated tests that want to assert "a synthetic CSI window produces a finite pose output" without a full appliance setup.
@@ -21,10 +21,10 @@ However, three user classes need to interact with RuView capabilities **without 
 The existing surface does not serve these users:
 - The sensing-server REST API (`/api/v1/sensing/latest`, `/api/v1/edge/registry`) is a Rust binary that requires building from source.
 - The cog binaries are signed Linux aarch64/x86_64 executables — no macOS/Windows builds, no `npx` entrypoint.
-- There is no MCP server — Claude Code cannot call RuView capabilities as tools without one.
+- There is no MCP server — Claude Code cannot call Wi-Fi Dictator capabilities as tools without one.
 
 This ADR defines two new distribution artifacts:
-- `@ruv/ruview-mcp` — an MCP server exposing RuView as tools.
+- `@ruv/ruview-mcp` — an MCP server exposing Wi-Fi Dictator as tools.
 - `@ruv/ruview-cli` — a CLI exposing the same surface as `npx ruview <subcommand>`.
 
 ---

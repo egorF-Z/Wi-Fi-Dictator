@@ -27,7 +27,7 @@ Anyone can re-run these checks. Each step includes the exact command and expecte
 ### Step 1: Clone and Checkout
 
 ```bash
-git clone https://github.com/ruvnet/wifi-densepose.git
+git clone https://github.com/egorF-Z/Wi-Fi-Dictator.git
 cd wifi-densepose
 git checkout 96b01008
 ```

@@ -1,6 +1,6 @@
 # Track-aware benchmark: per-person labels, held-out rooms, ambiguity class
 
-Protocol for ADR-424 D7. It measures how many people RuView reports and
+Protocol for ADR-424 D7. It measures how many people Wi-Fi Dictator reports and
 whether it keeps each person's track, against a reference that tracks people
 individually. It is **separate** from the presence benchmark
 (`docs/adr/ADR-423/presence-benchmark-protocol.md`): a presence result must

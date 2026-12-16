@@ -299,7 +299,7 @@ cargo run -p wifi-densepose-hardware --bin aggregator -- --bind 0.0.0.0:5005 --v
 ```
 
 **Verified**: 20 Hz CSI streaming, 64/128/192 subcarrier frames, RSSI -47 to -88 dBm.
-See tutorial: https://github.com/ruvnet/wifi-densepose/issues/34
+See tutorial: https://github.com/egorF-Z/Wi-Fi-Dictator/issues/34
 
 ### Proof of Reality for ESP32
 
@@ -310,7 +310,7 @@ See tutorial: https://github.com/ruvnet/wifi-densepose/issues/34
 - Frame types: 64 sc (148 B), 128 sc (276 B), 192 sc (404 B)
 - 20 Rust tests + 6 Python tests pass
 
-Pre-built binaries: https://github.com/ruvnet/wifi-densepose/releases/tag/v0.1.0-esp32
+Pre-built binaries: https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.1.0-esp32
 
 ## Consequences
 
@@ -343,5 +343,5 @@ Pre-built binaries: https://github.com/ruvnet/wifi-densepose/releases/tag/v0.1.0
 - [Wi-Fi Sensing with ESP32: A Tutorial](https://arxiv.org/abs/2207.07859)
 - ADR-011: Python Proof-of-Reality and Mock Elimination
 - ADR-018: ESP32 Development Implementation (binary frame format specification)
-- [Pre-built firmware release v0.1.0-esp32](https://github.com/ruvnet/wifi-densepose/releases/tag/v0.1.0-esp32)
-- [Step-by-step tutorial (Issue #34)](https://github.com/ruvnet/wifi-densepose/issues/34)
+- [Pre-built firmware release v0.1.0-esp32](https://github.com/egorF-Z/Wi-Fi-Dictator/releases/tag/v0.1.0-esp32)
+- [Step-by-step tutorial (Issue #34)](https://github.com/egorF-Z/Wi-Fi-Dictator/issues/34)

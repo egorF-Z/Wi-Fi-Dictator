@@ -16,7 +16,7 @@ several deployments require providers or backends, and core compatibility is
 not the same as parity with the entire Home Assistant integration ecosystem.
 
 The existing `@ruvnet/ruview` contributor harness contains source-cited
-Homecore guidance, but it serves the whole RuView repository. Homecore needs a
+Homecore guidance, but it serves the whole Wi-Fi Dictator repository. Homecore needs a
 focused entry point that can:
 
 1. explain current capabilities without overstating maturity;
@@ -43,10 +43,10 @@ Create `harness/homecore/` as an independently testable npm package named
 `homecore`, with the `homecore` binary. This unscoped package is the executable
 front door only. Future import-oriented libraries remain under `@ruvnet/*`.
 When accepted, this ADR amends ADR-265 only for that one executable package;
-all other new RuView npm packages remain subject to ADR-265's scoped-name rule.
+all other new Wi-Fi Dictator npm packages remain subject to ADR-265's scoped-name rule.
 
 The package is developer tooling, not a second Homecore runtime. It may inspect
-a trusted RuView checkout and run fixed test commands, but it does not start
+a trusted Wi-Fi Dictator checkout and run fixed test commands, but it does not start
 the server, alter home state, migrate user data, modify pairing records,
 install plugins, or publish changes.
 
@@ -108,7 +108,7 @@ delegation, GitHub mutation, release, or publication.
 
 JSON-RPC request size, queue depth, per-process tool-call budget, output, and
 tool/subprocess duration are bounded. Tool schemas reject unknown fields.
-Repository roots are realpath-verified against fixed RuView/Homecore markers.
+Repository roots are realpath-verified against fixed Wi-Fi Dictator/Homecore markers.
 Child processes use argument arrays, `shell: false`, a scrubbed environment,
 bounded output, and secret redaction. MCP repository access is anchored once
 at server startup from the launch checkout or `HOMECORE_TRUSTED_REPO`; request
@@ -222,7 +222,7 @@ must still confirm registry access and package identity.
 - [ADR-133](ADR-133-homecore-assist-ruflo.md) - assist and agent bridge.
 - [ADR-161](ADR-161-homecore-server-layer-security.md) - server security.
 - [ADR-165](ADR-165-homecore-migrate-from-home-assistant.md) - migration trust boundary.
-- [ADR-182](ADR-182-npx-ruview-harness-via-metaharness.md) - RuView metaharness.
+- [ADR-182](ADR-182-npx-ruview-harness-via-metaharness.md) - Wi-Fi Dictator metaharness.
 - [ADR-263](ADR-263-ruview-npm-harness-deep-review.md) - harness hardening.
 - [ADR-265](ADR-265-ruview-npm-distribution-strategy.md) - npm distribution policy.
 - [ADR-283](ADR-283-ruview-community-metaharness-flywheel.md) - shared brain and learning gates.

@@ -17,7 +17,7 @@ against, and the **RuField signature types (ADR-305 / ADR-260/262/277/279)** to
 sign it. It reports domain state via ADR-302 and is anchored in the witness
 chain (ADR-319).
 
-RuView must stop making unconditional capability claims. "Supports presence" is
+Wi-Fi Dictator must stop making unconditional capability claims. "Supports presence" is
 not a true statement — presence detection works in some rooms, on some hardware,
 for some subject dynamics, and fails on a stationary subject at range in an
 uncalibrated room. A capability is only ever *validated for a specific
@@ -103,7 +103,7 @@ A serializable `CapabilityCertificate` binding:
 
 ## Consequences
 
-- RuView can no longer claim a capability it has not validated for the caller's
+- Wi-Fi Dictator can no longer claim a capability it has not validated for the caller's
   environment; the honest failure — "not certified here" → UNKNOWN — is
   surfaced by construction rather than by discipline.
 - OEM/integrator diligence gets a single verifiable artifact ("presence,
